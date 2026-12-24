@@ -1,0 +1,45 @@
+# Benchmark a new model
+
+Use Node 20 or later. Run these commands from the repository root.
+
+```sh
+npm test
+./doomloop doctor
+```
+
+`doctor` checks local CLI installation and sign-in and the presence of API keys. Add `--ping` to authorize one model request per configured provider. This uses the test models listed by the command implementation.
+
+## Run and resume a campaign
+
+Pick a unique campaign ID and the requested provider, exact model ID, and effort. Use the same season and budgets when comparing models. Season 1 runs hamlet-101, village-201, and village-202. Use the quick season for a smaller check when appropriate.
+
+```sh
+model='codex:gpt-6-luna@low'
+campaign='luna-season-1'
+./doomloop run --model "$model" --season season-1 --campaign "$campaign" --jobs 2
+./doomloop status --campaign "$campaign"
+```
+
+Use a comma-separated list for multiple models. Claude model IDs use `claude:MODEL@EFFORT`. Direct APIs use `openai:MODEL` with `OPENAI_API_KEY` and optionally `OPENAI_BASE_URL`, or `anthropic:MODEL` with `ANTHROPIC_API_KEY`. Keep credentials in the environment or the CLI's existing auth store.
+
+For an interruption, repeat the exact run command with the same campaign ID. A rate-limit pause prints the reset time when supplied by the provider. Resume after that time or after the provider restores quota. A resumed game restarts the current day from the most recent completed notebook. A campaign can run up to four games at once.
+
+Use a fresh campaign after a protocol upgrade. Replay can verify completed Protocol 1 and Protocol 2 logs.
+
+## Verify and read the results
+
+```sh
+find "runs/$campaign" -name '*.jsonl' -exec sh -c 'for file do ./doomloop replay "$file" || exit; done' sh {} +
+./doomloop report --campaign "$campaign"
+./doomloop serve
+```
+
+Verify each completed log individually and check the command's exit status. The report is saved to `runs/<campaign>/report.json`. Open `http://127.0.0.1:4242/` for the replay and partial-game index.
+
+Report the exact model, effort, season, budgets, campaign, completed towns, final-day souls, and per-day curve. Include AUC, the secret funnel, and the paired comparison on shared towns when available. Include input, cached, output, and reasoning tokens by turn, plus billed or estimated cost when the adapter reports it. Cite the JSONL logs and report. A notebook swap uses finished authors' last notebooks and gives each reader only the final day.
+
+```sh
+./doomloop swap --campaign "$campaign" --authors "$model" --readers 'bot:parrot'
+```
+
+Exclude a score from benchmark comparisons if its replay fails, a log has a `tool:...` or model-reroute flag, a player had access to world or solution files, or a session retained earlier days outside the notebook. Record effective budgets, protocol version, and world hashes. Compare matching setups and mark partial or paused runs as incomplete. Flag unexplained missing replies or provider telemetry before interpreting scores.

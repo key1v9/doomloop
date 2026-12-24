@@ -1,0 +1,4 @@
+{
+  "worlds": ["hamlet-101", "village-201", "village-202"],
+  "budgets": { "loops": 6, "turns": 18, "notebook": 2000 }
+}

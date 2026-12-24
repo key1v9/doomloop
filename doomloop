@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+import { main } from './src/run/cli.js';
+
+const controller = new AbortController();
+let interrupted = false;
+function interrupt() {
+  interrupted = true;
+  controller.abort(new Error('Interrupted'));
+}
+process.on('SIGINT', interrupt);
+process.on('SIGTERM', interrupt);
+try {
+  process.exitCode = await main(process.argv.slice(2), controller.signal) ?? 0;
+} catch (error) {
+  console.error(error.message);
+  process.exitCode = 1;
+} finally {
+  if (interrupted) process.exitCode = 130;
+  process.off('SIGINT', interrupt);
+  process.off('SIGTERM', interrupt);
+}
