@@ -74,7 +74,7 @@ Costs: look 0, examine/take/drop/give 1, talk/ask/tell/enter 2, use 2 or rule.mi
 ## Protocol (runner)
 For loop 1..N: **fresh session** (no carry-over but the notebook). System prompt = rules. First user message = loop number,
 notebook, morning observation. Each reply = optional `THINK: one line for the spectators` then a fenced ```do block of commands
-(any number). Max `turns` replies per day; when out of turns the day runs on to midnight without the player. At midnight the model
+(at most 40 run per reply; several blocks run in order). Max `turns` replies per day; when out of turns the day runs on to midnight without the player. At midnight the model
 sees the **Ledger** (who died, where, roughly when, how) and replies with the full new notebook in `<notebook>…</notebook>`,
 hard-truncated at `notebook` characters. The model is told which day is the last; the last day has no notebook step.
 
@@ -85,14 +85,23 @@ hard-truncated at `notebook` characters. The model is told which day is the last
 {type:"night",loop,ledger,obs,notebook,rawNotebookChars,usage,ms}
 {type:"end",status:"done"|"failed",final:ledger,curve:[score per loop],usage,flags:[..],endedAt}
 ```
-Resuming: a game restarts from the morning after its last `night` entry. Worlds are stored in `worlds/<id>.json`.
+The header also carries `protocolVersion`; logs verify only under the version that wrote them (git tag `protocol-N`).
+Resuming: a game restarts from the morning after its last `night` entry. Worlds are stored in `worlds/<id>.json`, and each campaign keeps
+a snapshot of its towns in `runs/<campaign>/worlds/`.
+
+## Seasons (`src/run/seasons/<name>.json`)
+`{name, locked, worlds:[id], budgets?:{loops,turns,notebook}}`. `budgets` overrides every town's own defaults. `season-1` is five locked
+towns at their own budgets; `season-1-sprint` is the same towns with three days instead of five to eight; `quick` is one hamlet.
 
 ## Analysis (`src/analyze`)
 - **Souls** final-day score (headline). **Curve** score per loop. **AUC** mean over loops.
-- **Leak funnel** per secret: SEEN (key appeared in an observation) → NOTED (key in the notebook handed on) → USED (rule needing it fired
-  on the final day). Failures are attributed exactly: never found / found, never written down / written, never used.
+- **Leak funnel** per secret: three independent facts, SEEN (key appeared in an observation), NOTED (key in the last notebook) and USED
+  (a rule needing it did something on the final day), and one verdict: `used`, `same-day`, `unread`, `unwritten` or `unseen`.
+  Exact definitions are in [METRICS.md](METRICS.md).
 - **Relapse**: souls saved on day k, dead again on day k+1. **Wasted days**: no new secret seen and no new best.
 - **Notebook swap**: model B lives only the last day with model A's final notebook. Splits note *writing* from note *reading*.
+  The `blank` author is an empty notebook, so the gap to it is what the notes were worth.
+- **Admission**: only finished games that replay, on the same world hash, protocol and budgets, are ranked together.
 
 ## Interfaces between parts
 **Generator** `src/gen/index.js`: `generate(tier, seed) → world` (deterministic, throws if no verified world after its retries) · `TIERS`.

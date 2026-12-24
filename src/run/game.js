@@ -62,7 +62,7 @@ function summarize(records) {
 /** Run one logged game. The provider session belongs to exactly one day. */
 export async function runGame({
   world, model, provider, path, config = { loops: world.loops, turns: world.turns, notebook: world.notebook },
-  signal, timeout = 180_000, retries = 2, backoff = 1_000, onProgress = () => {},
+  signal, timeout = 600_000, retries = 2, backoff = 1_000, onProgress = () => {},
   swap, initialNotebook = '', startLoop = 1,
 }) {
   checkBudgets(config);

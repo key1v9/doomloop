@@ -1,0 +1,12 @@
+{
+  "name": "Season 1 Sprint",
+  "locked": "2026-12-24",
+  "budgets": { "loops": 3 },
+  "worlds": [
+    "hamlet-2612",
+    "village-2612",
+    "village-2613",
+    "town-2612",
+    "city-2612"
+  ]
+}

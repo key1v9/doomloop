@@ -22,7 +22,7 @@ campaign='luna-season-1'
 
 Use a comma-separated list for multiple models. Claude model IDs use `claude:MODEL@EFFORT`. Direct APIs use `openai:MODEL` with `OPENAI_API_KEY` and optionally `OPENAI_BASE_URL`, or `anthropic:MODEL` with `ANTHROPIC_API_KEY`. Keep credentials in the environment or the CLI's existing auth store.
 
-For an interruption, repeat the exact run command with the same campaign ID. A rate-limit pause prints the reset time when supplied by the provider. Resume after that time or after the provider restores quota. A resumed game restarts the current day from the most recent completed notebook. A campaign can run up to four games at once.
+For an interruption, repeat the exact run command with the same campaign ID. A rate-limit pause prints the reset time when supplied by the provider. Resume after that time or after the provider restores quota. A resumed game restarts the current day from the most recent completed notebook. A campaign can run up to four games at once. A single reply may take up to 10 minutes; after that the day restarts, and after three tries the game pauses without a score.
 
 Use a fresh campaign after a protocol upgrade. Any change to the engine, prompts or parsing bumps the protocol version, and each version is a git tag (`protocol-N`). Older logs verify only from their own tag, and scores from different protocols are never ranked together.
 
