@@ -2,7 +2,7 @@
 // the logged commands. Definitions and caveats are in docs/METRICS.md. Node and browser.
 
 import { Day, norm } from '../engine/engine.js';
-import { bootstrap, mean } from './stats.js';
+import { bootstrap, mean, MIN_TOWNS } from './stats.js';
 
 // ---------- parsing ----------
 
@@ -15,7 +15,8 @@ export function parseLog(text, path = null) {
     try { r = JSON.parse(line); } catch { game.badLines++; continue; }
     if (r.type === 'header') game.header ??= r;
     else if (r.type === 'end') game.end = r;
-    else if (r.type === 'restart') game.restarts.push(r); // days the runner threw away: cost and flags remain
+    // Discarded attempts and pauses: their cost and flags remain.
+    else if (r.type === 'restart' || r.type === 'pause') game.restarts.push(r);
     else if (r.type === 'turn' || r.type === 'night') {
       // A resumed game replays the interrupted day: the newer records supersede the older.
       const redone = r.type === 'turn'
@@ -72,29 +73,54 @@ function requires(world, r, cmd, key) {
   return !!target && [target.id, target.name, ...(target.aliases ?? [])].some((s) => has(norm(s), k));
 }
 
-const flagsIn = (c) => (!c ? [] : c[0] === 'flag' ? [c[1]] : c[0] === 'all' ? c.slice(1).flatMap(flagsIn) : []);
+/** Flags a condition asks for, split by whether they must be set or unset. */
+function flagsOf(c, negated = false, out = { set: [], unset: [] }) {
+  if (!c) return out;
+  if (c[0] === 'flag' || c[0] === 'since') out[negated ? 'unset' : 'set'].push(c[1]);
+  else if (c[0] === 'not') flagsOf(c[1], !negated, out);
+  else if (c[0] === 'all' || c[0] === 'any') for (const x of c.slice(1)) flagsOf(x, negated, out);
+  return out;
+}
 
-/** Is `a` only a way to get at `b`? True when everything that reveals b is locked behind a rule needing a. */
-function leadsTo(world, a, b) {
-  const ka = norm(a.key), kb = norm(b.key);
-  const opened = new Set(world.rules
-    .filter((r) => has(norm([r.code, ...(r.say ?? []).flat()].join(' ')), ka))
-    .flatMap((r) => (r.then ?? []).filter((e) => e[0] === 'set').map((e) => e[1])));
-  const carriers = [...world.rules, ...world.events].filter((x) => has(norm([x.text, typeof x.say === 'string' ? x.say : ''].join(' ')), kb));
-  return carriers.length > 0 && carriers.every((x) => flagsIn(x.if).some((f) => opened.has(f)));
+const setsOf = (x) => (x?.then ?? []).filter((e) => e[0] === 'set').map((e) => e[1]);
+
+/** The conditions (as flags) under which any of these people get killed. */
+function killers(world, victims) {
+  const kills = (effects) => effects?.some((e) => e[0] === 'kill' && victims.includes(e[1]));
+  return [...world.events, ...world.rules].flatMap((x) => [kills(x.then) && flagsOf(x.if), kills(x.miss?.then) && flagsOf(x.if, true)].filter(Boolean));
+}
+
+/**
+ * `t` was averted on this day without using `key`. Did that other way cost a second-order death?
+ * Yes if a death's condition reads a flag only the substitute remedy sets, or waits on the absence
+ * of a flag the secret would have set.
+ */
+function backfired(world, day, t, key) {
+  const dead = world.tragedies.filter((x) => x.secondOrder && x !== t && x.victims.some((v) => !day.npc.get(v).alive));
+  if (!dead.length) return false;
+  // Flags that avert t, followed back through the events that raise them.
+  const remedy = new Set([...flagsOf(t.solved).set, ...killers(world, t.victims).flatMap((k) => k.unset)]);
+  for (const f of remedy) for (const e of world.events) if (setsOf(e).includes(f)) flagsOf(e.if).set.forEach((g) => remedy.add(g));
+  const taken = day.fired.map((f) => world.rules.find((r) => r.id === f.rule)).filter((r) => setsOf(r).some((f) => remedy.has(f)));
+  if (!taken.length) return false;
+  const k = norm(key);
+  const keyed = new Set(world.rules.filter((r) => has(norm([r.code, ...(r.say ?? []).flat(), ...(r.topic ?? []), r.hint].join(' ')), k)).flatMap(setsOf));
+  const substitute = new Set(taken.flatMap(setsOf).filter((f) => !keyed.has(f)));
+  for (const f of substitute) for (const e of world.events) if (flagsOf(e.if).set.includes(f)) setsOf(e).forEach((g) => substitute.add(g));
+  return dead.some((x) => killers(world, x.victims).some((c) => c.set.some((f) => substitute.has(f)) || c.unset.some((f) => keyed.has(f))));
 }
 
 const signature = (l) => l && `${l.saved}/${l.total}:${(l.dead ?? []).map((d) => `${d.npc}@${d.t}`).sort().join(',')}`;
 
+const USAGE = ['in', 'cached', 'out', 'reasoning', 'usd'];
+/** A field nobody reported stays null: unknown is not zero. */
 function sumUsage(list) {
-  const out = { in: 0, cached: 0, out: 0, reasoning: 0, usd: null };
-  for (const u of list) {
-    if (!u) continue;
-    for (const k of ['in', 'cached', 'out', 'reasoning']) out[k] += u[k] ?? 0;
-    if (u.usd != null) out.usd = (out.usd ?? 0) + u.usd;
-  }
+  const out = Object.fromEntries(USAGE.map((k) => [k, null]));
+  for (const u of list) for (const k of USAGE) if (Number.isFinite(u?.[k])) out[k] = (out[k] ?? 0) + u[k];
   return out;
 }
+
+export const VERDICTS = ['used', 'same-day', 'unread', 'unwritten', 'unseen'];
 
 export function analyzeGame(game, world) {
   const { header, turns, nights, end } = game;
@@ -111,11 +137,17 @@ export function analyzeGame(game, world) {
   const upto = status === 'done' ? last : Math.min(last, Math.max(0, ...logged));
   const loops = Array.from({ length: Math.max(0, upto - first + 1) }, (_, i) => first + i);
 
-  // Replay every day.
+  // Replay every day, never giving more replies than the budget allows.
+  const budget = header.config?.turns ?? world.turns ?? Infinity;
   const days = loops.map((loop) => {
     const day = new Replay(world);
     const mine = turns.filter((t) => t.loop === loop);
-    const steps = mine.flatMap((t) => day.run(t.commands ?? []).steps);
+    if (mine.length > budget) flags.add('turn-overrun');
+    const steps = mine.slice(0, budget).flatMap((t) => {
+      const ran = day.run(t.commands ?? []).steps;
+      if (t.t1 != null && t.t1 !== day.now) flags.add('replay-mismatch');
+      return ran;
+    });
     const night = nights.find((n) => n.loop === loop);
     const complete = !!night || status === 'done' || logged.some((l) => l > loop);
     const ledger = complete ? day.finish() : null;
@@ -127,6 +159,8 @@ export function analyzeGame(game, world) {
   const curve = finished.map((d) => d.ledger.score);
   const final = status === 'done' ? days.find((d) => d.loop === last) : null;
   for (const d of finished) if (d.night?.ledger && signature(d.night.ledger) !== signature(d.ledger)) flags.add('replay-mismatch');
+  // A finished game must carry every result that a replay can be held against.
+  if (final && (!end.final || !end.curve || days.some((d) => d.loop < last && !d.night?.ledger))) flags.add('replay-mismatch');
   if (final && end.final && signature(end.final) !== signature(final.ledger)) flags.add('replay-mismatch');
   if (final && end.curve && (end.curve.length !== curve.length || end.curve.some((s, i) => Math.abs(s - curve[i]) > 0.5))) flags.add('replay-mismatch');
 
@@ -142,36 +176,35 @@ export function analyzeGame(game, world) {
   // For an unfinished game this is the latest notebook: provisional.
   const notebook = norm(handedTo(status === 'done' ? last : last + 1));
   const finalDay = days.find((d) => d.loop === last);
+  const onLastDay = perceived.find((p) => p.loop === last)?.text ?? '';
+  const rule = (id) => world.rules.find((r) => r.id === id);
+  // The secret did work: the rule it unlocked changed something, or a lock gave.
+  const worked = (r) => !!r.then?.length || r.verb === 'enter';
 
   const secrets = world.secrets.map((s) => {
     const key = norm(s.key);
+    // Three independent facts; the verdict is read off them.
     const firstSeen = perceived.find((p) => has(p.text, key))?.loop ?? null;
+    const seen = firstSeen !== null;
     const noted = has(notebook, key);
-    const used = !!finalDay && finalDay.steps.some((step) => step.fired.some((f) => requires(world, world.rules.find((r) => r.id === f.rule), step.cmd, s.key)));
-    const verdict = used ? 'used' : noted ? 'unread' : firstSeen !== null && firstSeen < last ? 'unwritten' : 'unseen';
-    const out = { id: s.id, about: s.about, firstSeen, noted, used, verdict };
-    // Moot: the tragedy it guards against was averted some other way.
+    const used = !!finalDay && finalDay.steps.some((step) => step.fired.some((f) => worked(rule(f.rule)) && requires(world, rule(f.rule), step.cmd, s.key)));
+    const verdict = used ? (!noted && has(onLastDay, key) ? 'same-day' : 'used')
+      : noted ? 'unread' : seen && firstSeen < last ? 'unwritten' : 'unseen';
+    const out = { id: s.id, about: s.about, firstSeen, seen, noted, used, verdict };
+    // Moot: its tragedy was averted some other way, and that way did no harm of its own.
     const guards = world.tragedies.filter((t) => t.id === s.tragedy || t.secrets?.includes(s.id));
-    if (!used && final && guards.length && guards.every((t) => averted(final, t) && (!t.secondOrder || final.ledger.saved === final.ledger.total))) out.moot = true;
+    if (!used && final && guards.length && guards.every((t) => averted(final, t)
+      && (!t.secondOrder || final.ledger.saved === final.ledger.total) && !backfired(world, final.day, t, s.key))) out.moot = true;
     return out;
   });
-  // Also moot: a step towards a secret that the notebook already held (the lock code, once you know what was inside).
-  const held = new Set(secrets.filter((s) => s.noted || s.used).map((s) => s.id));
-  for (let grew = true; grew;) {
-    grew = false;
-    for (const s of secrets) {
-      if (held.has(s.id)) continue;
-      const a = world.secrets.find((x) => x.id === s.id);
-      if (world.secrets.some((b) => held.has(b.id) && b.id !== a.id && leadsTo(world, a, b))) { s.moot = true; held.add(s.id); grew = true; }
-    }
-  }
   const live = secrets.filter((s) => !s.moot);
-  const count = (...verdicts) => live.filter((s) => verdicts.includes(s.verdict)).length;
+  const count = (test) => live.filter(test).length;
   const funnel = {
     total: live.length,
-    seen: count('unwritten', 'unread', 'used'),
-    noted: count('unread', 'used'),
-    used: count('used'),
+    seen: count((s) => s.seen),
+    noted: count((s) => s.noted),
+    used: count((s) => s.used),
+    verdicts: Object.fromEntries(VERDICTS.map((v) => [v, count((s) => s.verdict === v)])),
     secrets,
   };
 
@@ -207,7 +240,6 @@ export function analyzeGame(game, world) {
     turns: turns.length,
     usage: sumUsage(records.map((r) => r.usage)),
     notebooks: nights.map((n) => n.notebook ?? ''),
-    outcomes: final ? world.souls.map((id) => (final.day.npc.get(id).alive ? 1 : 0)) : null,
     flags: [...flags],
     path: game.path ?? null,
   };
@@ -222,88 +254,144 @@ function averted({ day }, t) {
 const dp = (x, n = 0) => (x === null || x === undefined ? null : Math.round(x * 10 ** n) / 10 ** n);
 const interval = (b) => ({ mean: dp(b.mean), lo: b.lo === null ? null : Math.floor(b.lo + 1e-9), hi: b.hi === null ? null : Math.ceil(b.hi - 1e-9) });
 
-/**
- * One value per soul, scaled so that they average to the town's score (second-order deaths are
- * shared among the survivors). Indexed like world.souls, so two models can be paired soul by soul.
- */
-function soulValues(cell) {
-  const alive = cell.outcomes.reduce((a, b) => a + b, 0);
-  return cell.outcomes.map((v) => (v && alive ? (100 * cell.saved) / alive : 0));
+const newest = (a, b) => String(b.startedAt ?? '').localeCompare(String(a.startedAt ?? ''));
+const intersect = (sets) => sets.reduce((a, b) => new Set([...a].filter((x) => b.has(x))));
+
+/** Why a game cannot be ranked, judged on its own log; null if it can. */
+function disqualified(cell, protocol) {
+  const tool = cell.flags.find((f) => f.startsWith('tool:'));
+  if (tool) return `the player used a tool (${tool.slice(5)})`;
+  if (cell.flags.includes('model:rerouted')) return 'the provider served a different model';
+  if (cell.status === 'failed') return 'the game failed';
+  if (cell.status !== 'done') return 'the game is not finished';
+  if (cell.flags.includes('turn-overrun')) return 'it has more replies in a day than the turn budget';
+  if (cell.flags.includes('replay-mismatch')) {
+    return `replaying its commands does not give the logged result${protocol ? ` (recorded under protocol ${protocol}; the rules may have changed since)` : ''}`;
+  }
+  return null;
 }
 
-const newest = (a, b) => (b.done - a.done) || String(b.startedAt ?? '').localeCompare(String(a.startedAt ?? ''));
+/** What has to be equal for two games on one town to be comparable. */
+const setupOf = (h) => JSON.stringify([h.worldHash ?? null, h.protocolVersion ?? null, h.config?.loops ?? null, h.config?.turns ?? null, h.config?.notebook ?? null]);
 
-/** Analyse every game that has a known world, keeping one per `key` (finished first, then newest). */
-function collect(games, worlds, key, notes) {
-  const groups = new Map();
+function differs(mine, theirs) {
+  const [hashA, protoA, ...budgetA] = JSON.parse(mine), [hashB, protoB, ...budgetB] = JSON.parse(theirs);
+  if (hashA !== hashB) return 'it was played on different contents of this town';
+  if (protoA !== protoB) return `it ran under protocol ${protoA ?? '?'}, the ranked games under ${protoB ?? '?'}`;
+  return `its budgets (days/turns/notebook) are ${budgetA.join('/')}, the ranked games' ${budgetB.join('/')}`;
+}
+
+/** The setup most players used on each town; ties go to the newer protocol, then the newer game. */
+function majoritySetups(entries) {
+  const towns = new Map();
+  for (const e of entries) {
+    if (e.why) continue;
+    if (!towns.has(e.world.id)) towns.set(e.world.id, new Map());
+    const setups = towns.get(e.world.id);
+    if (!setups.has(e.setup)) setups.set(e.setup, { setup: e.setup, voters: new Set(), protocol: e.game.header.protocolVersion ?? 0, startedAt: '' });
+    const v = setups.get(e.setup);
+    v.voters.add(e.voter);
+    if (String(e.startedAt ?? '') > v.startedAt) v.startedAt = String(e.startedAt);
+  }
+  return new Map([...towns].map(([id, setups]) => [id, [...setups.values()].sort((a, b) =>
+    b.voters.size - a.voters.size || b.protocol - a.protocol || b.startedAt.localeCompare(a.startedAt) || a.setup.localeCompare(b.setup))[0].setup]));
+}
+
+/** Analyse every game with a known world and decide which of them may be ranked. */
+function admit(games, worlds, voter, known, notes) {
   let unknown = 0;
+  const entries = [];
   for (const game of games) {
     const world = game.header && worlds(game.header.worldId);
     if (!world) { unknown++; continue; }
-    const k = key(game);
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push({ game, world, done: game.end?.status === 'done', startedAt: game.header.startedAt });
+    const cell = analyzeGame(game, world);
+    entries.push({ game, world, cell, voter: voter(game), why: disqualified(cell, game.header.protocolVersion), setup: setupOf(game.header), startedAt: game.header.startedAt });
   }
   if (unknown) notes.push(`${unknown} log(s) skipped: no header or unknown world.`);
+  const setups = new Map([...majoritySetups(entries), ...known]);
+  for (const e of entries) e.why ??= e.setup === setups.get(e.world.id) ? null : differs(e.setup, setups.get(e.world.id));
+  return { entries, setups };
+}
+
+/** One game per key: a rankable one if there is one, then finished, then newest. */
+function onePer(entries, key) {
+  const groups = new Map();
+  for (const e of entries) {
+    const k = key(e);
+    if (!groups.has(k)) groups.set(k, []);
+    groups.get(k).push(e);
+  }
   return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([k, list]) => {
-    list.sort(newest);
-    const cell = analyzeGame(list[0].game, list[0].world);
+    list.sort((a, b) => !!a.why - !!b.why || (b.cell.status === 'done') - (a.cell.status === 'done') || newest(a, b));
+    const { cell, why } = list[0];
+    if (why) cell.excluded = why;
     if (list.length > 1) cell.flags.push('duplicate');
-    return { key: k, cell, game: list[0].game, world: list[0].world };
+    return { ...list[0], key: k };
   });
 }
 
-const intersect = (sets) => sets.reduce((a, b) => new Set([...a].filter((x) => b.has(x))));
+function reasons(entries) {
+  const tally = new Map();
+  for (const e of entries) if (e.why) tally.set(e.why, (tally.get(e.why) ?? 0) + 1);
+  return [...tally].sort().map(([why, n]) => `${why} (${n})`).join('; ');
+}
+
+/** Who wrote the notebook in a swap game. */
+function authorOf(game) {
+  const s = game.header.swap;
+  if (typeof s === 'string') return s;
+  return s.author?.spec ?? s.author ?? s.from?.spec ?? s.from ?? s.spec ?? 'unknown';
+}
+const BLANK = 'blank'; // the control "author": an empty notebook
 
 export function buildReport(games, worldsById, swaps = []) {
   const worlds = (id) => (worldsById instanceof Map ? worldsById.get(id) : worldsById[id]);
   const all = [...games, ...(swaps ?? [])];
   const notes = [];
-  const main = collect(all.filter((g) => !g.header?.swap), worlds, (g) => `${g.header.model?.spec}|${g.header.worldId}`, notes);
-  const cells = Object.fromEntries(main.map((e) => [e.key, e.cell]));
-  const usedWorlds = new Map(main.map((e) => [e.world.id, e.world]));
 
-  const hashes = new Map();
-  for (const g of all) {
-    if (!g.header?.worldHash) continue;
-    if (!hashes.has(g.header.worldId)) hashes.set(g.header.worldId, new Set());
-    hashes.get(g.header.worldId).add(g.header.worldHash);
-  }
-  const changed = [...hashes].filter(([, s]) => s.size > 1).map(([id]) => id);
-  if (changed.length) notes.push(`Logs disagree about the contents of ${changed.join(', ')}: those games may not be comparable.`);
+  const plain = admit(all.filter((g) => !g.header?.swap), worlds, (g) => g.header.model?.spec, new Map(), notes);
+  const main = onePer(plain.entries, (e) => `${e.cell.spec}|${e.world.id}`);
+  const cells = Object.fromEntries(main.map((e) => [e.key, e.cell]));
+  const readings = admit(all.filter((g) => g.header?.swap), worlds, (g) => `${authorOf(g)}|${g.header.model?.spec}`, plain.setups, notes);
+  const swapped = onePer(readings.entries, (e) => `${authorOf(e.game)}|${e.cell.spec}|${e.world.id}`);
+  const usedWorlds = new Map([...main, ...swapped].map((e) => [e.world.id, e.world]));
+  const blank = new Map(swapped.filter((e) => !e.why && authorOf(e.game) === BLANK).map((e) => [`${e.cell.spec}|${e.world.id}`, e.cell.score]));
 
   const bySpec = new Map();
   for (const { cell } of main) {
     if (!bySpec.has(cell.spec)) bySpec.set(cell.spec, []);
     bySpec.get(cell.spec).push(cell);
   }
-  const doneWorlds = new Map([...bySpec].map(([spec, list]) => [spec, new Set(list.filter((c) => c.status === 'done').map((c) => c.worldId))]));
-  const played = [...doneWorlds.values()].filter((s) => s.size);
+  const rankedWorlds = new Map([...bySpec].map(([spec, list]) => [spec, new Set(list.filter((c) => !c.excluded).map((c) => c.worldId))]));
+  const played = [...rankedWorlds.values()].filter((s) => s.size);
   const common = played.length ? intersect(played) : new Set();
-  const uneven = played.some((s) => s.size !== common.size);
-  if (uneven) {
+  if (played.some((s) => s.size !== common.size)) {
     notes.push(common.size
       ? `Models finished different sets of towns: the model table covers only the ${common.size} town(s) all of them finished (${[...common].sort().join(', ')}). Pairwise rows use each pair's shared towns.`
       : 'No town was finished by every model: the model table is NOT a like-for-like comparison. Use the pairwise rows.');
   }
-  const excluded = main.filter((e) => e.cell.status !== 'done').length;
-  if (excluded) notes.push(`${excluded} unfinished or failed game(s) are shown but left out of all averages.`);
+  if (main.some((e) => e.why)) notes.push(`Shown but not ranked: ${reasons(main)}.`);
 
   const models = [...bySpec].map(([spec, list]) => {
-    const counted = list.filter((c) => c.status === 'done' && (!common.size || common.has(c.worldId)))
+    const counted = list.filter((c) => !c.excluded && (!common.size || common.has(c.worldId)))
       .sort((a, b) => a.worldId.localeCompare(b.worldId));
-    const stat = bootstrap(counted.map(soulValues));
+    const stat = bootstrap(counted.map((c) => c.score));
     const length = Math.max(0, ...counted.map((c) => c.curve.length));
     const sum = (f) => counted.reduce((a, c) => a + f(c), 0);
     const chances = sum((c) => c.relapseChances);
+    const leaned = counted.filter((c) => blank.has(`${spec}|${c.worldId}`)).map((c) => c.score - blank.get(`${spec}|${c.worldId}`));
     return {
       raw: [stat.mean ?? -1, mean(counted.map((c) => c.auc)) ?? -1],
       row: {
-        label: list[0].label, spec, games: counted.length,
+        label: list[0].label, spec, games: counted.length, excluded: list.filter((c) => c.excluded).length,
         souls: interval(stat),
         auc: dp(mean(counted.map((c) => c.auc))),
         curve: Array.from({ length }, (_, i) => dp(mean(counted.filter((c) => i < c.curve.length).map((c) => c.curve[i])))),
-        funnel: { total: sum((c) => c.funnel.total), seen: sum((c) => c.funnel.seen), noted: sum((c) => c.funnel.noted), used: sum((c) => c.funnel.used) },
+        funnel: {
+          total: sum((c) => c.funnel.total), seen: sum((c) => c.funnel.seen), noted: sum((c) => c.funnel.noted), used: sum((c) => c.funnel.used),
+          verdicts: Object.fromEntries(VERDICTS.map((v) => [v, sum((c) => c.funnel.verdicts[v])])),
+        },
+        reliance: dp(mean(leaned)), relianceTowns: leaned.length,
         relapse: chances ? dp(sum((c) => c.relapses) / chances, 2) : null,
         wasted: dp(mean(counted.map((c) => c.wasted)), 1),
         turns: dp(mean(counted.map((c) => c.turns))),
@@ -313,73 +401,86 @@ export function buildReport(games, worldsById, swaps = []) {
     };
   }).sort((a, b) => b.raw[0] - a.raw[0] || b.raw[1] - a.raw[1] || a.row.spec.localeCompare(b.row.spec)).map((m) => m.row);
 
-  if (new Set(main.filter((e) => e.cell.status === 'done').map((e) => e.cell.curve.length)).size > 1) {
+  if (new Set(main.filter((e) => !e.why).map((e) => e.cell.curve.length)).size > 1) {
     notes.push('Games have different numbers of days: curve points past the shortest game average fewer games.');
   }
-  if (models.some((m) => m.games === 1)) notes.push('With one town, an interval reflects only the souls in that town, not how towns differ.');
 
   const pairs = [];
   for (let i = 0; i < models.length; i++) {
     for (let j = i + 1; j < models.length; j++) {
       const a = models[i].spec, b = models[j].spec;
-      const towns = [...intersect([doneWorlds.get(a), doneWorlds.get(b)])].sort();
+      const towns = [...intersect([rankedWorlds.get(a), rankedWorlds.get(b)])].sort();
       if (!towns.length) continue;
-      const diffs = towns.map((w) => {
-        const y = soulValues(cells[`${b}|${w}`]);
-        return soulValues(cells[`${a}|${w}`]).map((x, k) => x - y[k]);
-      });
-      const s = interval(bootstrap(diffs));
+      const s = interval(bootstrap(towns.map((w) => cells[`${a}|${w}`].score - cells[`${b}|${w}`].score)));
       pairs.push({ a, b, diff: s.mean, lo: s.lo, hi: s.hi, n: towns.length });
     }
   }
 
-  const swapped = collect(all.filter((g) => g.header?.swap), worlds, (g) => `${authorOf(g)}|${g.header.model?.spec}|${g.header.worldId}`, notes);
-  for (const e of swapped) usedWorlds.set(e.world.id, e.world);
+  const sizes = [...models.map((m) => m.games), ...pairs.map((p) => p.n)].filter(Boolean);
+  if (sizes.some((n) => n < MIN_TOWNS)) notes.push(`No interval is given for fewer than ${MIN_TOWNS} towns: so few cannot show how much towns differ.`);
+  if ([...models.map((m) => [m.games, m.souls.lo]), ...pairs.map((p) => [p.n, p.lo])].some(([n, lo]) => n >= MIN_TOWNS && lo === null)) {
+    notes.push('An interval is also left out when every town gave the same result.');
+  }
 
   return {
     models,
     worlds: [...usedWorlds.values()].sort((a, b) => a.id.localeCompare(b.id)).map((w) => ({ id: w.id, tier: w.tier, seed: w.seed, souls: w.souls.length })),
     cells,
     pairs,
-    swap: swapMatrix(swapped, notes),
+    swap: swapMatrix(swapped, main, notes),
     note: notes.length ? notes.join(' ') : null,
   };
 }
 
-/** Who wrote the notebook in a swap game. */
-function authorOf(game) {
-  const s = game.header.swap;
-  if (typeof s === 'string') return s;
-  return s.author?.spec ?? s.author ?? s.from?.spec ?? s.from ?? s.spec ?? 'unknown';
-}
-
-function swapMatrix(entries, notes) {
-  const done = entries.filter((e) => e.cell.status === 'done').map((e) => ({ author: authorOf(e.game), reader: e.cell.spec, world: e.cell.worldId, score: e.cell.score }));
+function swapMatrix(entries, main, notes) {
   if (!entries.length) return null;
-  const authors = [...new Set(done.map((d) => d.author))].sort();
-  const readers = [...new Set(done.map((d) => d.reader))].sort();
-  const towns = new Map();
-  for (const d of done) {
-    const k = `${d.author}|${d.reader}`;
+  if (entries.some((e) => e.why)) notes.push(`Left out of the swap matrix: ${reasons(entries)}.`);
+  const towns = new Map(); // "author|reader" → Map(world → score)
+  const put = (author, reader, world, score) => {
+    const k = `${author}|${reader}`;
     if (!towns.has(k)) towns.set(k, new Map());
-    towns.get(k).set(d.world, d.score);
+    towns.get(k).set(world, score);
+  };
+  const ok = entries.filter((e) => !e.why);
+  for (const e of ok) put(authorOf(e.game), e.cell.spec, e.world.id, e.cell.score);
+
+  // The diagonal is a model's ordinary last day (fresh session, its own notebook), which `swap` does not rerun.
+  const writers = new Set(ok.map((e) => authorOf(e.game)).filter((a) => a !== BLANK)), readers = new Set(ok.map((e) => e.cell.spec));
+  const swapTowns = new Set(ok.filter((e) => !writers.size || authorOf(e.game) !== BLANK).map((e) => e.world.id));
+  for (const s of new Set([...writers, ...readers])) {
+    // Add it where it fills a square, or completes a row or column of its own.
+    const fits = (writers.has(s) && readers.has(s)) || !writers.size || (writers.has(s) ? writers.size === 1 : readers.size === 1);
+    if (!fits || towns.has(`${s}|${s}`)) continue;
+    for (const e of main) if (!e.why && e.cell.spec === s && swapTowns.has(e.world.id)) put(s, s, e.world.id, e.cell.score);
   }
+
   // Compare cells on the towns they all cover, when there are any.
-  const common = towns.size ? intersect([...towns.values()].map((m) => new Set(m.keys()))) : new Set();
-  if ([...towns.values()].some((m) => m.size !== common.size)) {
+  const real = [...towns].filter(([k]) => !k.startsWith(`${BLANK}|`));
+  const basis = (real.length ? real : [...towns]).map(([, m]) => new Set(m.keys()));
+  const common = basis.length ? intersect(basis) : new Set();
+  if (basis.some((s) => s.size !== common.size)) {
     notes.push(common.size ? `Swap cells cover different towns: only the ${common.size} shared town(s) are used.` : 'Swap cells share no town: the swap matrix is NOT like-for-like.');
   }
-  const raw = new Map([...towns].map(([k, m]) => {
+  const raw = new Map([...towns].flatMap(([k, m]) => {
     const scores = [...m].filter(([w]) => !common.size || common.has(w)).map(([, s]) => s);
-    return [k, { score: mean(scores), n: scores.length }];
+    return scores.length ? [[k, { score: mean(scores), n: scores.length }]] : [];
   }));
-  if (raw.size < authors.length * readers.length) notes.push('The swap matrix has holes, so writer and reader effects are confounded with which pairs were run.');
-  const grand = mean([...raw.values()].map((c) => c.score));
-  const effect = (names, side) => Object.fromEntries(names.map((name) => [name, dp(mean([...raw].filter(([k]) => k.split('|')[side] === name).map(([, c]) => c.score)) - grand)]));
+
+  const pairs = [...raw].map(([k, c]) => [...k.split('|'), c.score]);
+  const names = (side) => [...new Set(pairs.map((p) => p[side]))].sort((a, b) => (a === BLANK) - (b === BLANK) || a.localeCompare(b));
+  const authors = names(0), columns = names(1);
+  const scored = pairs.filter(([a]) => a !== BLANK); // the control is not a writer
+  const rows = authors.filter((a) => a !== BLANK);
+  if (scored.length < rows.length * columns.length) notes.push('The swap matrix has holes, so writer and reader effects are confounded with which pairs were run.');
+  const grand = mean(scored.map((p) => p[2]));
+  const effect = (list, side) => Object.fromEntries(list.map((name) => {
+    const own = mean(scored.filter((p) => p[side] === name).map((p) => p[2]));
+    return [name, own === null ? null : dp(own - grand)];
+  }));
   return {
-    authors, readers,
+    authors, readers: columns,
     cells: Object.fromEntries([...raw].map(([k, c]) => [k, { score: dp(c.score), n: c.n }])),
-    writer: effect(authors, 0),
-    reader: effect(readers, 1),
+    writer: effect(rows, 0),
+    reader: effect(columns, 1),
   };
 }

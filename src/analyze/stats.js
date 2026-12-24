@@ -2,7 +2,7 @@
 
 export const RESAMPLES = 2000;
 export const SEED = 0x100f;
-export const SMALL_SAMPLE = 5; // below this many towns, souls are resampled within each town too
+export const MIN_TOWNS = 5; // below this, no interval: a handful of towns cannot show how towns differ
 
 /** Mulberry32: returns a function giving floats in [0,1). */
 export function rng(seed) {
@@ -18,28 +18,21 @@ export function rng(seed) {
 export const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : null);
 
 /**
- * `towns` is one array per town, one value per soul (the town's score is their mean).
- * Returns {mean, lo, hi} with a 95% percentile interval, or lo/hi null when the resamples
- * never vary (identical outcomes everywhere say nothing about the spread).
+ * `values` holds one number per town. Returns {mean, lo, hi}: a 95% percentile interval over
+ * resampled towns, or lo/hi null with fewer than MIN_TOWNS towns or when the resamples never vary.
+ * Souls within a town are never resampled: they share a schedule and a notebook, so they are not independent.
  */
-export function bootstrap(towns, { seed = SEED, resamples = RESAMPLES } = {}) {
-  const n = towns.length;
-  if (!n) return { mean: null, lo: null, hi: null };
-  const means = towns.map(mean), next = rng(seed), draws = new Float64Array(resamples);
+export function bootstrap(values, { seed = SEED, resamples = RESAMPLES } = {}) {
+  const n = values.length;
+  if (n < MIN_TOWNS) return { mean: mean(values), lo: null, hi: null };
+  const next = rng(seed), draws = new Float64Array(resamples);
   for (let b = 0; b < resamples; b++) {
     let sum = 0;
-    for (let i = 0; i < n; i++) {
-      const k = Math.floor(next() * n);
-      if (n >= SMALL_SAMPLE) { sum += means[k]; continue; }
-      const souls = towns[k];
-      let s = 0;
-      for (let j = 0; j < souls.length; j++) s += souls[Math.floor(next() * souls.length)];
-      sum += s / souls.length;
-    }
+    for (let i = 0; i < n; i++) sum += values[Math.floor(next() * n)];
     draws[b] = sum / n;
   }
   draws.sort();
   const lo = draws[Math.floor(0.025 * (resamples - 1))], hi = draws[Math.ceil(0.975 * (resamples - 1))];
   const flat = hi - lo < 1e-9;
-  return { mean: mean(means), lo: flat ? null : lo, hi: flat ? null : hi };
+  return { mean: mean(values), lo: flat ? null : lo, hi: flat ? null : hi };
 }

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { Day } from '../src/engine/engine.js';
 import { analyzeGame, parseLog } from '../src/analyze/index.js';
 import { BOTS, makeBot } from '../src/bots/index.js';
@@ -14,19 +15,19 @@ async function play(world, name, { world_for_bot = world } = {}) {
   let notebook = '';
   for (let loop = 1; loop <= config.loops; loop++) {
     const session = await provider.start({ system: '', cwd: '.' }), day = new Day(world);
-    let obs = morningMessage(world, day, { loop, loops: config.loops, turns: config.turns, notebook });
+    let obs = morningMessage(world, day, { loop, loops: config.loops, turns: config.turns, notebook }), last = null;
     for (let turn = 1; turn <= config.turns && !day.over && !day.playerDead; turn++) {
       const reply = await session.send(obs);
       assert.deepEqual(reply.flags, []);
       const { commands } = parseReply(reply.text);
-      const result = commands.length ? day.run(commands).text : null;
+      const result = (last = commands.length ? day.run(commands).text : null);
       log.push({ type: 'turn', loop, turn, obs, commands, usage: reply.usage });
       obs = turnMessage(day, result, config.turns - turn);
     }
     const ledger = day.finish();
     curve.push(ledger.score);
     if (loop < config.loops) {
-      obs = nightMessage(world, ledger, config.notebook);
+      obs = nightMessage(world, ledger, config.notebook, last);
       notebook = parseNotebook((await session.send(obs)).text, config.notebook).notebook;
       notebooks.push(notebook);
       log.push({ type: 'night', loop, ledger, obs, notebook });
@@ -82,7 +83,16 @@ test('parrot keeps words and codes it has read, within the notebook budget', asy
   assert.match(notebooks[0], /^~c 4471/);
   const all = log.flatMap((r) => r.commands ?? []);
   assert.ok(all.some((c) => /^enter 4471 on /.test(c)), 'tries the code');
-  assert.ok(all.some((c) => /^tell Mira Voss( \S+){8,}$/.test(c)), 'says everything at once');
+  assert.ok(all.some((c) => /^tell Mira Voss( \S+){8,}$/.test(c)), 'says many words at once');
+  assert.ok(all.every((c) => !c.startsWith('tell Mira Voss ') || c.split(' ').length <= 23), 'never more than the town will hear');
+  assert.ok(log.every((r) => !String(r.obs).includes('has stopped listening')));
 });
 
 test('unknown bots are refused', () => assert.throws(() => makeBot('genius', demo), /unknown bot/));
+
+test('insider is loaded only on demand, and its absence is reported plainly', async () => {
+  const provider = makeBot('insider', demo); // never throws here, installed or not
+  const installed = existsSync(new URL('../src/bots/insider.js', import.meta.url));
+  if (installed) await (await provider.start({})).close();
+  else await assert.rejects(provider.start({}), /insider bot is unavailable/);
+});

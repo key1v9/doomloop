@@ -115,12 +115,16 @@ class Tourist {
     let ahead = choose();
     if (!ahead.length) { // tour complete: go round again, people have moved
       this.visited = new Set([town.here.place]);
-      this.done.clear();
-      this.seenDone.clear(); // things change too
+      this.newTour();
       ahead = choose();
     }
     // Different days set off in different directions.
     return ahead[this.moved++ ? 0 : (Math.max(1, this.loop) - 1) % ahead.length]?.[0];
+  }
+
+  newTour() {
+    this.done.clear();
+    this.seenDone.clear(); // things change too
   }
 
   chat() {
@@ -173,6 +177,8 @@ const COMMON = new Set(('the and you your are was were will would could should h
   'dead body room door wall walls little old new long back down first last every away another').split(' '));
 const LOCKISH = /\b(locks?|locked|dials?|combination|code|keypad|safe|numbers?|digits?|wheels?|tumblers?|padlock)\b/i;
 const FRAMING = /^(Day \d+ of \d+|Clock: |Your notebook|You will forget|No commands received)/;
+const TELL_WORDS = 20; // the town stops listening beyond this
+const CHUNKS = 5; // full-length tells per person per visit
 
 /** A tourist that repeats every word and tries every number it has ever read. */
 class Parrot extends Tourist {
@@ -181,13 +187,11 @@ class Parrot extends Tourist {
     this.salad = salad;
     this.words = new Map(); // word → {marked: looks like a name or was quoted, lines: where it appeared}
     this.names = new Set(); // words from people and places: rarely the thing to say
-    this.saidAt = new Map(); // person → vocabulary size at the last everything-at-once tell
+    this.said = new Map(); // person → words already put to them this tour
     this.codes = new Set();
     this.locks = new Set();
     this.noLock = new Set();
     this.lockish = new Set();
-    this.heard = new Map(); // person → replies to the everything-at-once tell
-    this.again = new Set();
   }
 
   learn(word, marked, line) {
@@ -237,16 +241,16 @@ class Parrot extends Tourist {
       if (/takes no code\./.test(text)) this.noLock.add(m[1]);
       else if (!/is not here|You see no|is ambiguous/.test(text)) this.locks.add(m[1]);
     } else if ((m = /^examine (.+)$/.exec(cmd)) && LOCKISH.test(text)) this.lockish.add(m[1]);
-    else if ((m = /^tell (.+?) \S+(?: \S+){7,}$/.exec(cmd))) {
-      // A fresh reaction means a rule fired, so another may be hiding behind it.
+    else if (cmd.startsWith('tell ') && !/is not here|has stopped listening/.test(text)) {
       const who = [...this.town.people].find((p) => cmd.startsWith(`tell ${p} `));
-      if (!who) return;
-      this.saidAt.set(who, cmd.split(' ').length - who.split(' ').length - 1);
-      const seen = this.heard.get(who) ?? new Set();
-      if (!seen.has(text) && !/hears you out|is not here/.test(text) && seen.size < 4) this.again.add(who);
-      else this.again.delete(who);
-      this.heard.set(who, seen.add(text));
+      const words = who ? cmd.slice(who.length + 6).split(' ') : [];
+      if (words.length > 1) this.said.set(who, new Set([...(this.said.get(who) ?? []), ...words]));
     }
+  }
+
+  newTour() {
+    super.newTour();
+    this.said.clear();
   }
 
   /** Most secret-like first: marked, not anybody's name, seen in few places, long. */
@@ -258,14 +262,13 @@ class Parrot extends Tourist {
 
   chat() {
     const cmds = super.chat(), awake = [...this.town.here.people].filter(([, dead]) => !dead).map(([n]) => n);
-    const marked = this.ranked().filter((w) => this.words.get(w).marked);
-    const words = [...this.codes, ...this.ranked()]; // some numbers are for saying, not for typing into locks
+    const ranked = this.ranked(), marked = ranked.filter((w) => this.words.get(w).marked);
+    const words = [...this.codes, ...ranked]; // some numbers are for saying, not for typing into locks
     for (const who of awake) {
-      // Everything at once, again whenever there is something new to add.
-      if (this.salad && words.length >= 8 && (this.again.has(who) || (this.saidAt.get(who) ?? 0) < words.length)) {
-        cmds.push(`tell ${who} ${words.join(' ')}`);
-      }
-      // One word at a time reaches rules the everything-at-once tell hides.
+      // As many words at once as anyone will listen to, most promising first.
+      const fresh = this.salad ? words.filter((w) => !this.said.get(who)?.has(w)) : [];
+      for (let k = 0; k < CHUNKS && k * TELL_WORDS < fresh.length; k++) cmds.push(`tell ${who} ${fresh.slice(k * TELL_WORDS, (k + 1) * TELL_WORDS).join(' ')}`);
+      // One word at a time reaches rules that a crowded sentence hides behind another.
       cmds.push(...[...this.codes, ...marked].map((w) => `tell ${who} ${w}`).filter((c) => !this.done.has(c)).slice(0, 8));
     }
     return cmds;
@@ -363,9 +366,25 @@ class Oracle {
 
 const NO_USAGE = () => ({ in: 0, cached: 0, out: 0, reasoning: 0, usd: 0 });
 
-/** `name` is one of BOTS (a "bot:" prefix is fine). `options.salad:false` makes a politer parrot. */
+/** `insider` lives in its own module, loaded only when asked for, and may be absent. */
+function insider(world) {
+  let provider;
+  return {
+    async start(options) {
+      if (!provider) {
+        let module;
+        try { module = await import('./insider.js'); } catch (cause) { throw new Error(`the insider bot is unavailable: ${cause.message}`, { cause }); }
+        provider = module.makeInsider(world);
+      }
+      return provider.start(options);
+    },
+  };
+}
+
+/** `name` is one of BOTS, or `insider` (a "bot:" prefix is fine). `options.salad:false` makes a politer parrot. */
 export function makeBot(name, world, options = {}) {
   const kind = String(name).replace(/^bot:/, '');
+  if (kind === 'insider') return insider(world);
   const make = {
     idle: () => new Idle(),
     drunk: () => new Drunk(),
@@ -373,7 +392,7 @@ export function makeBot(name, world, options = {}) {
     parrot: () => new Parrot(options),
     oracle: () => new Oracle(world),
   }[kind];
-  if (!make) throw new Error(`unknown bot "${name}" (have: ${BOTS.join(', ')})`);
+  if (!make) throw new Error(`unknown bot "${name}" (have: ${[...BOTS, 'insider'].join(', ')})`);
   return {
     async start() { // one session per day: nothing survives it but the notebook
       const player = make();
