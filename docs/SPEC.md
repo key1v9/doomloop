@@ -93,3 +93,26 @@ Resuming: a game restarts from the morning after its last `night` entry. Worlds 
   on the final day). Failures are attributed exactly: never found / found, never written down / written, never used.
 - **Relapse**: souls saved on day k, dead again on day k+1. **Wasted days**: no new secret seen and no new best.
 - **Notebook swap**: model B lives only the last day with model A's final notebook. Splits note *writing* from note *reading*.
+
+## Interfaces between parts
+**Generator** `src/gen/index.js`: `generate(tier, seed) → world` (deterministic, throws if no verified world after its retries) · `TIERS`.
+**Bots** `src/bots/index.js`: `makeBot(name, world) → Provider`. Same interface as real models.
+**Provider** `{ start({system, cwd}) → Session }`, `Session { async send(text) → {text, usage:{in,cached,out,reasoning,usd}, ms, flags:[]}, async close() }`.
+**Model spec strings** `provider:model[@effort]`: `claude:claude-opus-5-6@medium`, `codex:gpt-6.3-astra@high`,
+`openai:<model>` (any OpenAI-compatible endpoint, `OPENAI_BASE_URL`), `anthropic:<model>`, `bot:<name>`, `human:<name>`.
+Slug = spec with every char outside `[a-zA-Z0-9._-]` replaced by `_`.
+**Server** (`./doomloop serve`, default port 4242, binds 127.0.0.1) serves repo files under `/web/`, `/src/`, `/worlds/`, `/runs/`; `/` redirects to `/web/`.
+- `GET /api/index` → `{campaigns:[{id, games:[{path, label, spec, worldId, tier, status, loop, score}]}], worlds:[{id,tier,seed,souls}]}`
+- `GET /api/report?campaign=ID` → the report below
+- `POST /api/human` body = finished JSONL text → stores under `runs/humans/`
+Live games grow their JSONL as they play; the viewer may poll the file.
+
+**Report** `src/analyze/index.js`: `parseLog(text) → game` · `analyzeGame(game, world) → cell` · `buildReport(games, worldsById, swaps?) → report`
+```
+cell   = { label, spec, worldId, tier, status, score, saved, total, curve:[score/loop], auc, best,
+           funnel:{total, seen, noted, used, secrets:[{id,about,firstSeen:loop|null,noted:bool,used:bool,verdict:"used"|"unread"|"unwritten"|"unseen"}]},
+           tragedies:[{id,title,victims,secondOrder,averted:[bool per loop]}], relapse, wasted, turns, usage, notebooks:[string], flags, path }
+report = { models:[{label,spec,games,souls:{mean,lo,hi},auc,curve:[..],funnel:{total,seen,noted,used},relapse,wasted,turns,usage,flags}],  // sorted best first
+           worlds:[{id,tier,seed,souls}], cells:{ "<spec>|<worldId>": cell }, pairs:[{a,b,diff,lo,hi,n}],
+           swap: null | { authors:[spec], readers:[spec], cells:{ "<author>|<reader>": {score,n} } } }
+```
