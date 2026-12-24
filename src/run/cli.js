@@ -18,6 +18,7 @@ const USAGE = {
   play: 'play [--world ID] [--name NAME] [--loops N --turns N --notebook N]',
   gen: 'gen --tier T --seed N',
   replay: 'replay FILE',
+  film: 'film RUN [RUN_B] [--out film.mp4] [--size 1080x1080]',
   doctor: 'doctor [--ping]',
   serve: 'serve [--port 4242]',
 };
@@ -133,6 +134,7 @@ const options = {
   play: { world: STRING, name: STRING, ...BUDGET },
   gen: { tier: STRING, seed: STRING },
   replay: {},
+  film: { out: STRING, size: STRING },
   doctor: { ping: BOOL },
   serve: { port: STRING },
 };
@@ -142,7 +144,7 @@ export async function main(args, signal) {
   if (!command || command === '--help' || command === '-h') return usage();
   if (!Object.hasOwn(USAGE, command)) throw new Error(`Unknown command "${command}". See ./doomloop --help.`);
   const { values, positionals } = parseArgs({
-    args: argv, options: { ...options[command], help: { ...BOOL, short: 'h' } }, allowPositionals: command === 'replay',
+    args: argv, options: { ...options[command], help: { ...BOOL, short: 'h' } }, allowPositionals: command === 'replay' || command === 'film',
   });
   if (values.help) return usage(command);
   if (command === 'run') return run(values, signal);

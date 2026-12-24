@@ -36,10 +36,17 @@ find "runs/$campaign" -name '*.jsonl' -exec sh -c 'for file do ./doomloop replay
 
 Verify each completed log individually and check the command's exit status. The report is saved to `runs/<campaign>/report.json`. Open `http://127.0.0.1:4242/` for the replay and partial-game index.
 
-Report the exact model, effort, season, budgets, campaign, completed towns, final-day souls, and per-day curve. Include AUC, the secret funnel, and the paired comparison on shared towns when available. Include input, cached, output, and reasoning tokens by turn, plus billed or estimated cost when the adapter reports it. Cite the JSONL logs and report. A notebook swap uses finished authors' last notebooks and gives each reader only the final day.
+Report the exact model, effort, season, budgets, campaign, completed towns, final-day souls, and per-day curve. Include AUC, the secret funnel, and the paired comparison on shared towns when available. Include input, cached, output, and reasoning tokens by turn, plus billed or estimated cost when the adapter reports it. Cite the JSONL logs and report. Make a shareable video of a game, or of two models living the same town side by side (needs Node 22+, ffmpeg and any Chromium browser):
 
 ```sh
-./doomloop swap --campaign "$campaign" --authors "$model" --readers 'bot:parrot'
+./doomloop film "runs/$campaign/<model-slug>/village-2612.jsonl" --out film.mp4
+./doomloop film RUN_A RUN_B --size 1920x1080 --out versus.mp4
+```
+
+A notebook swap uses finished authors' last notebooks and gives each reader only the final day. The `blank` author is an empty notebook: the gap to it is what the model's notes are worth.
+
+```sh
+./doomloop swap --campaign "$campaign" --authors "$model,blank" --readers "$model"
 ```
 
 Exclude a score from benchmark comparisons if its replay fails, a log has a `tool:...` or model-reroute flag, a player had access to world or solution files, or a session retained earlier days outside the notebook. Record effective budgets, protocol version, and world hashes. Compare matching setups and mark partial or paused runs as incomplete. Flag unexplained missing replies or provider telemetry before interpreting scores.

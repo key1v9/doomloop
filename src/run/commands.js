@@ -151,6 +151,16 @@ async function replay(_, positionals) {
   else console.log(`Verified recorded play for ${world.id} through day ${loop}, turn ${turn}. No final score.`);
 }
 
+async function film(values, positionals, signal) {
+  if (positionals.length < 1 || positionals.length > 2) throw new Error('Usage: ./doomloop film RUN [RUN_B] [--out FILE] [--size 1080x1080]');
+  const { film: shoot } = await import('./film.js');
+  const { out, seconds } = await shoot({
+    runs: positionals, out: values.out ?? 'film.mp4', size: values.size, signal,
+    onProgress: (done, total) => process.stderr.write(`\rFilming ${Math.round((100 * done) / total)}%`),
+  });
+  console.log(`\n${out}  ${seconds.toFixed(0)}s`);
+}
+
 async function cliStatus(command, loginArgs, cwd) {
   const options = { cwd, env: cliEnv(), timeout: 10_000 };
   try {
@@ -212,4 +222,4 @@ async function serve({ port }, _, signal, { number }) {
   await once(server, 'close');
 }
 
-export const commands = { status, report, swap, play, gen, replay, doctor, serve };
+export const commands = { status, report, swap, play, gen, replay, film, doctor, serve };
