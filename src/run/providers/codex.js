@@ -40,6 +40,17 @@ async function isolatedHome(cwd) {
   return home;
 }
 
+const RUNAWAY = 4_000;
+
+/** True once a finished reply (closed commands or notebook) is trailed by far more text than any real answer has. */
+export function runsOn(text) {
+  if (text.length < RUNAWAY) return false;
+  const block = [...text.matchAll(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*/gm)].at(-1);
+  const book = text.lastIndexOf('</notebook>');
+  const end = Math.max(block ? block.index + block[0].length : -1, book);
+  return end >= 0 && text.length - end > RUNAWAY;
+}
+
 export function codexProvider({ model, effort }) {
   return {
     async start({ system, cwd }) {
@@ -114,7 +125,17 @@ export function codexProvider({ model, effort }) {
           if (event.method === 'item/started' || event.method === 'item/completed') {
             itemEvent(params.item, event.method === 'item/completed');
           } else if (event.method === 'item/agentMessage/delta') {
-            message(params.itemId).delta += params.delta;
+            const item = message(params.itemId);
+            item.delta += params.delta;
+            // Some models miss their stop signal and trail blanks for minutes after a complete answer.
+            if (!pending.cut && item.delta.length >= (item.check ?? RUNAWAY)) {
+              item.check = item.delta.length + 1_000;
+              if (runsOn(item.delta)) {
+                pending.cut = true;
+                pending.flags.add('reply:cut');
+                void rpc('turn/interrupt', { threadId, turnId: params.turnId }).catch(reject);
+              }
+            }
           } else if (event.method === 'rawResponseItem/completed') {
             const item = params.item;
             if (/(?:_call|_tool_call)$/.test(item.type)) pending.flags.add(flagTool(item.name ?? item.type));
@@ -135,13 +156,13 @@ export function codexProvider({ model, effort }) {
           } else if (event.method === 'turn/completed') {
             const { turn } = params;
             for (const item of turn.items ?? []) itemEvent(item, true);
-            if (turn.status !== 'completed') {
+            if (turn.status !== 'completed' && !(pending.cut && turn.status === 'interrupted')) {
               reject(providerError('Codex', JSON.stringify(turn.error ?? turn.status), { reset }));
               return;
             }
             const request = pending;
             const total = request.total ?? priorUsage;
-            const usage = normalizeUsage(Object.fromEntries(Object.entries(total).map(([key, value]) => [key, value == null ? null : value - (priorUsage[key] ?? 0)])));
+            const usage = request.cut && !request.total ? normalizeUsage() : normalizeUsage(Object.fromEntries(Object.entries(total).map(([key, value]) => [key, value == null ? null : value - (priorUsage[key] ?? 0)])));
             // Luna can put its whole reply in commentary and finish with an empty final item.
             const text = [...request.messages.values()].map((item) => item.text ?? item.raw ?? item.delta)
               .filter((part) => part.trim()).join('\n');

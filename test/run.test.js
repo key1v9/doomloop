@@ -7,7 +7,7 @@ import { Day } from '../src/engine/engine.js';
 import { playerDirectory, runGame } from '../src/run/game.js';
 import { readRecords } from '../src/run/log.js';
 import { MAX_COMMANDS, parseNotebook, parseReply, PROTOCOL_VERSION } from '../src/run/protocol.js';
-import { codexProvider } from '../src/run/providers/codex.js';
+import { codexProvider, runsOn } from '../src/run/providers/codex.js';
 import { ProviderError } from '../src/run/providers/common.js';
 import { parseModelSpec } from '../src/run/providers/index.js';
 import { verifyReplay } from '../src/run/replay.js';
@@ -217,6 +217,10 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
     assert.equal(params.baseInstructions, 'Game rules');
     send({ id, result: { isolatedDynamicTools: true, instructionSources: [], model: params.model, thread: { id: 'demo' } } });
   }
+  if (method === 'turn/interrupt') {
+    send({ id, result: {} });
+    send({ method: 'turn/completed', params: { threadId: 'demo', turn: { id: params.turnId, status: 'interrupted', items: [] } } });
+  }
   if (method === 'turn/start') {
     turn++;
     const turnId = String(turn);
@@ -227,6 +231,11 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
       event('item/agentMessage/delta', { itemId: 'dropped', delta: 'end d' });
       event('error', { error: { message: 'stream disconnected' }, willRetry: true });
       event('item/agentMessage/delta', { itemId: 'delta', delta: 'end day' });
+    }
+    if (turn === 4) {
+      event('item/agentMessage/delta', { itemId: 'long', delta: '~~~do\\nlook\\n~~~' });
+      for (let i = 0; i < 6; i++) event('item/agentMessage/delta', { itemId: 'long', delta: ' \\n'.repeat(500) });
+      return;
     }
     if (turn === 3) event('item/completed', { item: { id: 'comment', type: 'agentMessage', phase: 'commentary', text: 'look' } });
     event('rawResponseItem/completed', { item: { type: 'function_call', name: 'fake_tool' } });
@@ -256,6 +265,11 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
     assert.equal(second.text, 'end day');
     assert.equal(second.usage.in, 100);
     assert.equal((await session.send('third')).text, 'look');
+    const cut = await session.send('runs on');
+    assert(cut.text.startsWith('~~~do\nlook\n~~~'));
+    assert(cut.flags.includes('reply:cut'));
+    assert.equal(cut.usage.out, null);
+    assert(!runsOn(`${'x'.repeat(9_000)}\n~~~do\nlook\n~~~\nDone.`) && !runsOn(`~~~do\n${'look\n'.repeat(2_000)}`));
     await assert.rejects(session.send('missing'), { transient: true, message: /output tokens without delivering reply text/ });
   } finally {
     await session.close();
