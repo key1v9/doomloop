@@ -1,0 +1,38 @@
+/* Small OFL faces, local copies. The display face has an 8 that reads as an X, so one digit is borrowed. See fonts/LICENSES.txt */
+@font-face { font-family: 'Caesar Dressing'; src: url(fonts/caesar-dressing-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: 'Caesar Dressing'; src: url(fonts/londrina-solid-8.woff2) format('woff2'); font-display: block; unicode-range: U+38; size-adjust: 97%; }
+@font-face { font-family: Federo; src: url(fonts/federo-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Overlock; font-weight: 400; src: url(fonts/overlock-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Overlock; font-weight: 700; src: url(fonts/overlock-700.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Cedarville; src: url(fonts/cedarville-cursive-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Nothing; src: url(fonts/nothing-you-could-do-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Rainbow; src: url(fonts/over-the-rainbow-400.woff2) format('woff2'); font-display: block; }
+@font-face { font-family: Mynerve; src: url(fonts/mynerve-400.woff2) format('woff2'); font-display: block; }
+:root {
+  --paper: #cfd9d8; --paper-hi: #e1e8e5; --paper-lo: #bccac9; --ink: #12232c; --soft: #3a505a; --rule: #8ba0a4;
+  --red: #b01a30; --coat: #d62839; --lamp: #ffc94d; --lake: #1d6476; --dark: #0c1c24;
+  --cut: 'Caesar Dressing', 'Londrina Solid', Impact, sans-serif; --sub: Federo, 'Gill Sans', sans-serif; --text: Overlock, 'Gill Sans', 'Trebuchet MS', sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font: 400 16px/1.42 var(--text); -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+ol, ul { list-style: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+a:hover { color: var(--red); }
+:focus-visible { outline: 3px solid var(--coat); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.cut { font-family: var(--cut); font-weight: 400; letter-spacing: .01em; line-height: .95; }
+.key { background: var(--ink); color: var(--paper-hi); padding: .42em .8em .38em; font: 700 15px/1.2 var(--text); clip-path: polygon(0 3%, 99% 0, 100% 96%, 1% 100%); }
+.key:hover { background: var(--red); color: #fff; }
+.key:disabled { background: var(--rule); color: var(--paper); cursor: default; }
+/* A soul is a lamp. Lit: lived. Dark: did not. */
+.lamps { display: inline-flex; gap: 3px; flex-wrap: wrap; vertical-align: middle; }
+.lamp { width: 9px; height: 13px; background: var(--ink); position: relative; display: inline-block; clip-path: polygon(22% 0, 78% 0, 78% 14%, 100% 24%, 100% 100%, 0 100%, 0 24%, 22% 14%); }
+.lamp.on::after { content: ''; position: absolute; inset: 4px 1.6px 1.8px; background: var(--lamp); }
+.lamp.off::after { content: ''; position: absolute; inset: 4px 1.6px 1.8px; background: #42565f; }
+.lamp.none { opacity: .28; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

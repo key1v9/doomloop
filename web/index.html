@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DOOMLOOP</title>
+<meta name="description" content="Watch a language model relive one bad day in a lakeside town.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="base.css"><link rel="stylesheet" href="theatre.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="mast"><h1 class="cut"><a href="./">Doomloop</a></h1><nav aria-label="Pages"><button id="pick" type="button">Games</button><a href="board.html">Board</a><a href="play.html">Play</a></nav></header>
+  <main id="stages" class="stages" aria-live="off"><p class="wait">Setting the type…</p></main>
+  <aside id="log" class="log" aria-label="What the model did"></aside>
+  <section id="deck" class="deck" aria-label="Playback" hidden>
+    <ol id="days" class="day-tabs"></ol>
+    <div class="reel"><div id="track" class="track"><svg id="ticks" aria-hidden="true" preserveAspectRatio="none"></svg><input id="scrub" type="range" min="360" max="1560" step="1" aria-label="Time of day"></div><div class="hours" aria-hidden="true" id="hours"></div></div>
+    <div class="keys"><button id="play" class="key" type="button">Play</button><div class="speeds" role="group" aria-label="Speed" id="speeds"></div><label><input type="checkbox" id="ghosts" checked> Earlier lives</label><label><input type="checkbox" id="sound"> Bell</label></div>
+  </section>
+</div>
+<dialog id="bill" aria-labelledby="bill-h"></dialog>
+<script type="module" src="theatre.js"></script>
+</body>
+</html>
