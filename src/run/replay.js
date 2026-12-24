@@ -7,7 +7,7 @@ import { morningMessage, nightMessage, parseNotebook, parseReply, PROTOCOL_VERSI
 export function verifyReplay(input, world, { partial = false } = {}) {
   const records = typeof input === 'string' ? readRecords(input) : input;
   const [header] = records;
-  if (header?.type !== 'header' || header.v !== 1 || ![1, PROTOCOL_VERSION].includes(header.protocolVersion)) {
+  if (header?.type !== 'header' || header.v !== 1 || !(header.protocolVersion >= 1 && header.protocolVersion <= PROTOCOL_VERSION)) {
     throw new Error('Unsupported log or protocol version');
   }
   if (header.worldId !== world.id || header.worldHash !== hashWorld(world) ||
@@ -58,7 +58,8 @@ export function verifyReplay(input, world, { partial = false } = {}) {
         check(record.obs, obs, 'observation');
         check(record.t0, day.now, 'starting clock');
         if (typeof record.reply !== 'string') throw new Error('Turn has no reply text');
-        const parsed = parseReply(record.reply);
+        // Logs from older protocols were parsed by older rules: replay what was actually executed.
+        const parsed = header.protocolVersion === PROTOCOL_VERSION ? parseReply(record.reply) : record;
         check(record.commands, parsed.commands, 'parsed commands');
         check(record.think, parsed.think, 'spectator thought');
         lastResult = parsed.commands.length ? day.run(parsed.commands).text : null;

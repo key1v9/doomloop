@@ -1,6 +1,6 @@
 import { hhmm, ledgerText } from '../engine/engine.js';
 
-export const PROTOCOL_VERSION = 2;
+export const PROTOCOL_VERSION = 3;
 
 const VERB = /^(?:go|look|wait|examine|talk|ask|tell|take|drop|give|use|enter|follow|end|walk|goto|inspect|x|read|search|get|pick|say|sleep|open|type)(?=\s|$|[.;])/i;
 const EMPTY_REPLY = 'No commands received. Reply with one command per line in a fenced do block.';
@@ -50,35 +50,28 @@ export function nightMessage(world, ledger, notebook, lastResult) {
   return [lastResult, ledgerText(world, ledger), request].filter(Boolean).join('\n\n');
 }
 
+/**
+ * Forgiving by design: a harness must not turn formatting noise into lost turns. Any line that starts with
+ * a fence closes an open block even if stray text follows it, a block left open at the end still counts, and
+ * the last block that contains a command wins.
+ */
 export function parseReply(raw) {
-  const lines = raw.split(/\r?\n/);
-  let block = null;
-  let lastBlock = null;
-  let fence = null;
-  let think = '';
-  const bare = [];
-  for (const line of lines) {
-    if (fence) {
-      const marker = /^\s*(`{3,}|~{3,})\s*$/.exec(line)?.[1];
-      if (marker?.[0] === fence[0] && marker.length >= fence.length) {
-        lastBlock = block;
-        block = null;
-        fence = null;
-      } else block.push(line);
+  const blocks = [], bare = [];
+  let block = null, think = '';
+  for (const line of raw.split(/\r?\n/)) {
+    const fence = /^\s*(?:`{3,}|~{3,})/.test(line);
+    if (block) {
+      if (fence) { blocks.push(block); block = null; } else block.push(line.trim());
       continue;
     }
-    const marker = /^\s*(`{3,}|~{3,})[^\r\n]*$/.exec(line)?.[1];
-    if (marker) {
-      fence = marker;
-      block = [];
-      continue;
-    }
+    if (fence) { block = []; continue; }
     const quote = /^\s*THINK:\s*(.*)/i.exec(line);
     if (quote && !think) think = quote[1].trim();
     if (VERB.test(line.trim())) bare.push(line.trim());
   }
-  const commands = (lastBlock ?? bare).map((line) => line.trim())
-    .filter((line) => line && !line.startsWith('#'));
+  if (block) blocks.push(block);
+  const clean = (lines) => lines.filter((line) => line && !line.startsWith('#'));
+  const commands = blocks.map(clean).filter((lines) => lines.length).at(-1) ?? (blocks.length ? [] : clean(bare));
   return { commands, think };
 }
 

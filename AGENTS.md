@@ -24,7 +24,7 @@ Use a comma-separated list for multiple models. Claude model IDs use `claude:MOD
 
 For an interruption, repeat the exact run command with the same campaign ID. A rate-limit pause prints the reset time when supplied by the provider. Resume after that time or after the provider restores quota. A resumed game restarts the current day from the most recent completed notebook. A campaign can run up to four games at once.
 
-Use a fresh campaign after a protocol upgrade. Replay can verify completed Protocol 1 and Protocol 2 logs.
+Use a fresh campaign after a protocol upgrade. Replay can still verify completed logs from older protocols.
 
 ## Verify and read the results
 

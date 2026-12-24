@@ -52,7 +52,10 @@ test('reply parser uses the last complete fence and accepts bare verbs', () => {
   assert.deepEqual(parseReply('My plan\n  wait 7\nLOOK.\ninspect lantern\nending soon'), {
     think: '', commands: ['wait 7', 'LOOK.', 'inspect lantern'],
   });
-  assert.deepEqual(parseReply('THINK: Need a minute.\nSome prose.\n```do\nlook'), { think: 'Need a minute.', commands: [] });
+  assert.deepEqual(parseReply('THINK: Need a minute.\nSome prose.\n```do\nlook'), { think: 'Need a minute.', commands: ['look'] });
+  for (const tail of [' Time? \n', 'oai junk', ' \n```\n```', '\nThat is my plan.']) {
+    assert.deepEqual(parseReply('```do\nlook\nwait 5\n```' + tail).commands, ['look', 'wait 5']);
+  }
   assert.deepEqual(parseReply('look\n```do\n# blank batch\n```'), { think: '', commands: [] });
 });
 
