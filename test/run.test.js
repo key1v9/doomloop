@@ -219,7 +219,7 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
   }
   if (method === 'turn/interrupt') {
     send({ id, result: {} });
-    send({ method: 'turn/completed', params: { threadId: 'demo', turn: { id: params.turnId, status: 'interrupted', items: [] } } });
+    send({ method: 'turn/completed', params: { threadId: 'demo', turn: { id: params.turnId, status: 'failed', error: { message: 'stream disconnected' }, items: [] } } });
   }
   if (method === 'turn/start') {
     turn++;

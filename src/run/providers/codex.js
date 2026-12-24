@@ -133,7 +133,7 @@ export function codexProvider({ model, effort }) {
               if (runsOn(item.delta)) {
                 pending.cut = true;
                 pending.flags.add('reply:cut');
-                void rpc('turn/interrupt', { threadId, turnId: params.turnId }).catch(reject);
+                void rpc('turn/interrupt', { threadId, turnId: params.turnId }).catch(() => {}); // it may have just ended by itself
               }
             }
           } else if (event.method === 'rawResponseItem/completed') {
@@ -143,7 +143,7 @@ export function codexProvider({ model, effort }) {
               const text = item.content.filter((block) => block.type === 'output_text').map((block) => block.text).join('\n');
               if (text.trim()) message(item.id).raw = text;
             }
-          } else if (event.method === 'error' && params.willRetry) {
+          } else if (event.method === 'error' && params.willRetry && !pending.cut) {
             pending.messages.clear(); // the dropped attempt's half-written text is not part of the reply
           } else if (event.method === 'model/rerouted') {
             reject(new ProviderError('Codex rerouted the requested model', { flags: ['model:rerouted'] }));
@@ -156,7 +156,7 @@ export function codexProvider({ model, effort }) {
           } else if (event.method === 'turn/completed') {
             const { turn } = params;
             for (const item of turn.items ?? []) itemEvent(item, true);
-            if (turn.status !== 'completed' && !(pending.cut && turn.status === 'interrupted')) {
+            if (turn.status !== 'completed' && !pending.cut) { // a cut reply was already complete, however its stream ended
               reject(providerError('Codex', JSON.stringify(turn.error ?? turn.status), { reset }));
               return;
             }
