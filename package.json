@@ -1,0 +1,4 @@
+{ "name": "doomloop", "version": "1.0.0", "private": true, "type": "module",
+  "description": "A time-loop benchmark for language models.",
+  "bin": { "doomloop": "./doomloop" },
+  "scripts": { "test": "node --test test/" }, "engines": { "node": ">=20" } }
