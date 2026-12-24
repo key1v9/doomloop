@@ -34,3 +34,19 @@ test('identical commands give identical days', () => {
   const c = ['go square', 'talk mira', 'follow mira', 'go inn', 'end day'];
   assert.deepEqual(simulate(demo, c).log, simulate(demo, c).log);
 });
+test('tell refuses a word dump', () => {
+  const d = new Day(demo); d.run(['go square']);
+  assert.match(d.run([`tell mira ${'pear '.repeat(30)}heron`]).text, /20 words or fewer/);
+  assert.match(d.run(['tell mira your brother is called Heron']).text, /goes still/);
+});
+test('walking up to a body does not halt the batch; watching the death does', () => {
+  const late = new Day(demo).run(['go square', 'wait until 13:55', 'go bridge', 'look']); // she dies at 14:00, we arrive at 14:04
+  assert.equal(late.halted, null);
+  assert.ok(new Day(demo).run(['go bridge', 'wait until 15:00', 'look']).halted);
+});
+test('give and use are interchangeable on a person', () => {
+  const w = structuredClone(demo);
+  w.rules.push({ id: 'use_lantern', verb: 'use', on: 'mira', with: 'lantern', text: 'She blinks.' });
+  const d = new Day(w);
+  assert.match(d.run(['take storm lantern', 'go square', 'give lantern to mira']).text, /She blinks/);
+});

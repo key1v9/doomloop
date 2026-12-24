@@ -2,16 +2,17 @@ import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { once } from 'node:events';
 import { readFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { join, relative, resolve, sep } from 'node:path';
 import { createInterface } from 'node:readline';
 import { promisify } from 'node:util';
 import { campaignReport, listCampaigns, listGames, summarizeGame } from './catalog.js';
 import { playerDirectory, runGame, withDeadline } from './game.js';
-import { loadWorld, readRecords, RUN_DIR, safeId, writeAtomic } from './log.js';
+import { campaignWorld, loadWorld, readRecords, RUN_DIR, safeId, writeAtomic } from './log.js';
 import { cliEnv, ProviderError } from './providers/common.js';
 import { makeProvider, parseModelSpec, slug } from './providers/index.js';
 import { verifyReplay } from './replay.js';
 import { startServer } from './server.js';
+import { BLANK, swapJobs } from './swap.js';
 
 const exec = promisify(execFile);
 
@@ -59,37 +60,16 @@ async function report({ campaign }) {
   console.log(file);
 }
 
-async function swap(values, _, signal, { models, campaignJobs }) {
+async function swap(values, _, signal, { models, number, campaignJobs }) {
   const campaign = safeId(values.campaign, 'campaign');
-  const authors = models(values.authors, 'authors');
-  const readers = models(values.readers, 'readers');
+  const names = (values.authors ?? '').split(',').map((name) => name.trim());
+  const real = names.filter((name) => name !== BLANK);
+  const authors = [...(real.length ? models(real.join(','), 'authors').map(({ spec }) => spec) : []), ...(names.includes(BLANK) ? [BLANK] : [])];
   if (values.world) safeId(values.world, 'world ID');
-  const sources = (await listGames(campaign)).filter(({ header, records }) =>
-    !header.swap && records.at(-1).status === 'done' && (!values.world || values.world === header.worldId));
-  const byAuthor = authors.map(({ spec }) => sources.filter(({ header }) => header.model.spec === spec));
-  const worlds = [...new Set(byAuthor[0].map(({ header }) => header.worldId))]
-    .filter((id) => byAuthor.every((logs) => logs.some(({ header }) => header.worldId === id)));
-  if (!worlds.length) throw new Error('No completed town is shared by all notebook authors');
-  const jobs = [];
-  for (const id of worlds) {
-    const world = await loadWorld(id);
-    for (let i = 0; i < authors.length; i++) {
-      const source = byAuthor[i].find(({ header }) => header.worldId === id);
-      const { header } = verifyReplay(source.records, world);
-      const finalNote = source.records.findLast((record) => record.type === 'night');
-      if (!finalNote) throw new Error(`${authors[i].spec} has no notebook for ${id}`);
-      for (const model of readers) {
-        const author = authors[i].spec;
-        const dirname = safeId(`${slug(author)}__${slug(model.spec)}`, 'swap pair');
-        jobs.push({
-          world, model, config: header.config, startLoop: header.config.loops,
-          initialNotebook: finalNote.notebook, swap: { author },
-          path: join(RUN_DIR, campaign, 'swap', dirname, `${id}.jsonl`),
-        });
-      }
-    }
-  }
-  return campaignJobs(jobs, 2, signal);
+  const jobs = await swapJobs({ campaign, authors, readers: models(values.readers, 'readers'), world: values.world });
+  const count = values.jobs == null ? 2 : number(values.jobs, 'jobs');
+  if (count < 1 || count > 4) throw new Error('--jobs must be between 1 and 4');
+  return campaignJobs(jobs, count, signal);
 }
 
 function terminalProvider(lines) {
@@ -163,7 +143,9 @@ async function replay(_, positionals) {
   if (positionals.length !== 1) throw new Error('Usage: ./doomloop replay FILE');
   const path = resolve(positionals[0]);
   const records = readRecords(await readFile(path, 'utf8'));
-  const world = await loadWorld(records[0]?.worldId);
+  const campaign = relative(RUN_DIR, path).split(sep)[0];
+  const id = records[0]?.worldId;
+  const world = await (/^[\w.-]+$/.test(campaign) && campaign !== '..' ? campaignWorld(campaign, id) : loadWorld(id));
   const { curve, final, loop, turn } = verifyReplay(records, world, { partial: true });
   if (final) console.log(`Verified ${world.id}: ${final.saved}/${final.total} saved across ${curve.length} day(s).`);
   else console.log(`Verified recorded play for ${world.id} through day ${loop}, turn ${turn}. No final score.`);

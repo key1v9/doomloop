@@ -94,8 +94,21 @@ export async function loadWorld(id, { generateMissing = false, save = false } = 
   return world;
 }
 
-export async function saveWorld(world) {
-  const path = join(WORLD_DIR, `${safeId(world.id, 'world ID')}.json`);
+/**
+ * The world a campaign was played on. The first run stores a copy beside its logs, so changing the generator
+ * later never breaks an old replay or a resumed game.
+ */
+export async function campaignWorld(campaign, id, { snapshot = false, ...options } = {}) {
+  const folder = join(RUN_DIR, safeId(campaign, 'campaign'), 'worlds');
+  const stored = await readIfExists(join(folder, `${safeId(id, 'world ID')}.json`));
+  if (stored != null) return JSON.parse(stored);
+  const world = await loadWorld(id, options);
+  if (snapshot) await saveWorld(world, folder);
+  return world;
+}
+
+export async function saveWorld(world, folder = WORLD_DIR) {
+  const path = join(folder, `${safeId(world.id, 'world ID')}.json`);
   try {
     await writeAtomic(path, JSON.stringify(world, null, 2) + '\n', { exclusive: true });
   } catch (error) {

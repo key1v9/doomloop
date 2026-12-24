@@ -1,5 +1,5 @@
 import { basename, join, relative, sep } from 'node:path';
-import { entries, loadWorld, readIfExists, readRecords, ROOT, RUN_DIR, safeId, WORLD_DIR } from './log.js';
+import { campaignWorld, entries, loadWorld, readIfExists, readRecords, ROOT, RUN_DIR, safeId, WORLD_DIR } from './log.js';
 
 async function gamePaths(folder, depth) {
   const list = await entries(folder);
@@ -81,7 +81,7 @@ export async function campaignReport(requested) {
   const worlds = new Map();
   await Promise.all([...new Set(logs.map(({ header }) => header.worldId))].map(async (worldId) => {
     // The analyzer reports unavailable worlds in the report's notes.
-    try { worlds.set(worldId, await loadWorld(worldId)); } catch { /* unavailable */ }
+    try { worlds.set(worldId, await campaignWorld(id, worldId)); } catch { /* unavailable */ }
   }));
   return { id, report: buildReport(games, worlds) };
 }

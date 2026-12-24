@@ -31,6 +31,9 @@ export function claudeProvider({ model, effort }) {
                 flags: [...tools.map(flagTool), ...mcp.map((server) => flagTool(server.name))],
               }));
               void process.close();
+            } else if (event.model && !event.model.startsWith(model)) {
+              reject(new ProviderError(`Claude started ${event.model} instead of ${model}`, { flags: ['model:rerouted'] }));
+              void process.close();
             }
             return;
           }
@@ -61,7 +64,7 @@ export function claudeProvider({ model, effort }) {
           const usage = normalizeUsage({
             in: (counts.input_tokens ?? 0) + (counts.cache_creation_input_tokens ?? 0) + (counts.cache_read_input_tokens ?? 0),
             cached: counts.cache_read_input_tokens, out: counts.output_tokens,
-            reasoning: counts.reasoning_output_tokens ?? counts.output_tokens_details?.reasoning_tokens,
+            reasoning: counts.reasoning_output_tokens ?? counts.output_tokens_details?.thinking_tokens,
             usd: cost - previousCost,
           });
           requireDeliveredText('Claude', text, usage);

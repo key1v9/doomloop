@@ -134,7 +134,7 @@ export function codexProvider({ model, effort }) {
             }
             const request = pending;
             const total = request.total ?? priorUsage;
-            const usage = normalizeUsage(Object.fromEntries(Object.entries(total).map(([key, value]) => [key, value - priorUsage[key]])));
+            const usage = normalizeUsage(Object.fromEntries(Object.entries(total).map(([key, value]) => [key, value == null ? null : value - (priorUsage[key] ?? 0)])));
             // Luna can put its whole reply in commentary and finish with an empty final item.
             const text = [...request.messages.values()].map((item) => item.text ?? item.raw ?? item.delta)
               .filter((part) => part.trim()).join('\n');

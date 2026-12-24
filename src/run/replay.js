@@ -7,8 +7,9 @@ import { morningMessage, nightMessage, parseNotebook, parseReply, PROTOCOL_VERSI
 export function verifyReplay(input, world, { partial = false } = {}) {
   const records = typeof input === 'string' ? readRecords(input) : input;
   const [header] = records;
-  if (header?.type !== 'header' || header.v !== 1 || !(header.protocolVersion >= 1 && header.protocolVersion <= PROTOCOL_VERSION)) {
-    throw new Error('Unsupported log or protocol version');
+  if (header?.type !== 'header' || header.v !== 1) throw new Error('Unsupported log');
+  if (header.protocolVersion !== PROTOCOL_VERSION) {
+    throw new Error(`This log was played under protocol ${header.protocolVersion}; this checkout runs protocol ${PROTOCOL_VERSION}. Verify it from the git tag protocol-${header.protocolVersion}.`);
   }
   if (header.worldId !== world.id || header.worldHash !== hashWorld(world) ||
       header.tier !== world.tier || header.seed !== world.seed) throw new Error('World metadata or hash mismatch');
@@ -58,8 +59,7 @@ export function verifyReplay(input, world, { partial = false } = {}) {
         check(record.obs, obs, 'observation');
         check(record.t0, day.now, 'starting clock');
         if (typeof record.reply !== 'string') throw new Error('Turn has no reply text');
-        // Logs from older protocols were parsed by older rules: replay what was actually executed.
-        const parsed = header.protocolVersion === PROTOCOL_VERSION ? parseReply(record.reply) : record;
+        const parsed = parseReply(record.reply);
         check(record.commands, parsed.commands, 'parsed commands');
         check(record.think, parsed.think, 'spectator thought');
         lastResult = parsed.commands.length ? day.run(parsed.commands).text : null;
@@ -72,7 +72,7 @@ export function verifyReplay(input, world, { partial = false } = {}) {
             !(day.over || day.playerDead || turn === config.turns)) throw new Error('Unexpected night');
         const ledger = day.finish();
         check(record.ledger, ledger, 'night ledger');
-        check(record.obs, nightMessage(world, ledger, config.notebook, header.protocolVersion === 1 ? null : lastResult), 'night observation');
+        check(record.obs, nightMessage(world, ledger, config.notebook, lastResult), 'night observation');
         if (typeof record.notebook !== 'string' || Array.from(record.notebook).length > config.notebook ||
           !Number.isSafeInteger(record.rawNotebookChars) || record.rawNotebookChars < Array.from(record.notebook).length) {
           throw new Error('Invalid notebook length');

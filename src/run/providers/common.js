@@ -40,17 +40,17 @@ export function resetTime(value, { relative = false } = {}) {
 export function normalizeUsage(usage = {}) {
   return Object.fromEntries(['in', 'cached', 'out', 'reasoning', 'usd'].map((key) => {
     const value = usage[key];
-    return [key, Number.isFinite(value) && value >= 0 ? value : 0];
+    return [key, Number.isFinite(value) && value >= 0 ? value : null]; // null = not reported
   }));
 }
 
 export function addUsage(total, usage) {
-  for (const [key, value] of Object.entries(normalizeUsage(usage))) total[key] += value;
+  for (const [key, value] of Object.entries(normalizeUsage(usage))) if (value != null) total[key] = (total[key] ?? 0) + value;
   return total;
 }
 
 export function requireDeliveredText(provider, text, usage) {
-  if (!text.trim() && usage.out > usage.reasoning) {
+  if (!text.trim() && usage.out > (usage.reasoning ?? 0)) {
     throw new ProviderError(`${provider} reported output tokens without delivering reply text`, { transient: true, usage });
   }
 }

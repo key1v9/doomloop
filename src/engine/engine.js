@@ -8,6 +8,7 @@ const STOP = new Set(['the', 'a', 'an', 'of', 'at', 'to', 'old', 'and']);
 const list = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`);
 const COST = { examine: 1, take: 1, drop: 1, give: 1, talk: 2, ask: 2, tell: 2, enter: 2, use: 2 };
 const FOLLOW_PATIENCE = 90;
+const TELL_WORDS = 20;
 
 /** Thrown for player mistakes: costs no time, but stops the batch. */
 class Refusal extends Error {}
@@ -72,6 +73,7 @@ export class Day {
         const n = this.npc.get(a);
         if (!n.alive) continue;
         const where = n.at ?? n.leg?.b ?? n.itin[0].place;
+        if (!this.playerDead && this.p.at === where) this.sawDeath = true;
         Object.assign(n, { alive: false, at: where, leg: null, path: [], plan: [], doing: 'dead' });
         this.dead.push({ npc: n.id, name: n.name, role: n.role, t: this.now, place: where, cause: b });
         this.log.push({ t: this.now, kind: 'death', who: n.id, place: where, text: `${n.name} dies: ${b}` });
@@ -338,6 +340,7 @@ export class Day {
     }
     if (!n) throw new Refusal('Use "tell NAME PHRASE".');
     n = this.living(n.name);
+    if (rest.trim().split(/\s+/).length > TELL_WORDS) throw new Refusal(`${n.name} has stopped listening. Say it in ${TELL_WORDS} words or fewer.`);
     const q = ` ${norm(rest)} `;
     const { hit, deny } = this.match('tell', n.id, (r) => r.say.some((g) => g.every((k) => q.includes(` ${norm(k)} `))));
     if (hit) this.fire(hit);
@@ -374,6 +377,8 @@ export class Day {
     if (!m) throw new Refusal('Use "give ITEM to NAME".');
     const i = this.held(m[1]), n = this.living(m[2]);
     const { hit, deny } = this.match('give', n.id, (r) => r.with === i.id);
+    // "give syringe to Theo" and "use syringe on Theo" mean the same thing to a player.
+    if (!hit && this.match('use', n.id, (r) => r.with === i.id).hit) return this.cmd_use(`${i.name} on ${n.name}`);
     if (!hit) throw new Refusal(deny ?? `${n.name} does not want ${i.name}.`);
     i.at = `npc:${n.id}`;
     this.fire(hit);
@@ -390,6 +395,7 @@ export class Day {
     }
     const pred = m ? (r) => r.with === i.id : (r) => !r.with;
     const { hit, deny } = this.match('use', on.id, pred);
+    if (!hit && m && this.npc.has(on.id) && this.match('give', on.id, (r) => r.with === i.id).hit) return this.cmd_give(`${i.name} to ${on.name}`);
     if (!hit) throw new Refusal(deny ?? 'That achieves nothing.');
     const at = this.p.at;
     this.pass(hit.mins ?? COST.use);
@@ -429,7 +435,8 @@ export class Day {
   /** Execute one line. Returns {cmd, ok, t0, t1, text}. */
   exec(line) {
     const cmd = line.trim().replace(/^[>\-*\s]+/, '').replace(/[.;]+$/, '');
-    const t0 = this.now, dead0 = this.dead.length;
+    const t0 = this.now;
+    this.sawDeath = false;
     let ok = true;
     this.view = [];
     if (this.over || this.playerDead) return { cmd, ok: false, t0, t1: t0, text: 'The day is over for you.' };
@@ -445,7 +452,7 @@ export class Day {
     }
     const text = this.view.join('\n');
     this.log.push({ t: t0, t1: this.now, kind: 'act', who: 'player', place: this.p.at, text: cmd, ok, result: text });
-    return { cmd, ok, t0, t1: this.now, text, sawDeath: this.dead.slice(dead0).some((d) => d.place === this.p.at) };
+    return { cmd, ok, t0, t1: this.now, text, sawDeath: this.sawDeath };
   }
 
   /** Execute a batch; stops early on an error, a death in front of you, or the end of the day. */

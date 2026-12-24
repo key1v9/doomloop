@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { Day } from '../src/engine/engine.js';
 import { playerDirectory, runGame } from '../src/run/game.js';
 import { readRecords } from '../src/run/log.js';
-import { parseNotebook, parseReply, PROTOCOL_VERSION } from '../src/run/protocol.js';
+import { MAX_COMMANDS, parseNotebook, parseReply, PROTOCOL_VERSION } from '../src/run/protocol.js';
 import { codexProvider } from '../src/run/providers/codex.js';
 import { ProviderError } from '../src/run/providers/common.js';
 import { parseModelSpec } from '../src/run/providers/index.js';
@@ -46,9 +46,9 @@ function stub(reply) {
 
 const recordsFrom = async (path) => readRecords(await readFile(path, 'utf8'));
 
-test('reply parser uses the last complete fence and accepts bare verbs', () => {
+test('reply parser runs every block in order and accepts bare verbs', () => {
   const raw = 'THINK: Find the witness.\r\n```do\r\nlook\r\n```\r\n~~~text\r\n# skip this\r\nGo Square\r\nunknown command\r\n~~~';
-  assert.deepEqual(parseReply(raw), { think: 'Find the witness.', commands: ['Go Square', 'unknown command'] });
+  assert.deepEqual(parseReply(raw), { think: 'Find the witness.', commands: ['look', 'Go Square', 'unknown command'] });
   assert.deepEqual(parseReply('My plan\n  wait 7\nLOOK.\ninspect lantern\nending soon'), {
     think: '', commands: ['wait 7', 'LOOK.', 'inspect lantern'],
   });
@@ -58,6 +58,8 @@ test('reply parser uses the last complete fence and accepts bare verbs', () => {
   }
   assert.deepEqual(parseReply('look\n```do\n# blank batch\n```'), { think: '', commands: [] });
 });
+
+test('a reply is capped at MAX_COMMANDS', () => assert.equal(parseReply('```do\n' + 'look\n'.repeat(99) + '```').commands.length, MAX_COMMANDS));
 
 test('notebook parser counts characters, cuts safely, and uses the whole untagged reply', () => {
   assert.deepEqual(parseNotebook('ignore <NOTEBOOK>a🕰bcd</NOTEBOOK> extra', 3), { notebook: 'a🕰b', rawNotebookChars: 5 });

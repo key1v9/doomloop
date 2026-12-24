@@ -12,8 +12,8 @@ if (capture) document.documentElement.classList.add('capture');
 // ---------- loading ----------
 const root = new URL('../', import.meta.url);
 const get = async (path, as = 'text') => { const r = await fetch(new URL(String(path).replace(/^\/+/, ''), root), { cache: 'no-store' }); if (!r.ok) throw new Error(`${path} answered ${r.status}`); return r[as](); };
-async function worldOf(id) { try { return await get(`worlds/${encodeURIComponent(id)}.json`, 'json'); } catch (e) { if (id === 'demo-0') return (await import('../test/demo-world.js')).demo; throw new Error(`The town "${id}" is missing from worlds/. ${e.message}`); } }
-async function load(path) { const text = await get(path), log = parseLog(text); if (!log.header) throw new Error(`${path} has no header line, so it is not a run log.`); const world = await worldOf(log.header.worldId); return { ...relive(world, log), path, size: text.length }; }
+async function worldOf(id, path = '') { const camp = /^\/?(runs\/[^/]+)\//.exec(path)?.[1]; if (camp) { const own = await get(`${camp}/worlds/${encodeURIComponent(id)}.json`, 'json').catch(() => null); if (own) return own; } try { return await get(`worlds/${encodeURIComponent(id)}.json`, 'json'); } catch (e) { if (id === 'demo-0') return (await import('../test/demo-world.js')).demo; throw new Error(`The town "${id}" is missing from worlds/. ${e.message}`); } }
+async function load(path) { const text = await get(path), log = parseLog(text); if (!log.header) throw new Error(`${path} has no header line, so it is not a run log.`); const world = await worldOf(log.header.worldId, path); return { ...relive(world, log), path, size: text.length }; }
 async function mock(who) { const { mockLog } = await import('./dev/mock.js'), world = await worldOf('demo-0'); return relive(world, parseLog(mockLog(world, who))); }
 async function choose() {
   if (Q.has('mock')) return Q.get('mock') === '2' ? [await mock('a'), await mock('b')] : [await mock(Q.get('mock') === 'b' ? 'b' : 'a')];

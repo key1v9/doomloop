@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
 import { hhmm } from '../engine/engine.js';
 import { runGame } from './game.js';
-import { checkBudgets, loadWorld, ROOT, RUN_DIR, safeId } from './log.js';
+import { campaignWorld, checkBudgets, ROOT, RUN_DIR, safeId } from './log.js';
 import { makeProvider, parseModelSpec, slug } from './providers/index.js';
 
 const STRING = { type: 'string' };
@@ -14,7 +14,7 @@ const USAGE = {
   run: 'run --model SPEC[,SPEC] [--world ID | --tier T --seeds 1,2 | --season NAME] [--campaign ID] [--jobs 2] [--loops N --turns N --notebook N]',
   status: 'status [--campaign ID]',
   report: 'report [--campaign ID]',
-  swap: 'swap --campaign ID --authors SPEC[,SPEC] --readers SPEC[,SPEC] [--world ID]',
+  swap: 'swap --campaign ID --authors SPEC[,SPEC][,blank] --readers SPEC[,SPEC] [--world ID] [--jobs 2]',
   play: 'play [--world ID] [--name NAME] [--loops N --turns N --notebook N]',
   gen: 'gen --tier T --seed N',
   replay: 'replay FILE',
@@ -60,7 +60,7 @@ function newCampaign() {
   return new Date().toISOString().replace(/[:.]/g, '-');
 }
 
-async function selectedWorlds(values) {
+async function selectedWorlds(values, campaign) {
   if (values.world && (values.tier || values.seeds)) throw new Error('Choose either --world or --tier with --seeds');
   if (!!values.tier !== !!values.seeds) throw new Error('--tier and --seeds must be supplied together');
   const name = values.season ?? (!values.world && !values.tier ? 'season-1' : null);
@@ -68,13 +68,13 @@ async function selectedWorlds(values) {
   const ids = values.world ? [values.world] : values.tier ?
     split(values.seeds, 'seeds').map((seed) => `${safeId(values.tier, 'tier')}-${number(seed, 'seeds')}`) : season.worlds;
   return Promise.all([...new Set(ids)].map(async (id) => {
-    const world = await loadWorld(id, { generateMissing: true, save: true });
+    const world = await campaignWorld(campaign, id, { generateMissing: true, save: true, snapshot: true });
     return { world, config: budgets(world, values, season.budgets) };
   }));
 }
 
 function progress({ model, world, loop, loops, turn, now, saved, usage }) {
-  const cost = model.provider === 'claude' ? `$${usage.usd.toFixed(4)}` : '—';
+  const cost = usage.usd == null ? '—' : `$${usage.usd.toFixed(4)}`;
   console.error(`${model.label}  ${world.town}/${world.id}  day ${loop}/${loops}  ${hhmm(now)}  turn ${turn}  souls ${saved}/${world.souls.length}  ${cost}`);
 }
 
@@ -117,7 +117,7 @@ async function run(values, signal) {
   const jobsCount = values.jobs == null ? 2 : number(values.jobs, 'jobs');
   if (jobsCount < 1 || jobsCount > 4) throw new Error('--jobs must be between 1 and 4');
   const campaign = safeId(values.campaign ?? newCampaign(), 'campaign');
-  const worlds = await selectedWorlds(values);
+  const worlds = await selectedWorlds(values, campaign);
   const jobs = worlds.flatMap(({ world, config }) => list.map((model) => ({
     model, world, config, path: join(RUN_DIR, campaign, slug(model.spec), `${world.id}.jsonl`),
   })));
@@ -129,7 +129,7 @@ const options = {
   run: { model: STRING, ...WORLD, ...BUDGET, campaign: STRING, jobs: STRING },
   status: { campaign: STRING },
   report: { campaign: STRING },
-  swap: { campaign: STRING, authors: STRING, readers: STRING, world: STRING },
+  swap: { campaign: STRING, authors: STRING, readers: STRING, world: STRING, jobs: STRING },
   play: { world: STRING, name: STRING, ...BUDGET },
   gen: { tier: STRING, seed: STRING },
   replay: {},

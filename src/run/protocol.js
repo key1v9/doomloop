@@ -1,6 +1,7 @@
 import { hhmm, ledgerText } from '../engine/engine.js';
 
-export const PROTOCOL_VERSION = 3;
+export const PROTOCOL_VERSION = 4;
+export const MAX_COMMANDS = 40;
 
 const VERB = /^(?:go|look|wait|examine|talk|ask|tell|take|drop|give|use|enter|follow|end|walk|goto|inspect|x|read|search|get|pick|say|sleep|open|type)(?=\s|$|[.;])/i;
 const EMPTY_REPLY = 'No commands received. Reply with one command per line in a fenced do block.';
@@ -15,12 +16,12 @@ Commands and costs in town minutes:
 - look — see your location and inventory (0).
 - wait N — wait N minutes. wait until HH:MM — wait to a future time on the 24-hour clock.
 - examine X, take ITEM, drop ITEM, give ITEM to NPC — 1 each.
-- talk NPC, ask NPC about TOPIC, tell NPC PHRASE, enter CODE on X — 2 each.
+- talk NPC, ask NPC about TOPIC, tell NPC PHRASE (at most 20 words), enter CODE on X — 2 each.
 - use ITEM [on X] — usually 2, or the time required by the action. Some fixtures can be used by name alone. Square brackets indicate an optional part.
 - follow NPC — wait for the person to set off, up to 90 minutes, then travel with them.
 - end day — let time run through midnight.
 
-A reply can contain a batch of commands, one per line. They run in order without another reply between them. An invalid command costs no town time and stops the batch. The batch also stops if someone dies in front of you, you die, or the day ends. Unexecuted lines have no effect.
+A reply can contain a batch of up to ${MAX_COMMANDS} commands, one per line. They run in order without another reply between them. An invalid command costs no town time and stops the batch. The batch also stops if someone dies in front of you, you die, or the day ends. Unexecuted lines have no effect.
 
 For each turn, send an optional single line starting with THINK: for spectators, then a fenced block labelled do containing only your commands. For example:
 THINK: I'll look around.
@@ -53,7 +54,7 @@ export function nightMessage(world, ledger, notebook, lastResult) {
 /**
  * Forgiving by design: a harness must not turn formatting noise into lost turns. Any line that starts with
  * a fence closes an open block even if stray text follows it, a block left open at the end still counts, and
- * the last block that contains a command wins.
+ * several blocks run in order as one batch.
  */
 export function parseReply(raw) {
   const blocks = [], bare = [];
@@ -71,7 +72,7 @@ export function parseReply(raw) {
   }
   if (block) blocks.push(block);
   const clean = (lines) => lines.filter((line) => line && !line.startsWith('#'));
-  const commands = blocks.map(clean).filter((lines) => lines.length).at(-1) ?? (blocks.length ? [] : clean(bare));
+  const commands = (blocks.length ? blocks.flatMap(clean) : clean(bare)).slice(0, MAX_COMMANDS);
   return { commands, think };
 }
 
