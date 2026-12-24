@@ -111,7 +111,7 @@ function terminalProvider(lines) {
 }
 
 async function play(values, _, signal, { budgets }) {
-  const world = await loadWorld(values.world ?? 'hamlet-101', { generateMissing: true, save: true });
+  const world = await loadWorld(values.world ?? 'hamlet-2612', { generateMissing: true, save: true });
   const model = parseModelSpec(`human:${values.name ?? 'local'}`);
   const path = join(RUN_DIR, 'humans', safeId(slug(model.spec), 'human player'), `${world.id}-${randomUUID()}.jsonl`);
   const input = createInterface({ input: process.stdin, output: process.stdout, terminal: process.stdin.isTTY });

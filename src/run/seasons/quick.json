@@ -1,4 +1,6 @@
 {
-  "worlds": ["hamlet-101"],
-  "budgets": { "loops": 3, "turns": 10, "notebook": 1000 }
+  "name": "Quick check",
+  "worlds": [
+    "hamlet-2612"
+  ]
 }

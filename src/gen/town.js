@@ -20,14 +20,14 @@ export function random(seed) {
   return { int, shuffle, pick: (a) => a[int(a.length)] };
 }
 
-const locations = {
+export const locations = {
   inn: ['Anchor Inn', 'Six hooks for coats. Seven for hats. A brass rail for habitual guests.'],
   square: ['Market Square', 'A canvas cinema screen billows over the potato stalls.'],
   pier: ['Packet Pier', 'A plank walks up and down with the lake. Mail boat twice a week, weather permitting.'],
   bakery: ['Steam Bakery', 'Rye, caraway and a little soft coal. Half the loaves are spoken for.'],
   bridge: ['Toll Bridge', 'Two pennies across the cut. The return fare has just gone up.'],
   lift: ['Grain Exchange', 'A goods cage runs up six floors through a smell of warm oats.'],
-  tonic: ['Apothecary', 'The blue bottles in the window hold tap water. It sells the others.'],
+  tonic: ['Apothecary', 'The blue bottles in the window hold tap water, for show. They sell the others.'],
   duel: ['Rifle Club', 'A stuffed elk wears last year’s medal. The eyes cost extra.'],
   dog: ['Ice House', 'A barrow track leads out onto the last of the shore ice.'],
   gas: ['Boarding House', 'The landlady takes in railway men and lets out trousers.'],
@@ -47,7 +47,7 @@ const locations = {
   market: ['Auction Rooms', 'A hall of other people’s chairs. The best ones face the door.'],
 };
 
-const localNames = {
+export const localNames = {
   bakery: ['Steam Bakery', 'Co-op Bakery', 'Railway Bakery'],
   bridge: ['Toll Bridge', 'Swing Bridge', 'Canal Bridge'],
   lift: ['Grain Exchange', 'Malt Warehouse', 'Oat Silo'],
@@ -96,6 +96,9 @@ const surnames = (
   'Wolff Zell Zimmer Bauer Kovacs Rubin Kraus Nyberg Weiss Dvorak Berg Lundgren'
 ).split(' ');
 const looks = [
+  'A straw hat with a mourning band.', 'A fountain pen leaking into a top pocket.',
+  'Carbolic soap and a hint of rum.', 'A new collar on an old coat.', 'A scar in the shape of a comma.',
+  'A kerchief printed with flags.',
   'A gold tooth. A habit of checking it.',
   'Boots blacked right up to the split.',
   'A red thread tied round one finger.',
@@ -116,6 +119,9 @@ const looks = [
   'A creased photograph tucked into a cuff.',
 ];
 const morning = [
+  'The news is in. Nothing about us, thank goodness.', 'Kept a place in the queue for my sister. She’s still in bed.',
+  'The kettle’s gone through the bottom again.', 'I get the crusts. A privilege of rank.', 'I miss working nights.',
+  'A lovely day if it holds.',
   'Slept right through the milk train. First time in years.',
   'It was light at five. I looked twice.',
   'Have a mint. They’re stuck together, take two.',
@@ -136,6 +142,9 @@ const morning = [
   'My mother would have been eighty today. We’d have gone fishing.',
 ];
 const evening = [
+  'Eight hours on my feet. My boots will walk home alone.', 'The moon ought to be up by now.',
+  'I’ll be lucky to catch the last boat.', 'I’ve missed the soup again.', 'I keep thinking it’s Friday.',
+  'Still light in the windows. That’s something.',
   'I promised I’d be home before dark. Never said which dark.',
   'There’s a chair by the stove with my shape in it.',
   'I’ll walk back slowly. The house is awfully quiet.',

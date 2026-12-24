@@ -1,4 +1,5 @@
-import { first, flag, set, all, windowOf } from './build.js';
+import { first, flag, set, all, not, windowOf } from './build.js';
+import { bellShy } from './conversation.js';
 
 export function cinema(c, helper, n, at) {
   const { incident, hazard, local, fixture, ask, jobs, op, w, v } = c;
@@ -120,7 +121,7 @@ export function ferry(c, helper, n, at) {
   jobs.push([
     [
       use(t, 'capstan', 'ferry capstan', 37, 'You reset the guide. The rope clears the drum by an inch.', {
-        tool: 'spanner',
+        tool: 'driver',
         from,
         needs: [helper.id],
         check: flag('booked'),
@@ -132,7 +133,10 @@ export function ferry(c, helper, n, at) {
 }
 
 export function alarm(c, murder, n, at) {
-  const { incident, hazard, local, fixture, use, jobs, v } = c;
+  const { incident, hazard, local, fixture, rule, use, jobs, v } = c;
+  // The mare minds one thing, and the driver says which.
+  const flags = c.r.int(2) === 0,
+    tack = flags ? ['blinkers', 'horse blinkers'] : ['bonnet', 'felt ear bonnet'];
   const t = incident(
     'brigade',
     [n],
@@ -148,8 +152,10 @@ export function alarm(c, murder, n, at) {
     n,
     'brigade driver',
     'brushing a mare',
-    'She stood through a whole fire once. Then they waved those all-clear flags.',
-    'She doesn’t mind a thing in those blinkers.',
+    'She stood through a whole fire once. Then they ' + (flags ? 'waved the all-clear.' : 'rang the all-clear.'),
+    flags ? 'She doesn’t mind a thing in those blinkers.' : 'She doesn’t mind a thing in that bonnet.',
+    0,
+    flags ? undefined : bellShy,
   );
   fixture(
     'inn',
@@ -157,11 +163,23 @@ export function alarm(c, murder, n, at) {
     'horse blinkers',
     v(
       'Leather cups with a buckle missing. The brigade colours have faded.',
-      'The mare’s name is stamped on them. A strap has come loose.',
-      'Brigade issue. The mare could see round that torn strap.',
+      'Eye cups on a cracked strap. A buckle has come loose.',
+      'Brigade issue. She could see round that torn strap.',
     ),
     flag('brigade'),
-    'The mare chews the bit.',
+    flags ? 'The mare chews the bit.' : 'Back on their nail.',
+  );
+  fixture(
+    'inn',
+    'bonnet',
+    'felt ear bonnet',
+    v(
+      'Two felt sleeves for a horse’s ears. The ties are in a knot.',
+      'Quilted like a teapot cosy. Holes for a forelock, none for the ears.',
+      'Red felt, thickly stuffed. The moths have been at the lining.',
+    ),
+    flag('brigade'),
+    flags ? 'Back on its nail.' : 'The mare chews the bit.',
   );
   fixture(
     murder.place,
@@ -175,16 +193,40 @@ export function alarm(c, murder, n, at) {
     flag('alarm'),
     'A loose tongue swings in the bell.',
   );
+  c.w.npcs.find((x) => x.id === murder.victims[0]).lines.unshift({ if: flag('alarm'), text: '“They’ve shut the hall. Best booking I never played.”' });
+  const wired = c.r.int(3)!==0;
+  let release;
+  if(wired){
+    const s=c.secret(murder,'alarm release number','number',null,true);
+    const box=c.w.fixtures.find(f=>f.id==='alarm');
+    box.desc.at(-1).text+=' The cord is sealed behind four dials.';
+    box.desc.splice(1,0,{if:flag('unsealed'),text:'The cord hangs free. The brigade will close the hall on a single pull.'});
+    c.ask(n,'the alarm release','“'+s.lead+'”',{topic:['alarm','release']});
+    c.rule('enter','alarm','The brass seal drops away.',{code:s.key,then:[set('unsealed')]});
+    release='enter '+s.key+' on fire alarm';
+  }
   const ring = use(
     murder,
     'alarm',
     'fire alarm',
     6,
     'The hall closes for the day. A groom runs for the brigade mare.',
-    { effects: [set('alarm')], deny: 'The ushers have barred the doors.' },
+    { effects: [set('alarm')], check:wired?flag('unsealed'):undefined,deny: wired?'The brigade driver has the combination on file.':'The ushers have barred the doors.' },
   );
-  c.signal('flags', 'inn', at - 65, '“Flags up at dusk for the all-clear.” The mare rolls an eye.', flag('alarm'));
-  const calm = use(t, 'blinkers', 'horse blinkers', 35, 'The mare settles. The brigade goes out on foot.', {
+  if(release){ring.mins+=2;ring.commands.unshift(release);}
+  c.signal(
+    'flags',
+    'inn',
+    at - 65,
+    flags ? '“Flags up at dusk for the all-clear.” The mare rolls an eye.' : '“They’ll ring the all-clear at dusk.” The mare’s ears go flat.',
+    flag('alarm'),
+  );
+  rule('use', flags ? 'bonnet' : 'blinkers', flags ? 'It fits. A groom shakes out a towel and she takes the stall door off.' : 'It fits. A groom drops a pail and she takes the stall door off.', {
+    mins: 35,
+    if: all(flag('alarm'), not(flag('brigade'))),
+    deny: 'The driver keeps the harness locked away between alarms.',
+  });
+  const calm = use(t, ...tack, 35, 'The mare settles. The brigade goes out on foot.', {
     needs: ['murder'],
     check: flag('alarm'),
     deny: 'The driver keeps the harness locked away between alarms.',

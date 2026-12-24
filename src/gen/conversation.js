@@ -168,6 +168,13 @@ export const topics = {
   ],
 };
 
+// The same mare in a town where the brigade rings instead of waving.
+export const bellShy = [
+  'She’ll stand for anything if she can’t hear the bell.',
+  'It’s the clang that does it. You could wave a circus at her.',
+  'It’s all in the ears with her. She’s quiet as a mouse till it rings.',
+];
+
 export function neighbourhood(c, witnesses, cop) {
   const { w, r, ask, v, fixture } = c;
   // Wire staff meet for breakfast and leave for three different counters.

@@ -1,14 +1,14 @@
 import { hhmm } from '../engine/engine.js';
-import { flag, set, first, all, windowOf } from './build.js';
+import { flag, set, first, all, not, gone, windowOf } from './build.js';
 import { around } from './conversation.js';
 
 // The same square tool fits several otherwise unrelated jobs.
 export function accident(c, kind, n, at, early) {
-  const { r, v, w, incident, site, fixture, item, rule, local, hazard, jobs, use, op, signal } = c;
+  const { r, v, w, incident, site, fixture, item, decoy, rule, local, hazard, jobs, use, op, signal } = c;
   const p = kind,
     who = first(n),
     hour = around(at),
-    tool = 'spanner';
+    tool = 'driver';
   const starts = early ? 0 : 490 + r.int(9) * 10;
   const from = early ? 0 : at - 185;
   const make = (title, cause, blurb) => incident(kind, [n], p, at, title, cause, blurb);
@@ -80,16 +80,17 @@ export function accident(c, kind, n, at, early) {
       'No daylight through that hinge now.',
       starts,
     );
+    // Two spares in town. The keeper can only hold the one that bites.
+    const [thread, other] = r.shuffle(['fine', 'coarse']);
+    const cut = { fine: 'Threads as close as a comb.', coarse: 'A thread you could run a fingernail along.' };
     const source = item(
       site(p),
       'bolt',
-      'hinge bolt',
-      v(
-        'Bright steel with a loose square nut.',
-        'A long pin with a square nut on the end.',
-        'Greasy threads. The square nut still turns.',
-      ),
+      thread + '-threaded bolt',
+      cut[thread] +
+        v(' Bright steel with a loose square nut.', ' There’s a square nut on the end.', ' The square nut still turns.'),
     );
+    decoy(site(p, source), 'wrongbolt', other + '-threaded bolt', cut[other] + ' Otherwise a perfectly good bolt.');
     c.trace(n, 'the spare', source);
     fixture(
       p,
@@ -102,7 +103,12 @@ export function accident(c, kind, n, at, early) {
       ),
       flag(kind),
       'One bright bolt, tight against its washer.',
-    );
+    ).desc.at(-1).text += ' The hole has a ' + thread + ' thread.';
+    rule('give', n.id, '“Wrong thread. It’d hold until somebody stood on it.” The bolt comes straight back.', {
+      with: 'wrongbolt',
+      if: not(flag('held')),
+      then: [['move', 'wrongbolt', 'player']],
+    });
     rule('give', n.id, '“I’ve got the head. You’ll have to tighten the nut on the hinge.”', {
       with: 'bolt',
       then: [set('held')],
@@ -114,7 +120,7 @@ export function accident(c, kind, n, at, early) {
       needs: ['held'],
       deny: 'No purchase unless the keeper has a bolt to hold underneath.',
     });
-    const give = op('held', p, at - 28, 1, ['give hinge bolt to ' + who], { from, with: 'bolt', spend: 'bolt' });
+    const give = op('held', p, at - 28, 1, ['give ' + thread + '-threaded bolt to ' + who], { from, with: 'bolt', spend: 'bolt' });
     jobs.push([[give, fit]]);
     hazard(t, 'The deck tips. A cap comes up downstream.');
   } else if (kind === 'lift') {
@@ -264,7 +270,7 @@ export function accident(c, kind, n, at, early) {
 }
 
 export function emergency(c, kind, n, at) {
-  const { w, v, site, item, local, incident, hazard, jobs, use, fixture } = c;
+  const { w, r, v, site, item, decoy, rule, local, incident, hazard, jobs, use, fixture } = c;
   const who = first(n),
     from = at - 72;
   if (kind === 'bee') {
@@ -277,16 +283,37 @@ export function emergency(c, kind, n, at) {
       'Throat closed after a bee sting.',
       'A second spring among the hives.',
     );
+    if (c.r.int(2)){
+      const source=item(site(kind),'veil','wire veil',v('Fine mesh. The drawstring still works.','A stiff brim and a curtain of black gauze.','A net hood with a patch under one ear.'));
+      local(t,n,'beekeeper','sewing torn mesh','My last hood tore. I open the queen cell after lunch.','A bee walked right across my nose. On the outside.',580);
+      c.trace(n,'the spare hood',source);
+      fixture(kind,'notice','hive roster',v('The old hood is crossed off the list. The mesh is torn.','A smear of honey on a requisition for protective netting.','No spare mesh in stock. All hoods out for repair.'),flag(kind),'The new hood is signed for.');
+      c.rule('give',n.id,'The drawstring pulls tight. The keeper tests it with one finger.',{with:'veil',if:['before',from],deny:'The hive is already open.',then:[set(kind),['doing',n.id,'working under mesh']]});
+      c.signal('sting',kind,from,'A bee lands on exposed skin. '+who+' draws a thin breath.',['not',flag(kind)]);
+      jobs.push([[c.op(kind,kind,from,1,['give wire veil to '+who],{with:'veil',spend:'veil',from:660})]]);
+      hazard(t,'The bees go on working.');
+      return;
+    }
+    // Two ampoules from one field kit. Only the doctor's note tells them apart.
+    const [band, other] = r.shuffle(['red', 'green', 'white', 'blue']);
     const source = item(
       site(kind),
       'ampoule',
-      'adrenaline ampoule',
+      band + '-banded ampoule',
       v(
-        'Brown glass, a needle and a warning about sudden swelling.',
-        'A field kit for a closing throat. The seal is intact.',
-        'Emergency stimulant for shock. The glass snaps at the neck.',
+        'Brown glass and a needle. The small print has rubbed off.',
+        'Half of a doctor’s field kit. The stopper is intact.',
+        'The glass snaps at the neck. The label went through the wash.',
       ),
     );
+    decoy(site(kind, source), 'sedative', other + '-banded ampoule', 'Brown glass and a needle. Half of a doctor’s field kit.');
+    rule('use', n.id, who + ' stops worrying and starts to nod off. The throat is no better.', {
+      with: 'sedative',
+      mins: 12,
+      then: [gone('sedative')],
+      deny: 'There’s no pulse.',
+      if: ['before', at],
+    });
     local(
       t,
       n,
@@ -302,9 +329,9 @@ export function emergency(c, kind, n, at) {
       'notice',
       'hive roster',
       v(
-        'A doctor’s note in the margin. “Adrenaline at the first sign of swelling.”',
-        'Beside the keeper’s initials someone has drawn an ampoule and a swollen neck.',
-        'One entry in red pencil. “Sting reaction. Emergency injection.”',
+        'A doctor’s note in the margin. “At the first swelling, the ' + band + ' band. The other’s for nerves.”',
+        'Beside the keeper’s initials someone has drawn a swollen neck and a ' + band + ' band.',
+        'One entry in pencil. “Sting reaction. Injection, ' + band + ' band, once the throat swells.”',
       ),
       flag(kind),
       'The queen cell is shut again.',
@@ -353,7 +380,7 @@ export function emergency(c, kind, n, at) {
       'winch',
       'diving winch',
       v(
-        'A loose ratchet on a square spindle. Hauling by hand would take half an hour at least.',
+        'A loose ratchet on a square spindle. Half an hour’s hauling by hand, at least.',
         'The drum slips under load. Its square-headed adjuster has worked loose.',
         'A square nut wobbles on the ratchet. Once set, the drum turns by hand.',
       ),
@@ -361,7 +388,7 @@ export function emergency(c, kind, n, at) {
       'A pair of lead boots drips on the boards.',
     );
     const prime = use(t, 'winch', 'diving winch', 18, 'The ratchet engages. The hand grip is steady now.', {
-      tool: 'spanner',
+      tool: 'driver',
       id: 'ratchet',
       by: at - 36,
       deny: 'No time left to set the ratchet and haul a diver up.',

@@ -21,10 +21,11 @@ const scraps = [
   'A folded note under the watch strap',
 ];
 const debris = ['incident book', 'police docket', 'claims register', 'inquest file', 'duty log'];
-const words = [
-  'Nim Vek Tar Oss Vel Kel Ber Fin Zor Kes Hel Nor Ar Ves Brin Fen Dor Vun Wex Ald',
-  'sa di ra li so ve en an er un ar ik ol um or',
-  'vik mund feld roth bach heim witz wald beck mann sen stein lund burg holt',
+// Large enough that reading a list of names to somebody all afternoon is not a plan.
+export const words = [
+  'Nim Vek Tar Oss Vel Kel Ber Fin Zor Kes Hel Nor Ar Ves Brin Fen Dor Vun Wex Ald Bar Cor Dal Eck Gam Gor Hal Il Jor Kor Lam Lor Mal Mer Nar Pel Quen Rad Sel Tor Ul Var Wol Zan',
+  'sa di ra li so ve en an er un ar ik ol um or al be da el fa ga in ka lo me na on pe ri ta',
+  'vik mund feld roth bach heim witz wald beck mann sen stein lund burg holt berg dorf gard haus kamp mark nau rup stad thal voort wick zell',
 ];
 const letters = (s) => s.split(' ');
 
@@ -33,12 +34,38 @@ export function clues(ctx, witnesses, maxDepth) {
   const unused = r.shuffle(boxes),
     bodies = r.shuffle(scraps),
     reports = r.shuffle(debris);
-  const crews = r.shuffle(['porters', 'carters', 'couriers']);
+  const crews = r.shuffle(['porters', 'carters', 'couriers', 'cabmen', 'printers', 'stewards']);
   const subjects = r.shuffle(witnesses);
   const kinds = r.shuffle(['body', 'voice', 'hearing', 'report']);
   // The first chain always reaches back across midnight.
   const late = kinds.findIndex((k) => k === 'voice' || k === 'hearing');
   [kinds[0], kinds[late]] = [kinds[late], kinds[0]];
+  const wheels = ctx.deck(...[
+    'Four worn number wheels. ', 'Four brass dials, zero to nine. ', 'Four digits on the lock. ', 'A four-figure lock, recently oiled. ',
+    'Four little windows with a number in each. ', 'It wants four figures and some patience. ',
+  ].map((s) => () => s));
+  const filed = ctx.deck(
+    (box) => 'A copy went into the ' + box, (box) => 'Filed in the ' + box, (box) => 'Last entry in the ' + box,
+    (box) => 'It was tidied into the ' + box, (box) => 'The only copy lives in the ' + box,
+  );
+  const wired = ctx.deck(
+    (who) => who + ' takes that wire.', (who) => 'Only ' + who + ' signs for that dispatch.', (who) => 'The late copy goes to ' + who + '.',
+    (who) => 'It comes down the wire to ' + who + '.', (who) => who + ' gets it by wire, after hours.',
+  );
+  const early = ctx.deck(
+    (hour) => '“I take that wire around ' + hour + ' on the late shift.”', (hour) => '“It’s in the late dispatch, due about ' + hour + '.”',
+    (hour) => '“You’re early. That’ll be on the evening tape, about ' + hour + '.”', (hour) => '“Not down yet. The line clears about ' + hour + ' tonight.”',
+    (hour) => '“Come back about ' + hour + ' tonight. Bring a biscuit.”',
+  );
+  const recited = ctx.deck(
+    (crew) => 'The ' + crew + ' call it out over supper.', (crew) => 'The ' + crew + ' read the slips aloud when they eat.',
+    (crew) => 'It’s in the roll the ' + crew + ' recite over their evening meal.', (crew) => 'The ' + crew + ' have it by heart. They can’t eat supper without it.',
+  );
+  const carried = ctx.deck(
+    (who) => who + ' keeps a copy close. ‘Over my dead body,’ they said.', (who) => who + ' carries it. It’ll come out with the personal effects.',
+    (who) => who + ' keeps it on hand for the undertaker. Nobody else gets a look.', (who) => who + ' sewed it into a coat lining and never takes the coat off.',
+    (who) => who + ' won’t be parted from it in this life.',
+  );
   let depth = maxDepth,
     index = 0;
 
@@ -83,7 +110,7 @@ export function clues(ctx, witnesses, maxDepth) {
         place,
         lock,
         name,
-        v('Four worn number wheels. ', 'Four brass dials, zero to nine. ', 'Four digits on the lock. ') + inner.lead,
+        wheels() + inner.lead,
         ['flag', lock],
         scrap,
       );
@@ -104,42 +131,34 @@ export function clues(ctx, witnesses, maxDepth) {
       const source = rule('examine', lock, message, { if: f.open });
       carrier(kind, place, ['enter ' + inner.key + ' on ' + name, 'examine ' + name], source.id);
       lead =
-        v('A copy went into the ' + name, 'Filed in the ' + name, 'Last entry in the ' + name) +
-        ' ' +
-        mark(place) +
-        '.';
+        filed(name) + ' ' + mark(place) + '.';
     } else if (kind === 'voice') {
       const n = speaker || subjects.shift() || r.pick(witnesses);
-      const from = 930 + r.int(21) * 10,
+      const from = 1170 + r.int(12) * 10,
         p = n.itin.at(-1).place;
       const hint = about.toLowerCase();
+      // “ringer” should find “relief ringer’s surname” as surely as the whole phrase does.
+      const stem = hint.replace(/ (number|word|combination|surname|alias|name)$/, '');
+      const topic = [...new Set([stem, stem.replace(/’s$/, '')])];
       const source = ask(n, hint, '“' + message + '”', {
-        if: ['after', from],
+        if: ['after', from],topic,
         deny: '“No wire yet.”',
       });
       const hour = around(from);
       ask(
         n,
         hint,
-        v(
-          '“I take that wire around ' + hour + ' on the late shift.”',
-          '“It’s in the late dispatch, due about ' + hour + '.”',
-          '“You’re early. That’ll be on the evening tape, about ' + hour + '.”',
-        ),
-        { if: ['before', from] },
+        early(hour),
+        { if: ['before', from],topic },
       );
       ctx.signal('tape' + id, p, from, 'The wire chatters. ' + n.name.split(' ')[0] + ' tears off a strip.');
       carrier(kind, p, ['wait until ' + hhmm(from + 15), 'ask ' + n.name + ' about ' + hint], source.id);
       const who = n.name.split(' ')[0];
-      lead = v(
-        who + ' takes that wire.',
-        'Only ' + who + ' signs for that dispatch.',
-        'The late copy goes to ' + who + '.',
-      );
+      lead = wired(who);
     } else if (kind === 'hearing') {
       const p = site(t.place),
         crew = crews.pop(),
-        from = 1020 + r.int(16) * 10;
+        from = 1110 + r.int(17) * 10;
       const room = w.places.find((x) => x.id === p);
       room.desc += ' The ' + crew + ' eat here around ' + around(from) + ' in the evening.';
       const event = {
@@ -154,13 +173,11 @@ export function clues(ctx, witnesses, maxDepth) {
       };
       w.events.push(event);
       carrier(kind, p, ['wait until ' + hhmm(from + 5)], event.id);
-      lead = v(
-        'The ' + crew + ' call it out over supper.',
-        'The ' + crew + ' read the slips aloud when they eat.',
-        'It’s in the roll the ' + crew + ' recite over their evening meal.',
-      );
+      lead = recited(crew);
     } else {
-      const death = r.pick(w.tragedies.filter((a) => !a.secondOrder && a !== t && a.at <= 1230));
+      const candidates=w.tragedies.filter((a) => !a.secondOrder && a !== t && a.at <= 1260);
+      const later=candidates.filter(a=>a.at>t.at);
+      const death = r.pick(later.length?later:candidates);
       const n = w.npcs.find((n) => n.id === death.victims[0]);
       const p = death.place,
         who = n.name.split(' ')[0];
@@ -168,11 +185,7 @@ export function clues(ctx, witnesses, maxDepth) {
       if (kind === 'body') {
         const source = rule('examine', n.id, bodies.pop() + '. ' + message, { if: ['dead', n.id] });
         carrier(kind, p, [wait, 'examine ' + n.name], source.id);
-        lead = v(
-          who + ' keeps a copy close. ‘Over my dead body,’ they said.',
-          who + ' carries it. It’ll come out with the personal effects.',
-          who + ' keeps it on hand for the undertaker. Nobody else gets a look.',
-        );
+        lead = carried(who);
       } else {
         const name = reports.pop(),
           f = 'report' + id;
@@ -198,11 +211,11 @@ export function clues(ctx, witnesses, maxDepth) {
         );
       }
     }
-    return { key: value, lead };
+    return { key: value, lead, id };
   }
-  return (t, about, type = 'word', speaker) => {
-    const levels = speaker ? 1 : depth;
-    if (!speaker) depth = depth === maxDepth ? 1 : depth + 1;
+  return (t, about, type = 'word', speaker, direct=false) => {
+    const levels = speaker || direct ? 1 : depth;
+    if (!speaker && !direct) depth = depth === maxDepth ? 1 : depth + 1;
     return hide(t, about, type, levels, speaker);
   };
 }

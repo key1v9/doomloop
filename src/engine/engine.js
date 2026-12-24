@@ -388,6 +388,9 @@ export class Day {
   cmd_use(arg) {
     const m = arg.match(/^(.+?)\s+(?:on|with|in|at|against)\s+(.+)$/i);
     let i, on;
+    // "use blinkers on mare" where the blinkers are a fixture here: work the fixture.
+    const fixed = m && !this.find(m[1], this.pack(), 'item') && this.find(m[1], this.fixtures(), 'thing');
+    if (fixed) return this.cmd_use(fixed.name);
     if (m) { i = this.held(m[1]); on = this.target(m[2]); } else {
       // Bare "use X": a held item, or a fixture worked by hand.
       i = this.find(arg, this.pack(), 'item');

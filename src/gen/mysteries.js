@@ -19,12 +19,12 @@ export function warning(c, kind, n, at, early) {
     const t = make('The blue dose', 'Drank liniment from a bottle marked tonic.', 'Only the label is right.');
     const act = proof(
       t,
-      'recalled batch number',
-      '“That’s my number.” The cork goes back in.',
-      '“Anybody can shout poison. What’s the number on the recall?”',
-      'number',
+      'recalled maker’s name',
+      '“That’s the name on mine.” The cork goes back in.',
+      '“Anybody can shout poison. Whose name is on the recall?”',
     );
-    const store = item(
+    const alternate = r.int(5) === 0;
+    const store = alternate && item(
       site(p),
       'saline',
       'saline flask',
@@ -39,10 +39,18 @@ export function warning(c, kind, n, at, early) {
       n,
       'tailor',
       'measuring a dose',
-      'I take the blue one about ' + hour + '. If I knew which batch they recalled I might think twice.',
+      'I take the blue one about ' + hour + '. If I knew whose bottles they recalled I might think twice.',
       'I’ll stick to the cough.',
       early ? 0 : 620,
     );
+    if(!alternate){
+      const bottle=c.w.rules.find(x=>x.on===n.id && x.hint==='the blue bottle');
+      bottle.text='“It’s sealed. Only a recall notice would stop me.”';
+      fixture(p,'tray','tonic tray',v('A paper seal holds the bottle in place. The maker’s stamp is smudged.', 'Recall circular under the sealed bottle. Someone tore off the maker’s name.', 'A blue bottle sealed to the tray. Recalled by maker, not by colour.'),flag(kind),'The bottle is set aside for return.');
+      jobs.push([[act]]);
+      hazard(t, who + ' reaches for the counter and misses.');
+      return;
+    }
     c.trace(n, 'the saline', store);
     fixture(
       p,
@@ -60,7 +68,7 @@ export function warning(c, kind, n, at, early) {
       t,
       'tray',
       'tonic tray',
-      29,
+      133,
       'You steam the label loose and put it on the saline. Same blue glass.',
       { tool: 'saline', consume: true, deny: 'The glass is already empty.' },
     );
@@ -87,8 +95,9 @@ export function warning(c, kind, n, at, early) {
       'I preferred swords anyway.',
       early ? 0 : 625,
     );
-    const late = at - 135;
-    const office = item(
+    const late = at - 80;
+    const alternate = r.int(5) === 0;
+    const office = alternate && item(
       site(p),
       'wire',
       'urgent telegram',
@@ -98,6 +107,15 @@ export function warning(c, kind, n, at, early) {
         'A berth on the packet boat. Valid at check-in only.',
       ),
     );
+    if(!alternate) {
+      const boat=c.w.rules.find(x=>x.on===n.id && x.hint==='the boat');
+      boat.text='“My berth went to another man. I’m free to settle the challenge.”';
+      boat.hint='the challenge';boat.topic=['challenge','boat'];
+      fixture(p,'pistols','pistol case',v('A letter in two inks. The first signature is scraped away.', 'A challenge on stolen stationery. The real author signs under an alias.', 'The signature is a tracing. The ink is still wet.'),flag(kind),'An empty case.');
+      jobs.push([[act]]);
+      hazard(t,'Two shots. Only one apology.');
+      return;
+    }
     c.trace(n, 'the shipping wire', office);
     fixture(
       p,
@@ -304,7 +322,6 @@ export function night(c, kind, n, at) {
         'A hefty bar with a notched end.',
       ),
     );
-    w.items.at(-1).if = flag('rack');
     local(
       t,
       n,
@@ -315,7 +332,7 @@ export function night(c, kind, n, at) {
       635,
     );
     c.trace(n, 'the harness rack', place);
-    fixture(
+    const rack = fixture(
       place,
       'rack',
       'harness rack',
@@ -327,6 +344,15 @@ export function night(c, kind, n, at) {
       flag('rack'),
       'The handle clip hangs open.',
     );
+    const chained=c.r.int(2)===0;
+    if(chained){
+      w.items.at(-1).if=flag('rack');
+      w.items.at(-1).custody='locked';
+    }else{
+      rack.desc.at(-1).text='Four wheels on the brake release. '+s.lead;
+      rack.desc[0].text='The brake cable is free.';
+      c.trace(n,'the missing handle',place);
+    }
     fixture(
       p,
       'wagon',
@@ -339,14 +365,14 @@ export function night(c, kind, n, at) {
       flag(kind),
       'Brake on. Mail aboard.',
     );
-    rule('enter', 'rack', 'The clip springs back. The handle drops to the floor.', {
+    rule('enter', 'rack', chained?'The clip springs back. The handle drops to the floor.':'The cable lock slips free.', {
       code: s.key,
       then: [set('rack')],
     });
     const brake = use(t, 'wagon', 'mail cart', 30, 'You fit the handle and wind on the brake. The cart rocks once.', {
       tool: 'handle',
       consume: true,
-      deny: 'The wheel is already turning.',
+      deny: 'The cable lock on the harness rack must be free.',check:flag('rack'),needs:['rack'],
     });
     jobs.push([[op('rack', place, at - 30, 2, ['enter ' + s.key + ' on harness rack']), brake]]);
   } else if (kind === 'heart') {
@@ -454,7 +480,9 @@ export function night(c, kind, n, at) {
 }
 
 export function dam(c, pair, speakers, at) {
-  const { v, incident, hazard, local, fixture, rule, site, item, secret, op, jobs, use, ask } = c;
+  const { r, v, incident, hazard, local, fixture, rule, site, item, decoy, secret, op, jobs, use, ask } = c;
+  const [shape, wrong] = r.shuffle(['triangular', 'five-sided', 'slotted']);
+  const [arm, spare] = r.shuffle(['long', 'short']);
   const t = incident(
     'dam',
     pair,
@@ -486,13 +514,16 @@ export function dam(c, pair, speakers, at) {
   const where = item(
     site('dam'),
     'crank',
-    'gate crank',
-    v(
-      'A heavy arm with a triangular shank.',
-      'A triangle of polished steel on an iron arm.',
-      'Triangular shaft. It takes both hands to turn.',
-    ),
+    arm + ' crank',
+    v('A heavy arm with a ', 'Polished steel on an iron arm. A ', 'It takes both hands to turn. A ') + shape + ' shank.',
   );
+  decoy(site('dam', where), 'sluicecrank', spare + ' crank', 'An iron arm with a ' + wrong + ' shank. Somebody’s initials on the grip.');
+  rule('use', 'overflow', 'The ' + wrong + ' shank turns and the gate doesn’t. Half an hour, and some skin.', {
+    with: 'sluicecrank',
+    mins: 30,
+    if: not(flag('dam')),
+    deny: 'The gate’s already up.',
+  });
   c.trace(pair[1], 'the crank', where);
   const codes = ['upper', 'lower'].map((side, i) => {
     const s = secret(t, side + ' seal number', 'number', speakers[i]);
@@ -517,9 +548,9 @@ export function dam(c, pair, speakers, at) {
     'overflow',
     'overflow gate',
     v(
-      'A triangular socket behind two brass tabs.',
-      'Two seals block the triangular winding shaft.',
-      'The winding hole has three sides. Two catches cross it.',
+      'A ' + shape + ' socket behind two brass tabs.',
+      'Two seals block the ' + shape + ' winding shaft.',
+      'The winding hole is ' + shape + '. Two catches cross it.',
     ),
     flag('dam'),
     'The lake falls an inch at a time.',

@@ -1,0 +1,2130 @@
+{
+  "v": 1,
+  "id": "hamlet-2612",
+  "tier": "hamlet",
+  "seed": 2612,
+  "start": 360,
+  "end": 1440,
+  "carry": 4,
+  "startPlace": "inn",
+  "loops": 5,
+  "turns": 14,
+  "notebook": 1400,
+  "places": [
+    {
+      "id": "station",
+      "name": "Railway Station",
+      "kind": "station",
+      "x": 90,
+      "y": 9,
+      "desc": "The timetable is behind glass. So is the station cat.",
+      "aliases": [
+        "timetable",
+        "cat",
+        "glass"
+      ]
+    },
+    {
+      "id": "inn",
+      "name": "Anchor Inn",
+      "kind": "inn",
+      "x": 49,
+      "y": 13,
+      "desc": "Six hooks for coats. Seven for hats. A brass rail for habitual guests.",
+      "aliases": [
+        "rail",
+        "hooks",
+        "coats",
+        "hats"
+      ]
+    },
+    {
+      "id": "square",
+      "name": "Market Square",
+      "kind": "square",
+      "x": 50,
+      "y": 46,
+      "desc": "A canvas cinema screen billows over the potato stalls.",
+      "aliases": [
+        "screen",
+        "stalls",
+        "potatoes"
+      ]
+    },
+    {
+      "id": "lift",
+      "name": "Malt Warehouse",
+      "kind": "lift",
+      "x": 6,
+      "y": 12,
+      "desc": "A goods cage runs up six floors through a smell of warm oats.",
+      "aliases": [
+        "oats",
+        "sacks"
+      ]
+    },
+    {
+      "id": "tonic",
+      "name": "Apothecary",
+      "kind": "tonic",
+      "x": 9,
+      "y": 43,
+      "desc": "The blue bottles in the window hold tap water, for show. They sell the others.",
+      "aliases": [
+        "blue bottles",
+        "bottles",
+        "water"
+      ]
+    },
+    {
+      "id": "murder",
+      "name": "Dance Hall",
+      "kind": "murder",
+      "x": 91,
+      "y": 47,
+      "desc": "Tables for two. A mirror over the bandstand makes the band a sextet.",
+      "aliases": [
+        "mirror",
+        "bandstand",
+        "tables"
+      ]
+    },
+    {
+      "id": "pier",
+      "name": "Packet Pier",
+      "kind": "pier",
+      "x": 10,
+      "y": 85,
+      "desc": "A plank walks up and down with the lake. Mail boat twice a week, weather permitting. The printers eat here around eight in the evening.",
+      "aliases": [
+        "plank",
+        "boat",
+        "lake"
+      ]
+    },
+    {
+      "id": "dive",
+      "name": "Dry Dock",
+      "kind": "dive",
+      "x": 51,
+      "y": 86,
+      "desc": "A brass diving helmet on a peg. The dry dock has never been dry.",
+      "aliases": [
+        "helmet",
+        "peg"
+      ]
+    },
+    {
+      "id": "chapel",
+      "name": "Tin Chapel",
+      "kind": "chapel",
+      "x": 92,
+      "y": 84,
+      "desc": "An iron roof and a collection box with a very narrow slot.",
+      "aliases": [
+        "roof",
+        "slot",
+        "collection box"
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "a": "inn",
+      "b": "station",
+      "min": 16
+    },
+    {
+      "a": "inn",
+      "b": "square",
+      "min": 13
+    },
+    {
+      "a": "inn",
+      "b": "lift",
+      "min": 17
+    },
+    {
+      "a": "inn",
+      "b": "tonic",
+      "min": 18
+    },
+    {
+      "a": "square",
+      "b": "tonic",
+      "min": 16
+    },
+    {
+      "a": "lift",
+      "b": "tonic",
+      "min": 12
+    },
+    {
+      "a": "murder",
+      "b": "station",
+      "min": 15
+    },
+    {
+      "a": "murder",
+      "b": "square",
+      "min": 16
+    },
+    {
+      "a": "pier",
+      "b": "square",
+      "min": 18
+    },
+    {
+      "a": "pier",
+      "b": "tonic",
+      "min": 16
+    },
+    {
+      "a": "dive",
+      "b": "square",
+      "min": 16
+    },
+    {
+      "a": "dive",
+      "b": "pier",
+      "min": 16
+    },
+    {
+      "a": "chapel",
+      "b": "murder",
+      "min": 14
+    },
+    {
+      "a": "chapel",
+      "b": "dive",
+      "min": 16
+    }
+  ],
+  "town": "Elderbank",
+  "npcs": [
+    {
+      "id": "ulrich",
+      "name": "Ulrich Pohl",
+      "role": "clerk",
+      "look": "Writes left-handed, in violet ink.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "tonic",
+          "doing": "buttering toast"
+        },
+        {
+          "t": 406,
+          "place": "pier",
+          "doing": "sharpening pencils"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“I get the crusts. A privilege of rank.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Last tram’s gone. There’s a saving.”"
+        },
+        {
+          "text": "“Carbon paper’s a wonderful thing until you turn it over.”"
+        }
+      ]
+    },
+    {
+      "id": "johanna",
+      "name": "Johanna Malm",
+      "role": "telegraphist",
+      "look": "A gold tooth. A habit of checking it.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "tonic",
+          "doing": "paying for breakfast"
+        },
+        {
+          "t": 421,
+          "place": "inn",
+          "doing": "trimming tape"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“You’re early. Or I am, which seems unlikely.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Eight hours on my feet. My boots will walk home alone.”"
+        },
+        {
+          "text": "“I can tell a man by the way he taps out a full stop.”"
+        }
+      ]
+    },
+    {
+      "id": "pavel",
+      "name": "Pavel Lund",
+      "role": "reporter",
+      "look": "Two coats, both good.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "tonic",
+          "doing": "folding a paper"
+        },
+        {
+          "t": 436,
+          "place": "station",
+          "doing": "correcting proofs"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“My youngest writes from the city. Sent a picture of a lift.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I keep thinking it’s Friday.”"
+        },
+        {
+          "text": "“No news before lunch, by order of the proprietor.”"
+        }
+      ]
+    },
+    {
+      "id": "vera",
+      "name": "Vera Bauer",
+      "role": "weigher",
+      "look": "A scar in the shape of a comma.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "lift",
+          "doing": "marking sacks"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "lift"
+          ],
+          "text": "“Six tons overhead and I hardly mind now.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“If you see a terrier in a red bow, the bow’s mine.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I keep meaning to buy a better lock.”"
+        },
+        {
+          "text": "“I oil the guides around ten. One day I’ll ask for danger money.”"
+        }
+      ]
+    },
+    {
+      "id": "dora",
+      "name": "Dora Gruber",
+      "role": "tailor",
+      "look": "Wears spectacles on a bootlace.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "tonic",
+          "doing": "measuring a dose"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "tonic"
+          ],
+          "text": "“I’ll stick to the cough.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“It was light at five. I looked twice.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“My little boy waits up. Pretends he hasn’t.”"
+        },
+        {
+          "text": "“I take the blue one about noon this morning. If I knew whose bottles they recalled I might think twice.”"
+        }
+      ]
+    },
+    {
+      "id": "ivan",
+      "name": "Ivan Blom",
+      "role": "hard-hat diver",
+      "look": "Boots blacked right up to the split.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "station",
+          "doing": "checking a watch"
+        },
+        {
+          "place": "dive",
+          "doing": "drying off",
+          "if": [
+            "flag",
+            "dive"
+          ],
+          "t": 570
+        },
+        {
+          "t": 570,
+          "place": "dive",
+          "doing": "polishing the glass",
+          "if": [
+            "not",
+            [
+              "flag",
+              "dive"
+            ]
+          ]
+        },
+        {
+          "place": "dive",
+          "doing": "drying off",
+          "if": [
+            "flag",
+            "dive"
+          ],
+          "t": 630
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "dive"
+          ],
+          "text": "“The lake looks fine from this side of the glass.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“Kept a place in the queue for my sister. She’s still in bed.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I’ll be lucky to catch the last boat.”"
+        },
+        {
+          "text": "“I go under after lunch. Better keep an eye on the line.”"
+        }
+      ]
+    },
+    {
+      "id": "franz",
+      "name": "Franz Havel",
+      "role": "bandleader",
+      "look": "A kerchief printed with flags.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "pier",
+          "doing": "packing lunch"
+        },
+        {
+          "place": "murder",
+          "doing": "tuning a banjo",
+          "if": [
+            "flag",
+            "murder"
+          ],
+          "t": 595
+        },
+        {
+          "t": 595,
+          "place": "murder",
+          "doing": "sorting requests",
+          "if": [
+            "not",
+            [
+              "flag",
+              "murder"
+            ]
+          ]
+        },
+        {
+          "place": "murder",
+          "doing": "tuning a banjo",
+          "if": [
+            "flag",
+            "murder"
+          ],
+          "t": 655
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "murder"
+          ],
+          "text": "“Tonight we take requests in person.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“My mother would have been eighty today. We’d have gone fishing.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I’ll walk back slowly. The house is awfully quiet.”"
+        },
+        {
+          "text": "“Third knife in the post. I go on around seven. I’d sooner play a funeral.”"
+        }
+      ]
+    },
+    {
+      "id": "beata",
+      "name": "Beata Ritter",
+      "role": "constable",
+      "look": "A fountain pen leaking into a top pocket.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "pier",
+          "doing": "taking statements"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“Have a mint. They’re stuck together, take two.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“There goes the last of the light.”"
+        },
+        {
+          "text": "“I’ll need the weapon in hand. It takes me three hours to clear one suspect.”"
+        }
+      ]
+    },
+    {
+      "id": "tobias",
+      "name": "Tobias Berg",
+      "role": "innkeeper",
+      "look": "A creased photograph tucked into a cuff.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "inn",
+          "doing": "sorting keys"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“That new bus has proper curtains. We’re becoming a city.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“We get the wireless after nine, if the neighbours go to bed.”"
+        },
+        {
+          "text": "“Nobody’s due in till the late boat. Try the square.”"
+        }
+      ]
+    },
+    {
+      "id": "hedwig",
+      "name": "Hedwig Giese",
+      "role": "stores keeper",
+      "look": "The elastic has gone in one sock.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "square",
+          "doing": "sorting loan slips"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“The paper’s a day late. I rather like yesterday.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Thursday used to be our night for cards.”"
+        },
+        {
+          "text": "“All loans go in my book. Even mine.”"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "hexagonal_wrench",
+      "name": "hexagonal wrench",
+      "desc": "Six flats inside a deep steel socket.",
+      "at": "fix:keep2",
+      "custody": "locked",
+      "aliases": [
+        "tool",
+        "council tools",
+        "council kit",
+        "wrench"
+      ]
+    },
+    {
+      "id": "saline_flask",
+      "name": "saline flask",
+      "desc": "Plain salt water in blue glass.",
+      "at": "place:square",
+      "custody": "loan",
+      "if": [
+        "flag",
+        "keep1"
+      ],
+      "aliases": [
+        "brine",
+        "bottle",
+        "salt water",
+        "flask"
+      ]
+    },
+    {
+      "id": "parcel_knife",
+      "name": "parcel knife",
+      "desc": "The edge has cut through the sheet music.",
+      "at": "place:station",
+      "custody": "delivery",
+      "if": [
+        "flag",
+        "keep3"
+      ],
+      "aliases": [
+        "blade",
+        "parcel",
+        "ticket",
+        "programme",
+        "wrapping",
+        "knife"
+      ]
+    },
+    {
+      "id": "square_spanner",
+      "name": "square spanner",
+      "desc": "Four flat jaws. A small brick hangs from the handle.",
+      "at": "place:chapel",
+      "custody": "decoy",
+      "aliases": [
+        "tool",
+        "council tools",
+        "council kit",
+        "spanner"
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "place": "inn",
+      "id": "tools",
+      "name": "council loan sheet",
+      "desc": [
+        {
+          "text": "Hexagonal tools. Last signed out under the iron chapel roof."
+        }
+      ],
+      "aliases": [
+        "sheet",
+        "ledger"
+      ]
+    },
+    {
+      "place": "lift",
+      "id": "stop",
+      "name": "lift stop",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "lift"
+          ],
+          "text": "The teeth mesh all the way down."
+        },
+        {
+          "text": "A finger’s breadth of iron holds up six tons. The adjusting screw has a hexagonal head."
+        }
+      ],
+      "aliases": [
+        "tooth",
+        "teeth",
+        "pawl",
+        "screw",
+        "nut",
+        "cage",
+        "guides",
+        "cable",
+        "tag",
+        "stop"
+      ]
+    },
+    {
+      "place": "murder",
+      "id": "locks1",
+      "name": "filing trunk",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "locks1"
+          ],
+          "text": "A postcard from the night porter."
+        },
+        {
+          "text": "Four worn number wheels. Only Ulrich signs for that dispatch."
+        }
+      ],
+      "open": [
+        "flag",
+        "locks1"
+      ],
+      "aliases": [
+        "trunk",
+        "filing trunk lock",
+        "filing trunk combination",
+        "lock",
+        "dials",
+        "wheels",
+        "lid",
+        "paper",
+        "note"
+      ]
+    },
+    {
+      "place": "tonic",
+      "id": "tray",
+      "name": "tonic tray",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "tonic"
+          ],
+          "text": "Nothing harmful within reach."
+        },
+        {
+          "text": "A blue bottle reeks of horse rub. The indent beside it is the same size."
+        }
+      ],
+      "aliases": [
+        "tonic",
+        "bottle",
+        "blue bottle",
+        "seal",
+        "stamp",
+        "label",
+        "indent",
+        "felt",
+        "ring",
+        "circular",
+        "tray"
+      ]
+    },
+    {
+      "place": "dive",
+      "id": "winch",
+      "name": "diving winch",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "dive"
+          ],
+          "text": "A pair of lead boots drips on the boards."
+        },
+        {
+          "if": [
+            "flag",
+            "ratchet"
+          ],
+          "text": "The ratchet is firm. The drum is ready to turn by hand."
+        },
+        {
+          "text": "A loose ratchet on a hexagonal spindle. Half an hour’s hauling by hand, at least."
+        }
+      ],
+      "aliases": [
+        "drum",
+        "spindle",
+        "ratchet",
+        "adjuster",
+        "grip",
+        "line",
+        "rope",
+        "hose",
+        "nut",
+        "propeller",
+        "boots",
+        "tag",
+        "winch"
+      ]
+    },
+    {
+      "place": "murder",
+      "id": "card",
+      "name": "dance card",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "arrest"
+          ],
+          "text": "A constable’s initials stand beside the bandleader’s name."
+        },
+        {
+          "if": [
+            "flag",
+            "murder"
+          ],
+          "text": "The bandleader’s name has been struck off the programme."
+        },
+        {
+          "text": "The last request is a threat. A constable’s pencil has circled a knife mark."
+        }
+      ],
+      "aliases": [
+        "slit",
+        "receipt",
+        "request",
+        "signature",
+        "pencil",
+        "card"
+      ]
+    },
+    {
+      "place": "inn",
+      "id": "rota",
+      "name": "wire rota",
+      "desc": [
+        {
+          "text": "Ulrich, clerk — by the mail boat. Johanna, telegraphist — by the brass rail. Pavel, reporter — by the station cat."
+        }
+      ],
+      "aliases": [
+        "roster",
+        "rota"
+      ]
+    },
+    {
+      "place": "square",
+      "id": "keep1",
+      "name": "green counter",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "keep1"
+          ],
+          "text": "A single cancelled loan slip."
+        },
+        {
+          "text": "On deposit with Hedwig — one saline flask."
+        }
+      ],
+      "aliases": [
+        "counter"
+      ]
+    },
+    {
+      "place": "murder",
+      "id": "reports4",
+      "name": "police docket",
+      "desc": [
+        {
+          "if": [
+            "all",
+            [
+              "dead",
+              "franz"
+            ],
+            [
+              "after",
+              1140
+            ]
+          ],
+          "text": "The coroner reused a sheet of carbon paper. A second message shows through."
+        },
+        {
+          "text": "A few pages for the dead. None for the living."
+        }
+      ],
+      "aliases": [
+        "docket",
+        "carbon",
+        "pages",
+        "book"
+      ]
+    },
+    {
+      "place": "chapel",
+      "id": "keep2",
+      "name": "orange gun cabinet",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "keep2"
+          ],
+          "text": "The lid stands open."
+        },
+        {
+          "text": "Four dials and a docket for one hexagonal wrench. The printers read the slips aloud when they eat."
+        }
+      ],
+      "open": [
+        "flag",
+        "keep2"
+      ],
+      "aliases": [
+        "cabinet",
+        "orange gun cabinet lock",
+        "orange gun cabinet combination",
+        "lock",
+        "dials",
+        "wheels",
+        "lid"
+      ]
+    },
+    {
+      "place": "station",
+      "id": "keep3",
+      "name": "purple waybill",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "keep3"
+          ],
+          "text": "Signed for in violet ink."
+        },
+        {
+          "text": "Due on the afternoon van around three. One parcel knife."
+        }
+      ],
+      "aliases": [
+        "waybill"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "ask_ulrich_0",
+      "verb": "ask",
+      "on": "ulrich",
+      "text": "“Beetroot sandwiches. We tried to blot them.”",
+      "hint": "the red stains",
+      "topic": [
+        "red stains"
+      ]
+    },
+    {
+      "id": "ask_johanna_1",
+      "verb": "ask",
+      "on": "johanna",
+      "text": "“It’s the relay. No bomb. We had one of those in training.”",
+      "hint": "the ticking",
+      "topic": [
+        "ticking"
+      ]
+    },
+    {
+      "id": "ask_pavel_2",
+      "verb": "ask",
+      "on": "pavel",
+      "text": "“The clerk’s got the passenger list. I’d like to see the morning arrivals.”",
+      "hint": "a missing person",
+      "topic": [
+        "missing person"
+      ]
+    },
+    {
+      "id": "ask_vera_3",
+      "verb": "ask",
+      "on": "vera",
+      "text": "“It takes the best part of an hour to set that stop.”",
+      "hint": "the cage",
+      "if": [
+        "not",
+        [
+          "flag",
+          "lift"
+        ]
+      ],
+      "topic": [
+        "cage"
+      ]
+    },
+    {
+      "id": "ask_vera_4",
+      "verb": "ask",
+      "on": "vera",
+      "text": "“It’s under the iron chapel roof, unless it’s been tidied. It won’t have been tidied.”",
+      "hint": "the council tools",
+      "topic": [
+        "tools",
+        "spanner",
+        "key",
+        "wrench",
+        "fittings"
+      ]
+    },
+    {
+      "id": "use_stop_5",
+      "verb": "use",
+      "on": "stop",
+      "text": "You file down three teeth and reset the stop. The cage holds.",
+      "mins": 42,
+      "if": [
+        "before",
+        575
+      ],
+      "once": true,
+      "with": "hexagonal_wrench",
+      "deny": "The cage bell rings with the filing unfinished.",
+      "then": [
+        [
+          "set",
+          "lift"
+        ],
+        [
+          "doing",
+          "vera",
+          "marking sacks without looking up"
+        ]
+      ]
+    },
+    {
+      "id": "ask_ulrich_6",
+      "verb": "ask",
+      "on": "ulrich",
+      "text": "“Filing trunk combination — 5423.”",
+      "hint": "filing trunk combination",
+      "if": [
+        "after",
+        1200
+      ],
+      "topic": [
+        "filing trunk combination",
+        "filing trunk"
+      ],
+      "deny": "“No wire yet.”"
+    },
+    {
+      "id": "ask_ulrich_7",
+      "verb": "ask",
+      "on": "ulrich",
+      "text": "“You’re early. That’ll be on the evening tape, about eight.”",
+      "hint": "filing trunk combination",
+      "if": [
+        "before",
+        1200
+      ],
+      "topic": [
+        "filing trunk combination",
+        "filing trunk"
+      ]
+    },
+    {
+      "id": "enter_locks1_8",
+      "verb": "enter",
+      "on": "locks1",
+      "text": "Open. One folded sheet remains.",
+      "code": "5423",
+      "then": [
+        [
+          "set",
+          "locks1"
+        ]
+      ]
+    },
+    {
+      "id": "examine_locks1_9",
+      "verb": "examine",
+      "on": "locks1",
+      "text": "Under “Recalled maker’s name” it says Baronberg.",
+      "if": [
+        "flag",
+        "locks1"
+      ]
+    },
+    {
+      "id": "ask_dora_10",
+      "verb": "ask",
+      "on": "dora",
+      "text": "“A copy went into the filing trunk behind the bandstand.”",
+      "hint": "recalled maker’s name",
+      "topic": [
+        "recalled maker’s name"
+      ]
+    },
+    {
+      "id": "tell_dora_11",
+      "verb": "tell",
+      "on": "dora",
+      "text": "“That’s the name on mine.” The cork goes back in.",
+      "say": [
+        [
+          "Baronberg"
+        ]
+      ],
+      "if": [
+        "before",
+        695
+      ],
+      "deny": "“Anybody can shout poison. Whose name is on the recall?”",
+      "then": [
+        [
+          "set",
+          "tonic"
+        ],
+        [
+          "doing",
+          "dora",
+          "sucking a peppermint"
+        ]
+      ],
+      "once": true
+    },
+    {
+      "id": "ask_dora_12",
+      "verb": "ask",
+      "on": "dora",
+      "text": "“That blue glass hides a multitude of sins. Plain saline would look the same.”",
+      "hint": "the blue bottle",
+      "if": [
+        "not",
+        [
+          "flag",
+          "tonic"
+        ]
+      ],
+      "topic": [
+        "blue bottle"
+      ]
+    },
+    {
+      "id": "ask_dora_13",
+      "verb": "ask",
+      "on": "dora",
+      "text": "“It turned up among the potato stalls. Everything does, eventually.”",
+      "hint": "the saline",
+      "topic": [
+        "saline"
+      ]
+    },
+    {
+      "id": "use_tray_14",
+      "verb": "use",
+      "on": "tray",
+      "text": "You steam the label loose and put it on the saline. Same blue glass.",
+      "mins": 133,
+      "if": [
+        "before",
+        695
+      ],
+      "once": true,
+      "with": "saline_flask",
+      "deny": "The glass is already empty.",
+      "then": [
+        [
+          "set",
+          "tonic"
+        ],
+        [
+          "move",
+          "saline_flask",
+          "gone"
+        ],
+        [
+          "doing",
+          "dora",
+          "sucking a peppermint"
+        ]
+      ]
+    },
+    {
+      "id": "ask_ivan_15",
+      "verb": "ask",
+      "on": "ivan",
+      "text": "“If I pull three times I want to come up. Quickly.”",
+      "hint": "the signal",
+      "if": [
+        "not",
+        [
+          "flag",
+          "dive"
+        ]
+      ],
+      "topic": [
+        "signal"
+      ]
+    },
+    {
+      "id": "ask_ivan_16",
+      "verb": "ask",
+      "on": "ivan",
+      "text": "“My cousin tripped over it under the iron chapel roof.”",
+      "hint": "the council tools",
+      "topic": [
+        "tools",
+        "spanner",
+        "key",
+        "wrench",
+        "fittings"
+      ]
+    },
+    {
+      "id": "use_winch_17",
+      "verb": "use",
+      "on": "winch",
+      "text": "The ratchet engages. The hand grip is steady now.",
+      "mins": 18,
+      "if": [
+        "before",
+        884
+      ],
+      "once": true,
+      "with": "hexagonal_wrench",
+      "deny": "No time left to set the ratchet and haul a diver up.",
+      "then": [
+        [
+          "set",
+          "ratchet"
+        ]
+      ]
+    },
+    {
+      "id": "use_winch_18",
+      "verb": "use",
+      "on": "winch",
+      "text": "A brass dome breaks the water. Someone inside is singing.",
+      "mins": 36,
+      "if": [
+        "all",
+        [
+          "all",
+          [
+            "after",
+            848
+          ],
+          [
+            "before",
+            920
+          ]
+        ],
+        [
+          "flag",
+          "ratchet"
+        ]
+      ],
+      "once": true,
+      "deny": "The ratchet needs to hold and the diver must signal first.",
+      "then": [
+        [
+          "set",
+          "dive"
+        ],
+        [
+          "doing",
+          "ivan",
+          "drying off"
+        ]
+      ]
+    },
+    {
+      "id": "examine_vera_19",
+      "verb": "examine",
+      "on": "vera",
+      "text": "A cuff covered in shorthand. For the knife man’s alias, read Aldgawitz.",
+      "if": [
+        "dead",
+        "vera"
+      ]
+    },
+    {
+      "id": "ask_franz_20",
+      "verb": "ask",
+      "on": "franz",
+      "text": "“The police won’t even open a file without the knife.”",
+      "hint": "the parcel",
+      "if": [
+        "not",
+        [
+          "flag",
+          "murder"
+        ]
+      ],
+      "topic": [
+        "parcel"
+      ]
+    },
+    {
+      "id": "ask_franz_21",
+      "verb": "ask",
+      "on": "franz",
+      "text": "“The porter left it by the station cat. Said he’d be right back.”",
+      "hint": "the knife",
+      "topic": [
+        "knife"
+      ]
+    },
+    {
+      "id": "ask_franz_22",
+      "verb": "ask",
+      "on": "franz",
+      "text": "“Beata takes statements by the mail boat. I’d prefer a uniform in the front row.”",
+      "hint": "the police",
+      "topic": [
+        "police"
+      ]
+    },
+    {
+      "id": "ask_beata_23",
+      "verb": "ask",
+      "on": "beata",
+      "text": "“The drummer owes money. The pianist carries a blade. Or a hired man, under an alias.”",
+      "hint": "suspects",
+      "topic": [
+        "suspects",
+        "murder"
+      ]
+    },
+    {
+      "id": "ask_beata_24",
+      "verb": "ask",
+      "on": "beata",
+      "text": "“Vera keeps a copy close. ‘Over my dead body,’ they said.”",
+      "hint": "the knife man’s alias",
+      "topic": [
+        "knife man’s alias",
+        "knife",
+        "alias",
+        "hired man"
+      ]
+    },
+    {
+      "id": "ask_beata_25",
+      "verb": "ask",
+      "on": "beata",
+      "text": "“His debt’s to the dentist. The man plays with his mouth shut.”",
+      "hint": "drummer",
+      "topic": [
+        "drummer"
+      ]
+    },
+    {
+      "id": "ask_beata_26",
+      "verb": "ask",
+      "on": "beata",
+      "text": "“A penknife for cutting reeds. Doubles on clarinet.”",
+      "hint": "pianist",
+      "topic": [
+        "pianist"
+      ]
+    },
+    {
+      "id": "give_beata_27",
+      "verb": "give",
+      "on": "beata",
+      "text": "“Same paper as the last two. Now, what alias?”",
+      "with": "parcel_knife",
+      "then": [
+        [
+          "set",
+          "proof"
+        ]
+      ]
+    },
+    {
+      "id": "tell_beata_28",
+      "verb": "tell",
+      "on": "beata",
+      "text": "“I’m still checking your last lead.”",
+      "say": [
+        [
+          "Aldgawitz"
+        ],
+        [
+          "drummer"
+        ],
+        [
+          "pianist"
+        ]
+      ],
+      "if": [
+        "not",
+        [
+          "any",
+          [
+            "not",
+            [
+              "flag",
+              "chase"
+            ]
+          ],
+          [
+            "since",
+            "chase",
+            180
+          ]
+        ]
+      ],
+      "deny": "“A name without a knife is gossip. A knife without the man’s alias is cutlery.”"
+    },
+    {
+      "id": "tell_beata_29",
+      "verb": "tell",
+      "on": "beata",
+      "text": "“Waiting behind the bandstand, is he? I’ll take the first dance.”",
+      "say": [
+        [
+          "Aldgawitz"
+        ]
+      ],
+      "if": [
+        "all",
+        [
+          "flag",
+          "proof"
+        ],
+        [
+          "any",
+          [
+            "not",
+            [
+              "flag",
+              "chase"
+            ]
+          ],
+          [
+            "since",
+            "chase",
+            180
+          ]
+        ],
+        [
+          "before",
+          1135
+        ]
+      ],
+      "then": [
+        [
+          "set",
+          "murder"
+        ],
+        [
+          "set",
+          "arrest"
+        ],
+        [
+          "doing",
+          "franz",
+          "tuning a banjo"
+        ]
+      ],
+      "deny": "“A name without a knife is gossip. A knife without the man’s alias is cutlery.”",
+      "once": true
+    },
+    {
+      "id": "tell_beata_30",
+      "verb": "tell",
+      "on": "beata",
+      "text": "“I’ll have to check that. Give me three hours.”",
+      "say": [
+        [
+          "drummer"
+        ],
+        [
+          "pianist"
+        ]
+      ],
+      "if": [
+        "all",
+        [
+          "any",
+          [
+            "not",
+            [
+              "flag",
+              "chase"
+            ]
+          ],
+          [
+            "since",
+            "chase",
+            180
+          ]
+        ],
+        [
+          "not",
+          [
+            "flag",
+            "murder"
+          ]
+        ]
+      ],
+      "then": [
+        [
+          "set",
+          "chase"
+        ]
+      ],
+      "once": true
+    },
+    {
+      "id": "talk_beata_31",
+      "verb": "talk",
+      "on": "beata",
+      "text": "“Busy with your lead. Three hours, I said.”",
+      "if": [
+        "not",
+        [
+          "any",
+          [
+            "not",
+            [
+              "flag",
+              "chase"
+            ]
+          ],
+          [
+            "since",
+            "chase",
+            180
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "talk_beata_32",
+      "verb": "talk",
+      "on": "beata",
+      "text": "“We have our man. Go and enjoy the music.”",
+      "if": [
+        "flag",
+        "arrest"
+      ]
+    },
+    {
+      "id": "talk_beata_33",
+      "verb": "talk",
+      "on": "beata",
+      "text": "“The dance is off. Whoever sent that knife is still at large.”",
+      "if": [
+        "flag",
+        "murder"
+      ]
+    },
+    {
+      "id": "ask_tobias_34",
+      "verb": "ask",
+      "on": "tobias",
+      "text": "“My mother’s furniture. We let the room by the year, to her memory.”",
+      "hint": "the locked room",
+      "topic": [
+        "locked room"
+      ]
+    },
+    {
+      "id": "ask_ulrich_35",
+      "verb": "ask",
+      "on": "ulrich",
+      "text": "“The afternoon desk is by the mail boat. Desk’s a generous word for it.”",
+      "hint": "the late wire",
+      "topic": [
+        "late wire"
+      ]
+    },
+    {
+      "id": "ask_johanna_36",
+      "verb": "ask",
+      "on": "johanna",
+      "text": "“I take the evening slips by the brass rail. They still pay me by the word.”",
+      "hint": "the late wire",
+      "topic": [
+        "late wire"
+      ]
+    },
+    {
+      "id": "ask_pavel_37",
+      "verb": "ask",
+      "on": "pavel",
+      "text": "“The late dispatch finds me by the station cat. They send a boy on a bicycle.”",
+      "hint": "the late wire",
+      "topic": [
+        "late wire"
+      ]
+    },
+    {
+      "id": "ask_ulrich_38",
+      "verb": "ask",
+      "on": "ulrich",
+      "text": "“In on the morning boat. The paper still lists him missing.”",
+      "hint": "the missing passenger",
+      "topic": [
+        "missing passenger"
+      ]
+    },
+    {
+      "id": "ask_pavel_39",
+      "verb": "ask",
+      "on": "pavel",
+      "text": "“The constable takes statements by the mail boat. I take notes outside.”",
+      "hint": "the night watch",
+      "topic": [
+        "night watch"
+      ]
+    },
+    {
+      "id": "use_stop_40",
+      "verb": "use",
+      "on": "stop",
+      "text": "The jaws slip. By the time you work them loose you’ve lost half an hour. The fitting is hexagonal.",
+      "with": "square_spanner",
+      "mins": 30
+    },
+    {
+      "id": "use_winch_41",
+      "verb": "use",
+      "on": "winch",
+      "text": "The jaws slip. By the time you work them loose you’ve lost half an hour. The fitting is hexagonal.",
+      "with": "square_spanner",
+      "mins": 30
+    },
+    {
+      "id": "examine_reports4_42",
+      "verb": "examine",
+      "on": "reports4",
+      "text": "For the guarantor’s surname, read Hallosen.",
+      "if": [
+        "all",
+        [
+          "dead",
+          "franz"
+        ],
+        [
+          "after",
+          1140
+        ]
+      ]
+    },
+    {
+      "id": "ask_hedwig_43",
+      "verb": "ask",
+      "on": "hedwig",
+      "text": "“The saline flask stays here till I have the guarantor’s surname.”",
+      "hint": "the loan",
+      "topic": [
+        "loan"
+      ]
+    },
+    {
+      "id": "ask_hedwig_44",
+      "verb": "ask",
+      "on": "hedwig",
+      "text": "“Somebody respectable has to stand for it. The carbon went in Franz’s police docket. No writing till there’s a death.”",
+      "hint": "the guarantor",
+      "topic": [
+        "guarantor"
+      ]
+    },
+    {
+      "id": "tell_hedwig_45",
+      "verb": "tell",
+      "on": "hedwig",
+      "text": "“Good for ten pounds, that name.” The saline flask lands on the counter.",
+      "say": [
+        [
+          "Hallosen"
+        ]
+      ],
+      "deny": "“The saline flask stays here till I have a guarantor’s name.”",
+      "then": [
+        [
+          "set",
+          "keep1"
+        ]
+      ],
+      "once": true
+    },
+    {
+      "id": "enter_keep2_46",
+      "verb": "enter",
+      "on": "keep2",
+      "text": "The lock snaps open. Inside lies a hexagonal wrench.",
+      "code": "9387",
+      "then": [
+        [
+          "set",
+          "keep2"
+        ]
+      ]
+    },
+    {
+      "id": "examine_station_47",
+      "verb": "examine",
+      "on": "station",
+      "text": "You look it over. It has nothing to add."
+    },
+    {
+      "id": "examine_inn_48",
+      "verb": "examine",
+      "on": "inn",
+      "text": "You look it over. It has nothing to add."
+    },
+    {
+      "id": "examine_square_49",
+      "verb": "examine",
+      "on": "square",
+      "text": "It is exactly what it looks like."
+    },
+    {
+      "id": "examine_lift_50",
+      "verb": "examine",
+      "on": "lift",
+      "text": "Nothing there for you."
+    },
+    {
+      "id": "examine_tonic_51",
+      "verb": "examine",
+      "on": "tonic",
+      "text": "It was here before you and it isn’t curious."
+    },
+    {
+      "id": "examine_murder_52",
+      "verb": "examine",
+      "on": "murder",
+      "text": "You look it over. It has nothing to add."
+    },
+    {
+      "id": "examine_pier_53",
+      "verb": "examine",
+      "on": "pier",
+      "text": "Part of the furniture."
+    },
+    {
+      "id": "examine_dive_54",
+      "verb": "examine",
+      "on": "dive",
+      "text": "It was here before you and it isn’t curious."
+    },
+    {
+      "id": "examine_chapel_55",
+      "verb": "examine",
+      "on": "chapel",
+      "text": "Nothing there for you."
+    }
+  ],
+  "events": [
+    {
+      "id": "death_lift",
+      "from": 575,
+      "place": "lift",
+      "if": [
+        "not",
+        [
+          "flag",
+          "lift"
+        ]
+      ],
+      "say": "The cable jumps. Six floors of iron come down at once.",
+      "heard": "Somewhere a great weight hits the ground.",
+      "then": [
+        [
+          "kill",
+          "vera",
+          "Crushed by a falling grain lift."
+        ]
+      ]
+    },
+    {
+      "id": "tapes2",
+      "place": "pier",
+      "from": 1200,
+      "say": "The wire chatters. Ulrich tears off a strip."
+    },
+    {
+      "id": "death_tonic",
+      "from": 695,
+      "place": "tonic",
+      "if": [
+        "not",
+        [
+          "flag",
+          "tonic"
+        ]
+      ],
+      "say": "Dora reaches for the counter and misses.",
+      "then": [
+        [
+          "kill",
+          "dora",
+          "Drank liniment from a bottle marked tonic."
+        ]
+      ]
+    },
+    {
+      "id": "tugs",
+      "from": 848,
+      "place": "dive",
+      "say": "The rope jerks once, twice, three times.",
+      "then": [
+        [
+          "doing",
+          "ivan",
+          "underwater, pulling the line"
+        ]
+      ]
+    },
+    {
+      "id": "death_dive",
+      "from": 920,
+      "place": "dive",
+      "if": [
+        "not",
+        [
+          "flag",
+          "dive"
+        ]
+      ],
+      "say": "The last bubble bursts under the steps.",
+      "then": [
+        [
+          "kill",
+          "ivan",
+          "Air line pinched on a submerged propeller."
+        ]
+      ]
+    },
+    {
+      "id": "death_murder",
+      "from": 1135,
+      "place": "murder",
+      "if": [
+        "not",
+        [
+          "flag",
+          "murder"
+        ]
+      ],
+      "say": "The band plays on for eight bars without a conductor.",
+      "then": [
+        [
+          "kill",
+          "franz",
+          "Stabbed behind the bandstand."
+        ]
+      ]
+    },
+    {
+      "id": "briefing0",
+      "place": "tonic",
+      "from": 379,
+      "say": "“Another cup?” “The council only pays for one meeting.”"
+    },
+    {
+      "id": "briefing1",
+      "place": "tonic",
+      "from": 389,
+      "say": "“Where’s the constable today?” “Taking statements by the mail boat.”"
+    },
+    {
+      "id": "briefing2",
+      "place": "tonic",
+      "from": 399,
+      "say": "“Afternoon dispatches, as usual?” “If the line stays up.”"
+    },
+    {
+      "id": "arrival",
+      "place": "pier",
+      "from": 516,
+      "say": "“Any word on the night passenger?” “He’s on the morning list. Cross him off.”"
+    },
+    {
+      "id": "afternoon",
+      "place": "pier",
+      "from": 877,
+      "say": "“You found the missing man?” “He found us. He wants his photograph back.”"
+    },
+    {
+      "id": "wires5",
+      "from": 1170,
+      "place": "pier",
+      "say": "Two printers stop for a smoke. “Did you get that?” “Under “Orange gun cabinet combination” it says 9387.”"
+    },
+    {
+      "id": "vanknife",
+      "place": "station",
+      "from": 925,
+      "say": "A van backs up. The driver leaves a parcel knife.",
+      "then": [
+        [
+          "set",
+          "keep3"
+        ]
+      ]
+    }
+  ],
+  "souls": [
+    "vera",
+    "dora",
+    "ivan",
+    "franz"
+  ],
+  "secrets": [
+    {
+      "id": "s1",
+      "key": "Baronberg",
+      "about": "recalled maker’s name",
+      "tragedy": "tonic",
+      "carrier": {
+        "kind": "document",
+        "place": "murder",
+        "source": "examine_locks1_9",
+        "witness": [
+          "go Dance Hall",
+          "enter 5423 on filing trunk",
+          "examine filing trunk"
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "key": "5423",
+      "about": "filing trunk combination",
+      "tragedy": "tonic",
+      "carrier": {
+        "kind": "voice",
+        "place": "pier",
+        "source": "ask_ulrich_6",
+        "witness": [
+          "wait until 20:15",
+          "go Packet Pier",
+          "ask Ulrich Pohl about filing trunk combination"
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "key": "Aldgawitz",
+      "about": "knife man’s alias",
+      "tragedy": "murder",
+      "carrier": {
+        "kind": "body",
+        "place": "lift",
+        "source": "examine_vera_19",
+        "witness": [
+          "wait until 09:50",
+          "go Malt Warehouse",
+          "examine Vera Bauer"
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "key": "Hallosen",
+      "about": "guarantor’s surname",
+      "tragedy": "tonic",
+      "carrier": {
+        "kind": "report",
+        "place": "murder",
+        "source": "examine_reports4_42",
+        "witness": [
+          "wait until 19:10",
+          "go Dance Hall",
+          "examine police docket"
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "key": "9387",
+      "about": "orange gun cabinet combination",
+      "tragedy": "lift",
+      "carrier": {
+        "kind": "hearing",
+        "place": "pier",
+        "source": "wires5",
+        "witness": [
+          "go Packet Pier",
+          "wait until 19:35"
+        ]
+      }
+    }
+  ],
+  "tragedies": [
+    {
+      "id": "lift",
+      "tpl": "lift",
+      "title": "The goods cage",
+      "victims": [
+        "vera"
+      ],
+      "place": "lift",
+      "at": 575,
+      "cause": "Crushed by a falling grain lift.",
+      "blurb": "A cage with six tons of oats and no stop.",
+      "secrets": [
+        "s5"
+      ],
+      "solved": [
+        "flag",
+        "lift"
+      ]
+    },
+    {
+      "id": "tonic",
+      "tpl": "tonic",
+      "title": "The blue dose",
+      "victims": [
+        "dora"
+      ],
+      "place": "tonic",
+      "at": 695,
+      "cause": "Drank liniment from a bottle marked tonic.",
+      "blurb": "Only the label is right.",
+      "secrets": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "solved": [
+        "flag",
+        "tonic"
+      ]
+    },
+    {
+      "id": "dive",
+      "tpl": "dive",
+      "title": "Three tugs",
+      "victims": [
+        "ivan"
+      ],
+      "place": "dive",
+      "at": 920,
+      "cause": "Air line pinched on a submerged propeller.",
+      "blurb": "The diver’s rope and a line of bubbles.",
+      "secrets": [],
+      "solved": [
+        "flag",
+        "dive"
+      ]
+    },
+    {
+      "id": "murder",
+      "tpl": "murder",
+      "title": "The last request",
+      "victims": [
+        "franz"
+      ],
+      "place": "murder",
+      "at": 1135,
+      "cause": "Stabbed behind the bandstand.",
+      "blurb": "A protection racket and an unsigned dance card.",
+      "secrets": [
+        "s3"
+      ],
+      "solved": [
+        "flag",
+        "murder"
+      ]
+    }
+  ],
+  "solution": {
+    "commands": [
+      "go Tin Chapel",
+      "enter 9387 on orange gun cabinet",
+      "take hexagonal wrench",
+      "go Malt Warehouse",
+      "use hexagonal wrench on lift stop",
+      "go Apothecary",
+      "tell Dora Baronberg",
+      "go Dry Dock",
+      "use hexagonal wrench on diving winch",
+      "wait until 14:18",
+      "use diving winch",
+      "go Railway Station",
+      "take parcel knife",
+      "go Packet Pier",
+      "give parcel knife to Beata",
+      "tell Beata Aldgawitz"
+    ],
+    "saved": 4
+  }
+}

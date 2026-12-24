@@ -11,7 +11,7 @@ npm test
 
 ## Run and resume a campaign
 
-Pick a unique campaign ID and the requested provider, exact model ID, and effort. Use the same season and budgets when comparing models. Season 1 runs hamlet-101, village-201, and village-202. Use the quick season for a smaller check when appropriate.
+Pick a unique campaign ID and the requested provider, exact model ID, and effort. Use the same season and budgets when comparing models. Season 1 is five locked towns: hamlet-2612, village-2612, village-2613, town-2612 and city-2612, each at its tier's own budgets. Use the quick season for a smaller check when appropriate.
 
 ```sh
 model='codex:gpt-6-luna@low'

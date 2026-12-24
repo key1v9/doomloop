@@ -6,18 +6,23 @@ import { clues } from './clues.js';
 import { accident, emergency } from './accidents.js';
 import { warning, murder, night, dam } from './mysteries.js';
 import { cinema, ferry, alarm } from './consequences.js';
+import { custody, fittings, interlocks } from './custody.js';
+import { language } from './language.js';
+import { city } from './city.js';
+import { necessarySecrets } from './necessity.js';
 import { plan } from './plan.js';
 
 export const TIERS = {
-  hamlet: { souls: 4, places: 9, npcs: 9, depth: 2, loops: 5, turns: 14, notebook: 1400 },
-  village: { souls: 7, places: 11, npcs: 13, depth: 2, loops: 6, turns: 18, notebook: 2000 },
-  town: { souls: 11, places: 14, npcs: 18, depth: 3, loops: 7, turns: 24, notebook: 2600 },
+  hamlet: { souls: 4, places: 9, npcs: 10, minimum: 2, depth: 2, loops: 5, turns: 14, notebook: 1400 },
+  village: { souls: 7, places: 11, npcs: 14, minimum: 5, depth: 2, loops: 6, turns: 18, notebook: 2000 },
+  town: { souls: 11, places: 14, npcs: 19, minimum: 8, depth: 3, loops: 7, turns: 24, notebook: 2600 },
+  city: { souls: 14, places: 14, npcs: 22, minimum: 10, depth: 3, loops: 8, turns: 26, notebook: 3000 },
 };
 
 function make(tier, seed, r) {
   const { places, npcs, depth, loops, turns, notebook } = TIERS[tier];
   const small = tier === 'hamlet',
-    large = tier === 'town';
+    large = tier === 'town' || tier === 'city';
   const [earlyRepair, lateRepair] = r.shuffle(['bridge', 'lift', 'bakery']);
   const [firstWarning, lastWarning] = r.shuffle(['tonic', 'dog', 'duel']);
   const [lateCase, extraCase] = r.shuffle(['heart', 'cart', 'bell']);
@@ -89,7 +94,7 @@ function make(tier, seed, r) {
   c.secret = clues(c, witnesses, depth);
   c.item(
     c.site(earlyRepair, shift, lateRepair, 'dive'),
-    'spanner',
+    'driver',
     r.pick(['square spanner', 'iron spanner', 'council spanner']),
     c.v(
       'The council’s only square jaw. They’ve chained it to a very small brick.',
@@ -125,6 +130,7 @@ function make(tier, seed, r) {
     accident(c, lateRepair, actor(), time(945), false);
     night(c, extraCase, actor(), time(1145));
     ferry(c, second, actor(), time(1290));
+    if (tier === 'city') city(c, [actor(), actor()], actor());
     dam(c, [actor(), actor()], r.shuffle(witnesses), time(1375));
   }
   if (small) {
@@ -135,9 +141,32 @@ function make(tier, seed, r) {
   neighbourhood(c, witnesses, cop);
   w.tragedies.sort((a, b) => a.at - b.at);
   w.souls = w.tragedies.filter((t) => !t.secondOrder).flatMap((t) => t.victims);
-  const commands = plan(w, c.jobs);
+  fittings(c);
+  const access = custody(c, witnesses, actor());
+  interlocks(c);
+  language(c);
+  const commands = plan(w, c.jobs, access);
   if (!commands) return null;
   w.solution = { commands, saved: w.souls.length };
+  return rename(w);
+}
+
+/** Commands accept ids, so an item's id must say no more than its name does. */
+function rename(w) {
+  const ids = new Map(w.items.map((i) => [i.id, i.name.replace(/\W+/g, '_')]));
+  const walk = (x) => {
+    if (!Array.isArray(x)) return;
+    if (x[0] === 'move') x[1] = ids.get(x[1]);
+    else if (x[0] === 'has') x[2] = ids.get(x[2]);
+    else x.forEach(walk);
+  };
+  for (const i of w.items) i.id = ids.get(i.id);
+  for (const x of [...w.rules, ...w.events]) {
+    if (x.with) x.with = ids.get(x.with);
+    walk(x.then);
+    walk(x.if);
+    walk(x.miss?.then);
+  }
   return w;
 }
 
@@ -146,6 +175,7 @@ function make(tier, seed, r) {
 function verify(w) {
   const problems = checkWorld(w);
   if (problems.length) throw new Error(problems.join('\n'));
+  if (necessarySecrets(w).length < TIERS[w.tier].minimum) return false;
   const idle = simulate(w).ledger.dead;
   if (idle.length !== w.souls.length || idle.some((d) => !w.souls.includes(d.npc))) return false;
   const { commands } = w.solution;

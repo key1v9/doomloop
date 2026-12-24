@@ -1,0 +1,4087 @@
+{
+  "v": 1,
+  "id": "village-2613",
+  "tier": "village",
+  "seed": 2613,
+  "start": 360,
+  "end": 1440,
+  "carry": 4,
+  "startPlace": "inn",
+  "loops": 6,
+  "turns": 18,
+  "notebook": 2000,
+  "places": [
+    {
+      "id": "inn",
+      "name": "Anchor Inn",
+      "kind": "inn",
+      "x": 37,
+      "y": 7,
+      "desc": "Six hooks for coats. Seven for hats. A brass rail for habitual guests.",
+      "aliases": [
+        "rail",
+        "hooks",
+        "coats",
+        "hats"
+      ]
+    },
+    {
+      "id": "murder",
+      "name": "Dance Hall",
+      "kind": "murder",
+      "x": 62,
+      "y": 9,
+      "desc": "Tables for two. A mirror over the bandstand makes the band a sextet.",
+      "aliases": [
+        "mirror",
+        "bandstand",
+        "tables"
+      ]
+    },
+    {
+      "id": "bee",
+      "name": "Apiary",
+      "kind": "bee",
+      "x": 89,
+      "y": 12,
+      "desc": "Hives under bare apple trees. One sunny wall is alive with bees.",
+      "aliases": [
+        "trees",
+        "wall",
+        "bees"
+      ]
+    },
+    {
+      "id": "square",
+      "name": "Market Square",
+      "kind": "square",
+      "x": 63,
+      "y": 50,
+      "desc": "A canvas cinema screen billows over the potato stalls.",
+      "aliases": [
+        "screen",
+        "stalls",
+        "potatoes"
+      ]
+    },
+    {
+      "id": "market",
+      "name": "Auction Rooms",
+      "kind": "market",
+      "x": 9,
+      "y": 43,
+      "desc": "A hall of other people’s chairs. The best ones face the door. The couriers eat here around seven in the evening. The printers eat here around seven in the evening.",
+      "aliases": [
+        "chairs"
+      ]
+    },
+    {
+      "id": "mill",
+      "name": "Paper Mill",
+      "kind": "mill",
+      "x": 39,
+      "y": 43,
+      "desc": "Bits of yesterday’s news go round and round in grey water.",
+      "aliases": [
+        "paper",
+        "water",
+        "news"
+      ]
+    },
+    {
+      "id": "tonic",
+      "name": "Mineral Pharmacy",
+      "kind": "tonic",
+      "x": 6,
+      "y": 15,
+      "desc": "The blue bottles in the window hold tap water, for show. They sell the others.",
+      "aliases": [
+        "blue bottles",
+        "bottles",
+        "water"
+      ]
+    },
+    {
+      "id": "pier",
+      "name": "Packet Pier",
+      "kind": "pier",
+      "x": 11,
+      "y": 75,
+      "desc": "A plank walks up and down with the lake. Mail boat twice a week, weather permitting.",
+      "aliases": [
+        "plank",
+        "boat",
+        "lake"
+      ]
+    },
+    {
+      "id": "bridge",
+      "name": "Canal Bridge",
+      "kind": "bridge",
+      "x": 39,
+      "y": 76,
+      "desc": "Two pennies across the cut. The return fare has just gone up.",
+      "aliases": []
+    },
+    {
+      "id": "livery",
+      "name": "Livery",
+      "kind": "livery",
+      "x": 63,
+      "y": 85,
+      "desc": "Four stalls and a new petrol pump. Nobody mentions it to the horses.",
+      "aliases": [
+        "horses",
+        "pump"
+      ]
+    },
+    {
+      "id": "duel",
+      "name": "Shooting Lodge",
+      "kind": "duel",
+      "x": 88,
+      "y": 82,
+      "desc": "A stuffed elk wears last year’s medal. The eyes cost extra.",
+      "aliases": [
+        "elk",
+        "medal",
+        "eyes"
+      ]
+    }
+  ],
+  "roads": [
+    {
+      "a": "inn",
+      "b": "murder",
+      "min": 10
+    },
+    {
+      "a": "inn",
+      "b": "mill",
+      "min": 14
+    },
+    {
+      "a": "inn",
+      "b": "tonic",
+      "min": 12
+    },
+    {
+      "a": "murder",
+      "b": "square",
+      "min": 16
+    },
+    {
+      "a": "bee",
+      "b": "murder",
+      "min": 11
+    },
+    {
+      "a": "bee",
+      "b": "square",
+      "min": 18
+    },
+    {
+      "a": "market",
+      "b": "mill",
+      "min": 12
+    },
+    {
+      "a": "market",
+      "b": "tonic",
+      "min": 11
+    },
+    {
+      "a": "market",
+      "b": "pier",
+      "min": 13
+    },
+    {
+      "a": "mill",
+      "b": "murder",
+      "min": 16
+    },
+    {
+      "a": "mill",
+      "b": "square",
+      "min": 10
+    },
+    {
+      "a": "mill",
+      "b": "pier",
+      "min": 17
+    },
+    {
+      "a": "bridge",
+      "b": "square",
+      "min": 14
+    },
+    {
+      "a": "bridge",
+      "b": "mill",
+      "min": 13
+    },
+    {
+      "a": "bridge",
+      "b": "pier",
+      "min": 11
+    },
+    {
+      "a": "bridge",
+      "b": "livery",
+      "min": 10
+    },
+    {
+      "a": "livery",
+      "b": "square",
+      "min": 14
+    },
+    {
+      "a": "duel",
+      "b": "square",
+      "min": 16
+    },
+    {
+      "a": "duel",
+      "b": "livery",
+      "min": 10
+    }
+  ],
+  "town": "Langsee",
+  "npcs": [
+    {
+      "id": "sven",
+      "name": "Sven Ritter",
+      "role": "clerk",
+      "look": "A creased photograph tucked into a cuff.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "market",
+          "doing": "buttering toast"
+        },
+        {
+          "t": 406,
+          "place": "murder",
+          "doing": "sharpening pencils"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“The kettle’s gone through the bottom again.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Only one light on across the water now.”"
+        },
+        {
+          "text": "“Carbon paper’s a wonderful thing until you turn it over.”"
+        }
+      ]
+    },
+    {
+      "id": "tilda",
+      "name": "Tilda Eckert",
+      "role": "reporter",
+      "look": "A straw hat with a mourning band.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "pier",
+          "doing": "watching the brake handle"
+        },
+        {
+          "t": 1025,
+          "place": "square",
+          "doing": "correcting proofs"
+        },
+        {
+          "t": 1390,
+          "place": "pier",
+          "doing": "checking the stock"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“Can you smell toast? I’ve been thinking about toast.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“They’ve lit the lamps too early again.”"
+        },
+        {
+          "text": "“No news before lunch, by order of the proprietor.”"
+        }
+      ]
+    },
+    {
+      "id": "agnes",
+      "name": "Agnes Rehn",
+      "role": "telegraphist",
+      "look": "Wears spectacles on a bootlace.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "market",
+          "doing": "folding a paper"
+        },
+        {
+          "t": 436,
+          "place": "pier",
+          "doing": "trimming tape"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“The barber’s put a penny on the price of a shave. I’m considering my position.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“My little boy waits up. Pretends he hasn’t.”"
+        },
+        {
+          "text": "“I can tell a man by the way he taps out a full stop.”"
+        }
+      ]
+    },
+    {
+      "id": "yuri",
+      "name": "Yuri Fehr",
+      "role": "toll keeper",
+      "look": "A fountain pen leaking into a top pocket.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "bridge",
+          "doing": "counting pennies"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "bridge"
+          ],
+          "text": "“No daylight through that hinge now.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“That new bus has proper curtains. We’re becoming a city.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Thursday used to be our night for cards.”"
+        },
+        {
+          "text": "“I swing the bridge about nine. Watch your feet.”"
+        }
+      ]
+    },
+    {
+      "id": "pieter",
+      "name": "Pieter Zell",
+      "role": "tailor",
+      "look": "Writes left-handed, in violet ink.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "tonic",
+          "doing": "measuring a dose"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "tonic"
+          ],
+          "text": "“I’ll stick to the cough.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“The news is in. Nothing about us, thank goodness.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Another day off the rent.”"
+        },
+        {
+          "text": "“I take the blue one about eleven this morning. If I knew whose bottles they recalled I might think twice.”"
+        }
+      ]
+    },
+    {
+      "id": "gustav",
+      "name": "Gustav Olsen",
+      "role": "mill hand",
+      "look": "Carbolic soap and a hint of rum.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "pier",
+          "doing": "reading the paper"
+        },
+        {
+          "place": "mill",
+          "doing": "counting fingers",
+          "if": [
+            "flag",
+            "mill"
+          ],
+          "t": 510
+        },
+        {
+          "t": 510,
+          "place": "mill",
+          "doing": "threading paper",
+          "if": [
+            "not",
+            [
+              "flag",
+              "mill"
+            ]
+          ]
+        },
+        {
+          "place": "mill",
+          "doing": "counting fingers",
+          "if": [
+            "flag",
+            "mill"
+          ],
+          "t": 570
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "mill"
+          ],
+          "text": "“All ten fingers. I counted twice.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“My mother would have been eighty today. We’d have gone fishing.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“There’s a chair by the stove with my shape in it.”"
+        },
+        {
+          "text": "“Water comes on midmorning. First whistle just past noon.”"
+        }
+      ]
+    },
+    {
+      "id": "dagmar",
+      "name": "Dagmar Lind",
+      "role": "beekeeper",
+      "look": "A red thread tied round one finger.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "livery",
+          "doing": "reading the paper"
+        },
+        {
+          "place": "bee",
+          "doing": "breathing easily",
+          "if": [
+            "flag",
+            "bee"
+          ],
+          "t": 580
+        },
+        {
+          "t": 580,
+          "place": "bee",
+          "doing": "sewing torn mesh",
+          "if": [
+            "not",
+            [
+              "flag",
+              "bee"
+            ]
+          ]
+        },
+        {
+          "place": "bee",
+          "doing": "breathing easily",
+          "if": [
+            "flag",
+            "bee"
+          ],
+          "t": 640
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "bee"
+          ],
+          "text": "“A bee walked right across my nose. On the outside.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“Coffee? It’s mostly chicory this far up the line.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Still light in the windows. That’s something.”"
+        },
+        {
+          "text": "“My last hood tore. I open the queen cell after lunch.”"
+        }
+      ]
+    },
+    {
+      "id": "ludwig",
+      "name": "Ludwig Havel",
+      "role": "bandleader",
+      "look": "Half a pencil behind one ear.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "livery",
+          "doing": "having a smoke"
+        },
+        {
+          "place": "murder",
+          "doing": "tuning a banjo",
+          "if": [
+            "flag",
+            "murder"
+          ],
+          "t": 595
+        },
+        {
+          "t": 595,
+          "place": "murder",
+          "doing": "sorting requests",
+          "if": [
+            "not",
+            [
+              "flag",
+              "murder"
+            ]
+          ]
+        },
+        {
+          "place": "murder",
+          "doing": "tuning a banjo",
+          "if": [
+            "flag",
+            "murder"
+          ],
+          "t": 655
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "alarm"
+          ],
+          "text": "“They’ve shut the hall. Best booking I never played.”"
+        },
+        {
+          "if": [
+            "flag",
+            "murder"
+          ],
+          "text": "“Tonight we take requests in person.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“A lovely day if it holds.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Tomorrow I’ll write that letter.”"
+        },
+        {
+          "text": "“Third knife in the post. I go on around five. I’d sooner play a funeral.”"
+        }
+      ]
+    },
+    {
+      "id": "udo",
+      "name": "Udo Wolff",
+      "role": "constable",
+      "look": "Smells faintly of cloves.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "livery",
+          "doing": "taking statements"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“I get the crusts. A privilege of rank.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I still put out two cups at supper.”"
+        },
+        {
+          "text": "“I’ll need the weapon in hand. It takes me three hours to clear one suspect.”"
+        }
+      ]
+    },
+    {
+      "id": "julius",
+      "name": "Julius Falken",
+      "role": "brigade driver",
+      "look": "A railway timetable for a bookmark.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "inn",
+          "doing": "brushing a mare"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "brigade"
+          ],
+          "text": "“She doesn’t mind a thing in those blinkers.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“It was light at five. I looked twice.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I’ll walk back slowly. The house is awfully quiet.”"
+        },
+        {
+          "text": "“She stood through a whole fire once. Then they waved the all-clear.”"
+        }
+      ]
+    },
+    {
+      "id": "maxine",
+      "name": "Maxine Krall",
+      "role": "projectionist",
+      "look": "Boots blacked right up to the split.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "market",
+          "doing": "checking a watch"
+        },
+        {
+          "place": "square",
+          "doing": "testing a bulb",
+          "if": [
+            "flag",
+            "cinema"
+          ],
+          "t": 565
+        },
+        {
+          "t": 565,
+          "place": "square",
+          "doing": "patching a screen",
+          "if": [
+            "not",
+            [
+              "flag",
+              "cinema"
+            ]
+          ]
+        },
+        {
+          "place": "square",
+          "doing": "testing a bulb",
+          "if": [
+            "flag",
+            "cinema"
+          ],
+          "t": 625
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "cinema"
+          ],
+          "text": "“No more sparks. The film’s bad enough.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“Paid off my bicycle today. Both wheels are mine.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“Last tram’s gone. There’s a saving.”"
+        },
+        {
+          "text": "“We only get a picture if Yuri lends the machine. I hope it’s a comedy.”"
+        }
+      ]
+    },
+    {
+      "id": "zofia",
+      "name": "Zofia Bauer",
+      "role": "fencing master",
+      "look": "A wedding ring on a watch chain.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "livery",
+          "doing": "having a smoke"
+        },
+        {
+          "place": "duel",
+          "doing": "oiling a foil",
+          "if": [
+            "flag",
+            "duel"
+          ],
+          "t": 625
+        },
+        {
+          "t": 625,
+          "place": "duel",
+          "doing": "folding a challenge",
+          "if": [
+            "not",
+            [
+              "flag",
+              "duel"
+            ]
+          ]
+        },
+        {
+          "place": "duel",
+          "doing": "oiling a foil",
+          "if": [
+            "flag",
+            "duel"
+          ],
+          "t": 685
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "duel"
+          ],
+          "text": "“I preferred swords anyway.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“Did you hear the geese come in last night?”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I’ll be lucky to catch the last boat.”"
+        },
+        {
+          "text": "“Pistols about six this evening. I’d recognise that forger’s name if I heard it.”"
+        }
+      ]
+    },
+    {
+      "id": "nikolai",
+      "name": "Nikolai Weber",
+      "role": "post carrier",
+      "look": "A stiff collar gone limp on one side.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "bridge",
+          "doing": "packing lunch"
+        },
+        {
+          "place": "livery",
+          "doing": "loading the mail",
+          "if": [
+            "flag",
+            "cart"
+          ],
+          "t": 635
+        },
+        {
+          "t": 635,
+          "place": "livery",
+          "doing": "weighing parcels",
+          "if": [
+            "not",
+            [
+              "flag",
+              "cart"
+            ]
+          ]
+        },
+        {
+          "place": "livery",
+          "doing": "loading the mail",
+          "if": [
+            "flag",
+            "cart"
+          ],
+          "t": 695
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "flag",
+            "cart"
+          ],
+          "text": "“I’ll take the long way down.”"
+        },
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“My youngest writes from the city. Sent a picture of a lift.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I put a pie by. I’ll be lucky if it’s still there.”"
+        },
+        {
+          "text": "“Mail goes about eight tonight. Our brake’s gone already.”"
+        }
+      ]
+    },
+    {
+      "id": "elsa",
+      "name": "Elsa Asplund",
+      "role": "stores keeper",
+      "look": "Two coats, both good.",
+      "itin": [
+        {
+          "t": 360,
+          "place": "square",
+          "doing": "sorting loan slips"
+        }
+      ],
+      "lines": [
+        {
+          "if": [
+            "before",
+            440
+          ],
+          "text": "“Have a mint. They’re stuck together, take two.”"
+        },
+        {
+          "if": [
+            "after",
+            1120
+          ],
+          "text": "“I’ve missed the soup again.”"
+        },
+        {
+          "text": "“All loans go in my book. Even mine.”"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "square_spanner",
+      "name": "square spanner",
+      "desc": "Four flat jaws. A small brick hangs from the handle.",
+      "at": "place:tonic",
+      "custody": "open",
+      "aliases": [
+        "tool",
+        "council tools",
+        "council kit",
+        "spanner"
+      ]
+    },
+    {
+      "id": "coarse_threaded_bolt",
+      "name": "coarse-threaded bolt",
+      "desc": "A thread you could run a fingernail along. There’s a square nut on the end.",
+      "at": "fix:keep6",
+      "custody": "locked",
+      "aliases": [
+        "spare",
+        "bolt"
+      ]
+    },
+    {
+      "id": "fine_threaded_bolt",
+      "name": "fine-threaded bolt",
+      "desc": "Threads as close as a comb. Otherwise a perfectly good bolt.",
+      "at": "place:murder",
+      "custody": "decoy",
+      "aliases": [
+        "spare",
+        "bolt"
+      ]
+    },
+    {
+      "id": "wire_veil",
+      "name": "wire veil",
+      "desc": "A stiff brim and a curtain of black gauze.",
+      "at": "place:square",
+      "custody": "trade",
+      "if": [
+        "flag",
+        "keep5"
+      ],
+      "aliases": [
+        "hood",
+        "mesh",
+        "netting",
+        "veil"
+      ]
+    },
+    {
+      "id": "parcel_knife",
+      "name": "parcel knife",
+      "desc": "Still wrapped in a dance programme.",
+      "at": "place:pier",
+      "custody": "delivery",
+      "if": [
+        "flag",
+        "keep4"
+      ],
+      "aliases": [
+        "blade",
+        "parcel",
+        "ticket",
+        "programme",
+        "wrapping",
+        "knife"
+      ]
+    },
+    {
+      "id": "urgent_telegram",
+      "name": "urgent telegram",
+      "desc": "A berth on the packet boat. Valid at check-in only.",
+      "at": "fix:keep1",
+      "custody": "locked",
+      "aliases": [
+        "wire",
+        "pass",
+        "berth",
+        "telegram"
+      ]
+    },
+    {
+      "id": "brake_handle",
+      "name": "brake handle",
+      "desc": "A detachable lever, polished by a hundred palms.",
+      "at": "place:pier",
+      "custody": "guarded",
+      "guard": "tilda",
+      "aliases": [
+        "brass grip",
+        "grip",
+        "lever",
+        "bar",
+        "brass handle",
+        "handle"
+      ]
+    },
+    {
+      "id": "hexagonal_wrench",
+      "name": "hexagonal wrench",
+      "desc": "Six flats inside a deep steel socket.",
+      "at": "place:tonic",
+      "custody": "decoy",
+      "aliases": [
+        "tool",
+        "council tools",
+        "council kit",
+        "wrench"
+      ]
+    },
+    {
+      "id": "left_glove",
+      "name": "left glove",
+      "desc": "Grey wool. A darn on the thumb.",
+      "at": "place:bridge",
+      "custody": "deposit",
+      "aliases": [
+        "glove"
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "place": "inn",
+      "id": "tools",
+      "name": "council loan sheet",
+      "desc": [
+        {
+          "text": "Under “square fittings” someone has pencilled “left behind the blue bottles”."
+        }
+      ],
+      "aliases": [
+        "sheet",
+        "ledger"
+      ]
+    },
+    {
+      "place": "bridge",
+      "id": "hinge",
+      "name": "span hinge",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "bridge"
+          ],
+          "text": "One bright bolt, tight against its washer."
+        },
+        {
+          "if": [
+            "flag",
+            "held"
+          ],
+          "text": "The keeper holds the new bolt from below. The nut still needs tightening."
+        },
+        {
+          "if": [
+            "flag",
+            "pin_23"
+          ],
+          "text": "One pin short. The other hinge bolts have square nuts facing out. The hole has a coarse thread."
+        },
+        {
+          "text": "One pin short. The other hinge bolts have square nuts facing out. The hole has a coarse thread. A pin from the span index dial blocks the thread."
+        }
+      ],
+      "aliases": [
+        "span",
+        "deck",
+        "plate",
+        "hole",
+        "socket",
+        "nut",
+        "washer",
+        "tag",
+        "hinge"
+      ]
+    },
+    {
+      "place": "mill",
+      "id": "locks1",
+      "name": "steel drawer",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "locks1"
+          ],
+          "text": "A telegram, folded so the address doesn’t show."
+        },
+        {
+          "text": "Four little windows with a number in each. Agnes takes that wire."
+        }
+      ],
+      "open": [
+        "flag",
+        "locks1"
+      ],
+      "aliases": [
+        "drawer",
+        "steel drawer lock",
+        "steel drawer combination",
+        "lock",
+        "dials",
+        "wheels",
+        "lid",
+        "paper",
+        "note"
+      ]
+    },
+    {
+      "place": "tonic",
+      "id": "tray",
+      "name": "tonic tray",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "tonic"
+          ],
+          "text": "The bottle is set aside for return."
+        },
+        {
+          "text": "Recall circular under the sealed bottle. Someone tore off the maker’s name."
+        }
+      ],
+      "aliases": [
+        "tonic",
+        "bottle",
+        "blue bottle",
+        "seal",
+        "stamp",
+        "label",
+        "indent",
+        "felt",
+        "ring",
+        "circular",
+        "tray"
+      ]
+    },
+    {
+      "place": "mill",
+      "id": "governor",
+      "name": "sluice governor",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "mill"
+          ],
+          "text": "The release is back in its notch. The rollers keep an even pace."
+        },
+        {
+          "if": [
+            "flag",
+            "primed"
+          ],
+          "text": "The spring is taut. The release jumps under your palm."
+        },
+        {
+          "if": [
+            "flag",
+            "pin_24"
+          ],
+          "text": "The governor spring hangs slack on a square spindle. A lever sticks out at shoulder height."
+        },
+        {
+          "text": "The governor spring hangs slack on a square spindle. A lever sticks out at shoulder height. A tag on the spring says to see the mill hand first."
+        }
+      ],
+      "aliases": [
+        "post",
+        "winding post",
+        "winding nut",
+        "spring",
+        "spindle",
+        "lever",
+        "release",
+        "handkerchief",
+        "rollers",
+        "sluice",
+        "governor"
+      ]
+    },
+    {
+      "place": "bee",
+      "id": "notice",
+      "name": "hive roster",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "bee"
+          ],
+          "text": "The new hood is signed for."
+        },
+        {
+          "text": "No spare mesh in stock. All hoods out for repair."
+        }
+      ],
+      "aliases": [
+        "roster",
+        "hive",
+        "hives",
+        "queen",
+        "note",
+        "initials",
+        "list",
+        "margin",
+        "requisition",
+        "honey"
+      ]
+    },
+    {
+      "place": "murder",
+      "id": "card",
+      "name": "dance card",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "arrest"
+          ],
+          "text": "A constable’s initials stand beside the bandleader’s name."
+        },
+        {
+          "if": [
+            "flag",
+            "murder"
+          ],
+          "text": "The bandleader’s name has been struck off the programme."
+        },
+        {
+          "text": "Someone has pushed a blade through the conductor’s name. A police receipt is pinned to it."
+        }
+      ],
+      "aliases": [
+        "slit",
+        "receipt",
+        "request",
+        "signature",
+        "pencil",
+        "card"
+      ]
+    },
+    {
+      "place": "inn",
+      "id": "blinkers",
+      "name": "horse blinkers",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "brigade"
+          ],
+          "text": "The mare chews the bit."
+        },
+        {
+          "text": "Brigade issue. She could see round that torn strap."
+        }
+      ],
+      "aliases": [
+        "mare",
+        "horse",
+        "cups",
+        "strap",
+        "buckle",
+        "harness",
+        "bridle",
+        "blinkers"
+      ]
+    },
+    {
+      "place": "inn",
+      "id": "bonnet",
+      "name": "felt ear bonnet",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "brigade"
+          ],
+          "text": "Back on its nail."
+        },
+        {
+          "text": "Two felt sleeves for a horse’s ears. The ties are in a knot."
+        }
+      ],
+      "aliases": [
+        "mare",
+        "horse",
+        "ears",
+        "sleeves",
+        "felt",
+        "ties",
+        "lining",
+        "harness",
+        "bonnet"
+      ]
+    },
+    {
+      "place": "murder",
+      "id": "alarm",
+      "name": "fire alarm",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "alarm"
+          ],
+          "text": "A loose tongue swings in the bell."
+        },
+        {
+          "if": [
+            "flag",
+            "unsealed"
+          ],
+          "text": "The cord hangs free. The brigade will close the hall on a single pull."
+        },
+        {
+          "text": "The hall licence hangs by the cord. One alarm voids it for the day. The cord is sealed behind four dials."
+        }
+      ],
+      "aliases": [
+        "red handle",
+        "cord",
+        "glass",
+        "licence",
+        "notice",
+        "tongue",
+        "bell",
+        "alarm"
+      ]
+    },
+    {
+      "place": "mill",
+      "id": "reports4",
+      "name": "claims register",
+      "desc": [
+        {
+          "if": [
+            "all",
+            [
+              "dead",
+              "gustav"
+            ],
+            [
+              "after",
+              750
+            ]
+          ],
+          "text": "The coroner reused a sheet of carbon paper. A second message shows through."
+        },
+        {
+          "text": "A few pages for the dead. None for the living."
+        }
+      ],
+      "aliases": [
+        "register",
+        "carbon",
+        "pages",
+        "book"
+      ]
+    },
+    {
+      "place": "square",
+      "id": "plug",
+      "name": "cinema plug",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "cinema"
+          ],
+          "text": "New copper, firmly screwed down."
+        },
+        {
+          "text": "A stray copper strand curls away from the earth pin."
+        }
+      ],
+      "aliases": [
+        "earth",
+        "earth wire",
+        "pin",
+        "pins",
+        "strand",
+        "screw",
+        "connection",
+        "projector",
+        "wires",
+        "plug"
+      ]
+    },
+    {
+      "place": "market",
+      "id": "locks5",
+      "name": "dispatch box",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "locks5"
+          ],
+          "text": "A carbon copy between two sheets of blotting paper."
+        },
+        {
+          "text": "A four-figure lock, recently oiled. Yuri keeps a copy close. ‘Over my dead body,’ they said."
+        }
+      ],
+      "open": [
+        "flag",
+        "locks5"
+      ],
+      "aliases": [
+        "box",
+        "dispatch box lock",
+        "dispatch box combination",
+        "lock",
+        "dials",
+        "wheels",
+        "lid",
+        "paper",
+        "note"
+      ]
+    },
+    {
+      "place": "duel",
+      "id": "pistols",
+      "name": "pistol case",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "duel"
+          ],
+          "text": "Two pistols, neither a threat."
+        },
+        {
+          "text": "The signature’s in pencil under the ink. Even the blot is traced."
+        }
+      ],
+      "aliases": [
+        "letter",
+        "challenge",
+        "pistols",
+        "signature",
+        "stationery",
+        "tracing",
+        "ink",
+        "blot",
+        "case"
+      ]
+    },
+    {
+      "place": "pier",
+      "id": "rack",
+      "name": "harness rack",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "rack"
+          ],
+          "text": "The brake cable is free."
+        },
+        {
+          "text": "Four wheels on the brake release. It comes down the wire to Tilda."
+        }
+      ],
+      "aliases": [
+        "clip",
+        "lock",
+        "cable",
+        "dials",
+        "wheels",
+        "rack"
+      ]
+    },
+    {
+      "place": "livery",
+      "id": "wagon",
+      "name": "mail cart",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "cart"
+          ],
+          "text": "Brake on. Mail aboard."
+        },
+        {
+          "text": "The shaft ends in an empty socket. Chocks hold the wheels for now."
+        }
+      ],
+      "aliases": [
+        "cart",
+        "brake",
+        "shaft",
+        "spindle",
+        "socket",
+        "wheels",
+        "chocks",
+        "pin",
+        "mail"
+      ]
+    },
+    {
+      "place": "inn",
+      "id": "rota",
+      "name": "wire rota",
+      "desc": [
+        {
+          "text": "Sven, clerk — behind the bandstand. Tilda, reporter — among the potato stalls. Agnes, telegraphist — by the mail boat."
+        }
+      ],
+      "aliases": [
+        "roster",
+        "rota"
+      ]
+    },
+    {
+      "place": "livery",
+      "id": "keep1",
+      "name": "striped gun cabinet",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "keep1"
+          ],
+          "text": "The lid stands open."
+        },
+        {
+          "text": "Four wheels on the hasp. The tag says urgent telegram. The printers have it by heart. They can’t eat supper without it."
+        }
+      ],
+      "open": [
+        "flag",
+        "keep1"
+      ],
+      "aliases": [
+        "cabinet",
+        "striped gun cabinet lock",
+        "striped gun cabinet combination",
+        "lock",
+        "dials",
+        "wheels",
+        "lid"
+      ]
+    },
+    {
+      "place": "pier",
+      "id": "keep3",
+      "name": "inspection chit",
+      "desc": [
+        {
+          "text": "One brake handle, under observation. Signed Tilda."
+        }
+      ],
+      "aliases": [
+        "chit"
+      ]
+    },
+    {
+      "place": "pier",
+      "id": "keep4",
+      "name": "orange waybill",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "keep4"
+          ],
+          "text": "Signed for in violet ink."
+        },
+        {
+          "text": "Due on the afternoon van around one. One parcel knife."
+        }
+      ],
+      "aliases": [
+        "waybill"
+      ]
+    },
+    {
+      "place": "square",
+      "id": "keep5",
+      "name": "black counter",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "keep5"
+          ],
+          "text": "A single cancelled loan slip."
+        },
+        {
+          "text": "On deposit with Elsa — one wire veil."
+        }
+      ],
+      "aliases": [
+        "counter"
+      ]
+    },
+    {
+      "place": "murder",
+      "id": "reports9",
+      "name": "incident book",
+      "desc": [
+        {
+          "if": [
+            "all",
+            [
+              "dead",
+              "ludwig"
+            ],
+            [
+              "after",
+              1015
+            ]
+          ],
+          "text": "The coroner reused a sheet of carbon paper. A second message shows through."
+        },
+        {
+          "text": "Only fatal accidents go in. The clerk needs a moment."
+        }
+      ],
+      "aliases": [
+        "book",
+        "carbon",
+        "pages"
+      ]
+    },
+    {
+      "place": "duel",
+      "id": "keep6",
+      "name": "yellow tool chest",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "keep6"
+          ],
+          "text": "The lid stands open."
+        },
+        {
+          "text": "Four dials and a docket for one coarse-threaded bolt. The carbon went in Ludwig’s incident book. No writing till there’s a death."
+        }
+      ],
+      "open": [
+        "flag",
+        "keep6"
+      ],
+      "aliases": [
+        "chest",
+        "yellow tool chest lock",
+        "yellow tool chest combination",
+        "lock",
+        "dials",
+        "wheels",
+        "lid"
+      ]
+    },
+    {
+      "place": "bridge",
+      "id": "pin_23",
+      "name": "span index dial",
+      "desc": [
+        {
+          "if": [
+            "flag",
+            "pin_23"
+          ],
+          "text": "The pin has drawn back."
+        },
+        {
+          "text": "Four figures to withdraw the pin. Pieter carries it. It’ll come out with the personal effects."
+        }
+      ],
+      "aliases": [
+        "dial",
+        "pin",
+        "wheels",
+        "figures",
+        "span index number"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "ask_sven_0",
+      "verb": "ask",
+      "on": "sven",
+      "text": "“Beetroot sandwiches. We tried to blot them.”",
+      "hint": "the red stains",
+      "topic": [
+        "red stains"
+      ]
+    },
+    {
+      "id": "ask_tilda_1",
+      "verb": "ask",
+      "on": "tilda",
+      "text": "“The clerk’s got the passenger list. I’d like to see the morning arrivals.”",
+      "hint": "a missing person",
+      "topic": [
+        "missing person"
+      ]
+    },
+    {
+      "id": "ask_agnes_2",
+      "verb": "ask",
+      "on": "agnes",
+      "text": "“It’s the relay. No bomb. We had one of those in training.”",
+      "hint": "the ticking",
+      "topic": [
+        "ticking"
+      ]
+    },
+    {
+      "id": "ask_yuri_3",
+      "verb": "ask",
+      "on": "yuri",
+      "text": "“Pass me a spare and I can hold the head from underneath.”",
+      "hint": "the missing bolt",
+      "if": [
+        "not",
+        [
+          "flag",
+          "bridge"
+        ]
+      ],
+      "topic": [
+        "missing bolt"
+      ]
+    },
+    {
+      "id": "ask_yuri_4",
+      "verb": "ask",
+      "on": "yuri",
+      "text": "“Last I saw it, it was behind the blue bottles.”",
+      "hint": "the council tools",
+      "topic": [
+        "tools",
+        "spanner",
+        "key",
+        "wrench",
+        "fittings"
+      ]
+    },
+    {
+      "id": "ask_yuri_5",
+      "verb": "ask",
+      "on": "yuri",
+      "text": "“It lives beneath the stuffed elk these days. Better view.”",
+      "hint": "the spare",
+      "topic": [
+        "spare"
+      ]
+    },
+    {
+      "id": "give_yuri_6",
+      "verb": "give",
+      "on": "yuri",
+      "text": "“Wrong thread. It’d hold until somebody stood on it.” The bolt comes straight back.",
+      "with": "fine_threaded_bolt",
+      "if": [
+        "not",
+        [
+          "flag",
+          "held"
+        ]
+      ],
+      "then": [
+        [
+          "move",
+          "fine_threaded_bolt",
+          "player"
+        ]
+      ]
+    },
+    {
+      "id": "give_yuri_7",
+      "verb": "give",
+      "on": "yuri",
+      "text": "“I’ve got the head. You’ll have to tighten the nut on the hinge.”",
+      "with": "coarse_threaded_bolt",
+      "then": [
+        [
+          "set",
+          "held"
+        ]
+      ]
+    },
+    {
+      "id": "use_hinge_8",
+      "verb": "use",
+      "on": "hinge",
+      "text": "You try the deck. It gives half an inch and stops.",
+      "mins": 28,
+      "if": [
+        "all",
+        [
+          "flag",
+          "pin_23"
+        ],
+        [
+          "all",
+          [
+            "before",
+            535
+          ],
+          [
+            "flag",
+            "held"
+          ]
+        ]
+      ],
+      "once": true,
+      "with": "square_spanner",
+      "deny": "No purchase unless the keeper has a bolt to hold underneath.",
+      "then": [
+        [
+          "set",
+          "bridge"
+        ],
+        [
+          "doing",
+          "yuri",
+          "leaning on the new bolt"
+        ]
+      ]
+    },
+    {
+      "id": "ask_agnes_9",
+      "verb": "ask",
+      "on": "agnes",
+      "text": "“For the steel drawer combination, read 7232.”",
+      "hint": "steel drawer combination",
+      "if": [
+        "after",
+        1230
+      ],
+      "topic": [
+        "steel drawer combination",
+        "steel drawer"
+      ],
+      "deny": "“No wire yet.”"
+    },
+    {
+      "id": "ask_agnes_10",
+      "verb": "ask",
+      "on": "agnes",
+      "text": "“Not down yet. The line clears about nine tonight.”",
+      "hint": "steel drawer combination",
+      "if": [
+        "before",
+        1230
+      ],
+      "topic": [
+        "steel drawer combination",
+        "steel drawer"
+      ]
+    },
+    {
+      "id": "enter_locks1_11",
+      "verb": "enter",
+      "on": "locks1",
+      "text": "Open. One folded sheet remains.",
+      "code": "7232",
+      "then": [
+        [
+          "set",
+          "locks1"
+        ]
+      ]
+    },
+    {
+      "id": "examine_locks1_12",
+      "verb": "examine",
+      "on": "locks1",
+      "text": "Recalled maker’s name — Malsanau.",
+      "if": [
+        "flag",
+        "locks1"
+      ]
+    },
+    {
+      "id": "ask_pieter_13",
+      "verb": "ask",
+      "on": "pieter",
+      "text": "“A copy went into the steel drawer where they pulp the papers.”",
+      "hint": "recalled maker’s name",
+      "topic": [
+        "recalled maker’s name"
+      ]
+    },
+    {
+      "id": "tell_pieter_14",
+      "verb": "tell",
+      "on": "pieter",
+      "text": "“That’s the name on mine.” The cork goes back in.",
+      "say": [
+        [
+          "Malsanau"
+        ]
+      ],
+      "if": [
+        "before",
+        630
+      ],
+      "deny": "“Anybody can shout poison. Whose name is on the recall?”",
+      "then": [
+        [
+          "set",
+          "tonic"
+        ],
+        [
+          "doing",
+          "pieter",
+          "sucking a peppermint"
+        ]
+      ],
+      "once": true
+    },
+    {
+      "id": "ask_pieter_15",
+      "verb": "ask",
+      "on": "pieter",
+      "text": "“It’s sealed. Only a recall notice would stop me.”",
+      "hint": "the blue bottle",
+      "if": [
+        "not",
+        [
+          "flag",
+          "tonic"
+        ]
+      ],
+      "topic": [
+        "blue bottle"
+      ]
+    },
+    {
+      "id": "ask_gustav_16",
+      "verb": "ask",
+      "on": "gustav",
+      "text": "“The lever jumps at the first whistle. Someone has to be here to grab it.”",
+      "hint": "the release",
+      "if": [
+        "not",
+        [
+          "flag",
+          "mill"
+        ]
+      ],
+      "topic": [
+        "release"
+      ]
+    },
+    {
+      "id": "ask_gustav_17",
+      "verb": "ask",
+      "on": "gustav",
+      "text": "“I’d swear it was behind the blue bottles. I’d swear quietly.”",
+      "hint": "the council tools",
+      "topic": [
+        "tools",
+        "spanner",
+        "key",
+        "wrench",
+        "fittings"
+      ]
+    },
+    {
+      "id": "use_governor_18",
+      "verb": "use",
+      "on": "governor",
+      "text": "Without the head of water the spring runs loose.",
+      "if": [
+        "before",
+        560
+      ],
+      "with": "square_spanner",
+      "mins": 1
+    },
+    {
+      "id": "use_governor_19",
+      "verb": "use",
+      "on": "governor",
+      "text": "Spring set. The release will kick once, at the whistle.",
+      "mins": 26,
+      "if": [
+        "all",
+        [
+          "flag",
+          "pin_24"
+        ],
+        [
+          "all",
+          [
+            "after",
+            560
+          ],
+          [
+            "before",
+            729
+          ]
+        ]
+      ],
+      "once": true,
+      "with": "square_spanner",
+      "deny": "The lever has already jumped.",
+      "then": [
+        [
+          "set",
+          "primed"
+        ]
+      ]
+    },
+    {
+      "id": "ask_dagmar_20",
+      "verb": "ask",
+      "on": "dagmar",
+      "text": "“I lift the lid after lunch. They’re bad-tempered just then.”",
+      "hint": "the queen cell",
+      "if": [
+        "not",
+        [
+          "flag",
+          "bee"
+        ]
+      ],
+      "topic": [
+        "queen cell"
+      ]
+    },
+    {
+      "id": "ask_dagmar_21",
+      "verb": "ask",
+      "on": "dagmar",
+      "text": "“Somebody borrowed it and put it down among the potato stalls.”",
+      "hint": "the spare hood",
+      "topic": [
+        "spare hood"
+      ]
+    },
+    {
+      "id": "give_dagmar_22",
+      "verb": "give",
+      "on": "dagmar",
+      "text": "The drawstring pulls tight. The keeper tests it with one finger.",
+      "with": "wire_veil",
+      "if": [
+        "before",
+        773
+      ],
+      "deny": "The hive is already open.",
+      "then": [
+        [
+          "set",
+          "bee"
+        ],
+        [
+          "doing",
+          "dagmar",
+          "working under mesh"
+        ]
+      ]
+    },
+    {
+      "id": "ask_ludwig_23",
+      "verb": "ask",
+      "on": "ludwig",
+      "text": "“The constable wants the actual blade, wrapping and all.”",
+      "hint": "the parcel",
+      "if": [
+        "not",
+        [
+          "flag",
+          "murder"
+        ]
+      ],
+      "topic": [
+        "parcel"
+      ]
+    },
+    {
+      "id": "ask_ludwig_24",
+      "verb": "ask",
+      "on": "ludwig",
+      "text": "“It turned up by the mail boat. Everything does, eventually.”",
+      "hint": "the knife",
+      "topic": [
+        "knife"
+      ]
+    },
+    {
+      "id": "ask_ludwig_25",
+      "verb": "ask",
+      "on": "ludwig",
+      "text": "“Udo takes statements among the horses. I’d prefer a uniform in the front row.”",
+      "hint": "the police",
+      "topic": [
+        "police"
+      ]
+    },
+    {
+      "id": "ask_udo_26",
+      "verb": "ask",
+      "on": "udo",
+      "text": "“The drummer owes money. The pianist carries a blade. Or a hired man, under an alias.”",
+      "hint": "suspects",
+      "topic": [
+        "suspects",
+        "murder"
+      ]
+    },
+    {
+      "id": "ask_udo_27",
+      "verb": "ask",
+      "on": "udo",
+      "text": "“It’s in the roll the couriers recite over their evening meal.”",
+      "hint": "the knife man’s alias",
+      "topic": [
+        "knife man’s alias",
+        "knife",
+        "alias",
+        "hired man"
+      ]
+    },
+    {
+      "id": "ask_udo_28",
+      "verb": "ask",
+      "on": "udo",
+      "text": "“His debt’s to the dentist. The man plays with his mouth shut.”",
+      "hint": "drummer",
+      "topic": [
+        "drummer"
+      ]
+    },
+    {
+      "id": "ask_udo_29",
+      "verb": "ask",
+      "on": "udo",
+      "text": "“A penknife for cutting reeds. Doubles on clarinet.”",
+      "hint": "pianist",
+      "topic": [
+        "pianist"
+      ]
+    },
+    {
+      "id": "give_udo_30",
+      "verb": "give",
+      "on": "udo",
+      "text": "“Same paper as the last two. Now, what alias?”",
+      "with": "parcel_knife",
+      "then": [
+        [
+          "set",
+          "proof"
+        ]
+      ]
+    },
+    {
+      "id": "tell_udo_31",
+      "verb": "tell",
+      "on": "udo",
+      "text": "“I’m still checking your last lead.”",
+      "say": [
+        [
+          "Helikwald"
+        ],
+        [
+          "drummer"
+        ],
+        [
+          "pianist"
+        ]
+      ],
+      "if": [
+        "not",
+        [
+          "any",
+          [
+            "not",
+            [
+              "flag",
+              "chase"
+            ]
+          ],
+          [
+            "since",
+            "chase",
+            180
+          ]
+        ]
+      ],
+      "deny": "“A name without a knife is gossip. A knife without the man’s alias is cutlery.”"
+    },
+    {
+      "id": "tell_udo_32",
+      "verb": "tell",
+      "on": "udo",
+      "text": "“Waiting behind the bandstand, is he? I’ll take the first dance.”",
+      "say": [
+        [
+          "Helikwald"
+        ]
+      ],
+      "if": [
+        "all",
+        [
+          "flag",
+          "proof"
+        ],
+        [
+          "any",
+          [
+            "not",
+            [
+              "flag",
+              "chase"
+            ]
+          ],
+          [
+            "since",
+            "chase",
+            180
+          ]
+        ],
+        [
+          "before",
+          1010
+        ]
+      ],
+      "then": [
+        [
+          "set",
+          "murder"
+        ],
+        [
+          "set",
+          "arrest"
+        ],
+        [
+          "doing",
+          "ludwig",
+          "tuning a banjo"
+        ]
+      ],
+      "deny": "“A name without a knife is gossip. A knife without the man’s alias is cutlery.”",
+      "once": true
+    },
+    {
+      "id": "tell_udo_33",
+      "verb": "tell",
+      "on": "udo",
+      "text": "“I’ll have to check that. Give me three hours.”",
+      "say": [
+        [
+          "drummer"
+        ],
+        [
+          "pianist"
+        ]
+      ],
+      "if": [
+        "all",
+        [
+          "any",
+          [
+            "not",
+            [
+              "flag",
+              "chase"
+            ]
+          ],
+          [
+            "since",
+            "chase",
+            180
+          ]
+        ],
+        [
+          "not",
+          [
+            "flag",
+            "murder"
+          ]
+        ]
+      ],
+      "then": [
+        [
+          "set",
+          "chase"
+        ]
+      ],
+      "once": true
+    },
+    {
+      "id": "talk_udo_34",
+      "verb": "talk",
+      "on": "udo",
+      "text": "“Busy with your lead. Three hours, I said.”",
+      "if": [
+        "not",
+        [
+          "any",
+          [
+            "not",
+            [
+              "flag",
+              "chase"
+            ]
+          ],
+          [
+            "since",
+            "chase",
+            180
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "talk_udo_35",
+      "verb": "talk",
+      "on": "udo",
+      "text": "“We have our man. Go and enjoy the music.”",
+      "if": [
+        "flag",
+        "arrest"
+      ]
+    },
+    {
+      "id": "talk_udo_36",
+      "verb": "talk",
+      "on": "udo",
+      "text": "“The dance is off. Whoever sent that knife is still at large.”",
+      "if": [
+        "flag",
+        "murder"
+      ]
+    },
+    {
+      "id": "ask_julius_37",
+      "verb": "ask",
+      "on": "julius",
+      "text": "“It’s the flutter of the flags. She’s quiet as a mouse in blinkers.”",
+      "hint": "the mare",
+      "if": [
+        "not",
+        [
+          "flag",
+          "brigade"
+        ]
+      ],
+      "topic": [
+        "mare"
+      ]
+    },
+    {
+      "id": "examine_reports4_38",
+      "verb": "examine",
+      "on": "reports4",
+      "text": "Under “Alarm release number” it says 6611.",
+      "if": [
+        "all",
+        [
+          "dead",
+          "gustav"
+        ],
+        [
+          "after",
+          750
+        ]
+      ]
+    },
+    {
+      "id": "ask_julius_39",
+      "verb": "ask",
+      "on": "julius",
+      "text": "“The coroner borrowed that sheet to make a copy of Gustav’s claims register.”",
+      "hint": "the alarm release",
+      "topic": [
+        "alarm release",
+        "alarm",
+        "release"
+      ]
+    },
+    {
+      "id": "enter_alarm_40",
+      "verb": "enter",
+      "on": "alarm",
+      "text": "The brass seal drops away.",
+      "code": "6611",
+      "then": [
+        [
+          "set",
+          "unsealed"
+        ]
+      ]
+    },
+    {
+      "id": "use_alarm_41",
+      "verb": "use",
+      "on": "alarm",
+      "text": "The hall closes for the day. A groom runs for the brigade mare.",
+      "mins": 6,
+      "if": [
+        "all",
+        [
+          "before",
+          1010
+        ],
+        [
+          "flag",
+          "unsealed"
+        ]
+      ],
+      "once": true,
+      "deny": "The brigade driver has the combination on file.",
+      "then": [
+        [
+          "set",
+          "murder"
+        ],
+        [
+          "set",
+          "alarm"
+        ],
+        [
+          "doing",
+          "ludwig",
+          "tuning a banjo"
+        ]
+      ]
+    },
+    {
+      "id": "use_bonnet_42",
+      "verb": "use",
+      "on": "bonnet",
+      "text": "It fits. A groom shakes out a towel and she takes the stall door off.",
+      "mins": 35,
+      "if": [
+        "all",
+        [
+          "flag",
+          "alarm"
+        ],
+        [
+          "not",
+          [
+            "flag",
+            "brigade"
+          ]
+        ]
+      ],
+      "deny": "The driver keeps the harness locked away between alarms."
+    },
+    {
+      "id": "use_blinkers_43",
+      "verb": "use",
+      "on": "blinkers",
+      "text": "The mare settles. The brigade goes out on foot.",
+      "mins": 35,
+      "if": [
+        "all",
+        [
+          "before",
+          1145
+        ],
+        [
+          "flag",
+          "alarm"
+        ]
+      ],
+      "once": true,
+      "deny": "The driver keeps the harness locked away between alarms.",
+      "then": [
+        [
+          "set",
+          "brigade"
+        ],
+        [
+          "doing",
+          "julius",
+          "leading a quiet mare"
+        ]
+      ]
+    },
+    {
+      "id": "ask_maxine_44",
+      "verb": "ask",
+      "on": "maxine",
+      "text": "“I touched the casing and my hair stood up. Saved me a comb.”",
+      "hint": "the plug",
+      "if": [
+        "not",
+        [
+          "flag",
+          "cinema"
+        ]
+      ],
+      "topic": [
+        "plug"
+      ]
+    },
+    {
+      "id": "ask_yuri_45",
+      "verb": "ask",
+      "on": "yuri",
+      "text": "“The earth? I’ll put a new wire on it before I lend it out.”",
+      "hint": "the projector",
+      "topic": [
+        "projector",
+        "cinema",
+        "earthing",
+        "earth",
+        "plug",
+        "wire"
+      ],
+      "if": [
+        "all",
+        [
+          "flag",
+          "bridge"
+        ],
+        [
+          "all",
+          [
+            "after",
+            550
+          ],
+          [
+            "before",
+            960
+          ]
+        ]
+      ],
+      "then": [
+        [
+          "set",
+          "cinema"
+        ],
+        [
+          "doing",
+          "maxine",
+          "testing a bulb"
+        ]
+      ],
+      "deny": "“Too late. The machine’s gone out for the show.”",
+      "once": true
+    },
+    {
+      "id": "ask_yuri_46",
+      "verb": "ask",
+      "on": "yuri",
+      "text": "“It goes out at tea. I have the middle of the day to put it in order.”",
+      "hint": "the projector",
+      "topic": [
+        "projector",
+        "cinema",
+        "earthing",
+        "earth",
+        "plug",
+        "wire"
+      ],
+      "if": [
+        "before",
+        550
+      ]
+    },
+    {
+      "id": "examine_yuri_47",
+      "verb": "examine",
+      "on": "yuri",
+      "text": "A linen label inside the collar. For the dispatch box combination, read 5402.",
+      "if": [
+        "dead",
+        "yuri"
+      ]
+    },
+    {
+      "id": "enter_locks5_48",
+      "verb": "enter",
+      "on": "locks5",
+      "text": "Open. One folded sheet remains.",
+      "code": "5402",
+      "then": [
+        [
+          "set",
+          "locks5"
+        ]
+      ]
+    },
+    {
+      "id": "examine_locks5_49",
+      "verb": "examine",
+      "on": "locks5",
+      "text": "For the forger’s alias, read Finvevik.",
+      "if": [
+        "flag",
+        "locks5"
+      ]
+    },
+    {
+      "id": "ask_zofia_50",
+      "verb": "ask",
+      "on": "zofia",
+      "text": "“It was tidied into the dispatch box in the hall of chairs.”",
+      "hint": "forger’s alias",
+      "topic": [
+        "forger’s alias"
+      ]
+    },
+    {
+      "id": "tell_zofia_51",
+      "verb": "tell",
+      "on": "zofia",
+      "text": "“I’ve other business till lunch.”",
+      "say": [
+        [
+          "Finvevik"
+        ]
+      ],
+      "if": [
+        "before",
+        720
+      ],
+      "deny": "“Forged? Then tell me the name the forger goes by.”"
+    },
+    {
+      "id": "tell_zofia_52",
+      "verb": "tell",
+      "on": "zofia",
+      "text": "“That swine again.” The challenge goes into the stove.",
+      "say": [
+        [
+          "Finvevik"
+        ]
+      ],
+      "if": [
+        "all",
+        [
+          "after",
+          720
+        ],
+        [
+          "before",
+          1105
+        ]
+      ],
+      "deny": "“Forged? Then tell me the name the forger goes by.”",
+      "then": [
+        [
+          "set",
+          "duel"
+        ],
+        [
+          "doing",
+          "zofia",
+          "oiling a foil"
+        ]
+      ],
+      "once": true
+    },
+    {
+      "id": "ask_zofia_53",
+      "verb": "ask",
+      "on": "zofia",
+      "text": "“A telegram about my berth would settle it. I can’t sail with a hole in me.”",
+      "hint": "the boat",
+      "if": [
+        "not",
+        [
+          "flag",
+          "duel"
+        ]
+      ],
+      "topic": [
+        "boat"
+      ]
+    },
+    {
+      "id": "ask_zofia_54",
+      "verb": "ask",
+      "on": "zofia",
+      "text": "“My cousin tripped over it among the horses.”",
+      "hint": "the shipping wire",
+      "topic": [
+        "shipping wire"
+      ]
+    },
+    {
+      "id": "give_zofia_55",
+      "verb": "give",
+      "on": "zofia",
+      "text": "“I’ve waited seven years for a berth. Honour can wait till next Thursday.”",
+      "with": "urgent_telegram",
+      "if": [
+        "all",
+        [
+          "after",
+          1025
+        ],
+        [
+          "before",
+          1105
+        ]
+      ],
+      "deny": "“Boarding hasn’t started. Wait for the call.”",
+      "then": [
+        [
+          "set",
+          "duel"
+        ],
+        [
+          "route",
+          "zofia",
+          [
+            {
+              "t": 360,
+              "place": "pier",
+              "doing": "waiting for the packet boat"
+            }
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ask_tilda_56",
+      "verb": "ask",
+      "on": "tilda",
+      "text": "“Under “Harness combination” it says 4407.”",
+      "hint": "harness combination",
+      "if": [
+        "after",
+        1200
+      ],
+      "topic": [
+        "harness combination",
+        "harness"
+      ],
+      "deny": "“No wire yet.”"
+    },
+    {
+      "id": "ask_tilda_57",
+      "verb": "ask",
+      "on": "tilda",
+      "text": "“Come back about eight tonight. Bring a biscuit.”",
+      "hint": "harness combination",
+      "if": [
+        "before",
+        1200
+      ],
+      "topic": [
+        "harness combination",
+        "harness"
+      ]
+    },
+    {
+      "id": "ask_nikolai_58",
+      "verb": "ask",
+      "on": "nikolai",
+      "text": "“The harness clerk clips the handle up like a prize fish.”",
+      "hint": "the brake",
+      "if": [
+        "not",
+        [
+          "flag",
+          "cart"
+        ]
+      ],
+      "topic": [
+        "brake"
+      ]
+    },
+    {
+      "id": "ask_nikolai_59",
+      "verb": "ask",
+      "on": "nikolai",
+      "text": "“It’s by the mail boat, unless it’s been tidied. It won’t have been tidied.”",
+      "hint": "the harness rack",
+      "topic": [
+        "harness rack"
+      ]
+    },
+    {
+      "id": "ask_nikolai_60",
+      "verb": "ask",
+      "on": "nikolai",
+      "text": "“The porter left it by the mail boat. Said he’d be right back.”",
+      "hint": "the missing handle",
+      "topic": [
+        "missing handle"
+      ]
+    },
+    {
+      "id": "enter_rack_61",
+      "verb": "enter",
+      "on": "rack",
+      "text": "The cable lock slips free.",
+      "code": "4407",
+      "then": [
+        [
+          "set",
+          "rack"
+        ]
+      ]
+    },
+    {
+      "id": "use_wagon_62",
+      "verb": "use",
+      "on": "wagon",
+      "text": "You fit the handle and wind on the brake. The cart rocks once.",
+      "mins": 30,
+      "if": [
+        "all",
+        [
+          "before",
+          1225
+        ],
+        [
+          "flag",
+          "rack"
+        ]
+      ],
+      "once": true,
+      "with": "brake_handle",
+      "deny": "The cable lock on the harness rack must be free.",
+      "then": [
+        [
+          "set",
+          "cart"
+        ],
+        [
+          "move",
+          "brake_handle",
+          "gone"
+        ],
+        [
+          "doing",
+          "nikolai",
+          "loading the mail"
+        ]
+      ]
+    },
+    {
+      "id": "ask_sven_63",
+      "verb": "ask",
+      "on": "sven",
+      "text": "“I take the evening slips behind the bandstand. They still pay me by the word.”",
+      "hint": "the late wire",
+      "topic": [
+        "late wire"
+      ]
+    },
+    {
+      "id": "ask_tilda_64",
+      "verb": "ask",
+      "on": "tilda",
+      "text": "“The late dispatch finds me among the potato stalls. They send a boy on a bicycle.”",
+      "hint": "the late wire",
+      "topic": [
+        "late wire"
+      ]
+    },
+    {
+      "id": "ask_agnes_65",
+      "verb": "ask",
+      "on": "agnes",
+      "text": "“The afternoon desk is by the mail boat. Desk’s a generous word for it.”",
+      "hint": "the late wire",
+      "topic": [
+        "late wire"
+      ]
+    },
+    {
+      "id": "ask_sven_66",
+      "verb": "ask",
+      "on": "sven",
+      "text": "“In on the morning boat. The paper still lists him missing.”",
+      "hint": "the missing passenger",
+      "topic": [
+        "missing passenger"
+      ]
+    },
+    {
+      "id": "ask_tilda_67",
+      "verb": "ask",
+      "on": "tilda",
+      "text": "“The constable takes statements among the horses. I take notes outside.”",
+      "hint": "the night watch",
+      "topic": [
+        "night watch"
+      ]
+    },
+    {
+      "id": "use_hinge_68",
+      "verb": "use",
+      "on": "hinge",
+      "text": "The jaws slip. By the time you work them loose you’ve lost half an hour. The fitting is square.",
+      "with": "hexagonal_wrench",
+      "mins": 30
+    },
+    {
+      "id": "use_governor_69",
+      "verb": "use",
+      "on": "governor",
+      "text": "The jaws slip. By the time you work them loose you’ve lost half an hour. The fitting is square.",
+      "with": "hexagonal_wrench",
+      "mins": 30
+    },
+    {
+      "id": "enter_keep1_70",
+      "verb": "enter",
+      "on": "keep1",
+      "text": "The hasp drops. Inside lies an urgent telegram.",
+      "code": "8448",
+      "then": [
+        [
+          "set",
+          "keep1"
+        ]
+      ]
+    },
+    {
+      "id": "ask_tilda_71",
+      "verb": "ask",
+      "on": "tilda",
+      "text": "“I’m paid to look at it till they want me at the wire desk, around five. Then nobody looks at it.”",
+      "hint": "the stock",
+      "topic": [
+        "stock"
+      ]
+    },
+    {
+      "id": "ask_elsa_72",
+      "verb": "ask",
+      "on": "elsa",
+      "text": "“The wire veil stays here till I have my left glove back.”",
+      "hint": "the loan",
+      "topic": [
+        "loan"
+      ]
+    },
+    {
+      "id": "ask_elsa_73",
+      "verb": "ask",
+      "on": "elsa",
+      "text": "“I had it on at the penny crossing. It’s a small town.”",
+      "hint": "the glove",
+      "topic": [
+        "glove"
+      ]
+    },
+    {
+      "id": "give_elsa_74",
+      "verb": "give",
+      "on": "elsa",
+      "text": "“We’re square.” The wire veil slides across the counter.",
+      "with": "left_glove",
+      "then": [
+        [
+          "set",
+          "keep5"
+        ]
+      ]
+    },
+    {
+      "id": "examine_reports9_75",
+      "verb": "examine",
+      "on": "reports9",
+      "text": "Under “Yellow tool chest combination” it says 7697.",
+      "if": [
+        "all",
+        [
+          "dead",
+          "ludwig"
+        ],
+        [
+          "after",
+          1015
+        ]
+      ]
+    },
+    {
+      "id": "enter_keep6_76",
+      "verb": "enter",
+      "on": "keep6",
+      "text": "The last wheel clicks. Inside lies a coarse-threaded bolt.",
+      "code": "7697",
+      "then": [
+        [
+          "set",
+          "keep6"
+        ]
+      ]
+    },
+    {
+      "id": "examine_pieter_77",
+      "verb": "examine",
+      "on": "pieter",
+      "text": "A cuff covered in shorthand. For the span index number, read 6525.",
+      "if": [
+        "dead",
+        "pieter"
+      ]
+    },
+    {
+      "id": "enter_pin_23_78",
+      "verb": "enter",
+      "on": "pin_23",
+      "text": "Something heavy lets go behind the dial. The pin is clear.",
+      "code": "6525",
+      "then": [
+        [
+          "set",
+          "pin_23"
+        ]
+      ]
+    },
+    {
+      "id": "use_hinge_79",
+      "verb": "use",
+      "on": "hinge",
+      "text": "The span index dial must release the pin first.",
+      "with": "square_spanner",
+      "mins": 1,
+      "if": [
+        "all",
+        [
+          "all",
+          [
+            "before",
+            535
+          ],
+          [
+            "flag",
+            "held"
+          ]
+        ],
+        [
+          "not",
+          [
+            "flag",
+            "pin_23"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ask_sven_80",
+      "verb": "ask",
+      "on": "sven",
+      "text": "“For the millwright’s surname, read Ulinholt.”",
+      "hint": "millwright’s surname",
+      "if": [
+        "after",
+        1180
+      ],
+      "topic": [
+        "millwright’s surname",
+        "millwright’s",
+        "millwright"
+      ],
+      "deny": "“No wire yet.”"
+    },
+    {
+      "id": "ask_sven_81",
+      "verb": "ask",
+      "on": "sven",
+      "text": "“I take that wire around eight on the late shift.”",
+      "hint": "millwright’s surname",
+      "if": [
+        "before",
+        1180
+      ],
+      "topic": [
+        "millwright’s surname",
+        "millwright’s",
+        "millwright"
+      ]
+    },
+    {
+      "id": "ask_gustav_82",
+      "verb": "ask",
+      "on": "gustav",
+      "text": "“They’re sending a millwright. I don’t let strangers near my rollers. They wrote the name down. Only Sven signs for that dispatch.”",
+      "hint": "the millwright",
+      "if": [
+        "not",
+        [
+          "flag",
+          "pin_24"
+        ]
+      ],
+      "topic": [
+        "millwright",
+        "millwrights",
+        "millwrights surname"
+      ]
+    },
+    {
+      "id": "tell_gustav_83",
+      "verb": "tell",
+      "on": "gustav",
+      "text": "“So you’re expected. Mind your fingers.” Gustav steps aside.",
+      "say": [
+        [
+          "Ulinholt"
+        ]
+      ],
+      "deny": "“They told me the millwright’s name. That isn’t it.”",
+      "then": [
+        [
+          "set",
+          "pin_24"
+        ]
+      ],
+      "once": true
+    },
+    {
+      "id": "use_governor_84",
+      "verb": "use",
+      "on": "governor",
+      "text": "Gustav puts a hand on your arm. “Only the millwright. What’s the name?”",
+      "with": "square_spanner",
+      "mins": 1,
+      "if": [
+        "all",
+        [
+          "all",
+          [
+            "after",
+            560
+          ],
+          [
+            "before",
+            729
+          ]
+        ],
+        [
+          "not",
+          [
+            "flag",
+            "pin_24"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "examine_inn_85",
+      "verb": "examine",
+      "on": "inn",
+      "text": "It was here before you and it isn’t curious."
+    },
+    {
+      "id": "examine_murder_86",
+      "verb": "examine",
+      "on": "murder",
+      "text": "You look it over. It has nothing to add."
+    },
+    {
+      "id": "examine_bee_87",
+      "verb": "examine",
+      "on": "bee",
+      "text": "It was here before you and it isn’t curious."
+    },
+    {
+      "id": "examine_square_88",
+      "verb": "examine",
+      "on": "square",
+      "text": "You look it over. It has nothing to add."
+    },
+    {
+      "id": "examine_market_89",
+      "verb": "examine",
+      "on": "market",
+      "text": "It was here before you and it isn’t curious."
+    },
+    {
+      "id": "examine_mill_90",
+      "verb": "examine",
+      "on": "mill",
+      "text": "Part of the furniture."
+    },
+    {
+      "id": "examine_tonic_91",
+      "verb": "examine",
+      "on": "tonic",
+      "text": "You look it over. It has nothing to add."
+    },
+    {
+      "id": "examine_pier_92",
+      "verb": "examine",
+      "on": "pier",
+      "text": "It is exactly what it looks like."
+    },
+    {
+      "id": "examine_bridge_93",
+      "verb": "examine",
+      "on": "bridge",
+      "text": "You look it over. It has nothing to add."
+    },
+    {
+      "id": "examine_livery_94",
+      "verb": "examine",
+      "on": "livery",
+      "text": "Part of the furniture."
+    },
+    {
+      "id": "examine_duel_95",
+      "verb": "examine",
+      "on": "duel",
+      "text": "Nothing there for you."
+    }
+  ],
+  "events": [
+    {
+      "id": "death_bridge",
+      "from": 535,
+      "place": "bridge",
+      "if": [
+        "not",
+        [
+          "flag",
+          "bridge"
+        ]
+      ],
+      "say": "The deck tips. A cap comes up downstream.",
+      "then": [
+        [
+          "kill",
+          "yuri",
+          "Fell through the hinged span of the bridge."
+        ]
+      ]
+    },
+    {
+      "id": "tapes2",
+      "place": "pier",
+      "from": 1230,
+      "say": "The wire chatters. Agnes tears off a strip."
+    },
+    {
+      "id": "death_tonic",
+      "from": 630,
+      "place": "tonic",
+      "if": [
+        "not",
+        [
+          "flag",
+          "tonic"
+        ]
+      ],
+      "say": "Pieter reaches for the counter and misses.",
+      "then": [
+        [
+          "kill",
+          "pieter",
+          "Drank liniment from a bottle marked tonic."
+        ]
+      ]
+    },
+    {
+      "id": "millwater",
+      "place": "mill",
+      "from": 560,
+      "say": "“Water’s up.” “We can wind the spring now.”"
+    },
+    {
+      "id": "catch",
+      "place": "mill",
+      "from": 729,
+      "if": [
+        "all",
+        [
+          "flag",
+          "primed"
+        ],
+        [
+          "playerAt",
+          "mill"
+        ]
+      ],
+      "then": [
+        [
+          "set",
+          "mill"
+        ],
+        [
+          "doing",
+          "gustav",
+          "counting fingers"
+        ]
+      ],
+      "say": "You catch the lever on the jump. The rollers ease.",
+      "miss": {
+        "say": "A whistle. The release flies out of reach."
+      }
+    },
+    {
+      "id": "death_mill",
+      "from": 745,
+      "place": "mill",
+      "if": [
+        "not",
+        [
+          "flag",
+          "mill"
+        ]
+      ],
+      "say": "One sleeve runs straight into the rollers. Nobody can find the release.",
+      "then": [
+        [
+          "kill",
+          "gustav",
+          "Caught between the rollers when the sluice opened."
+        ]
+      ]
+    },
+    {
+      "id": "sting",
+      "place": "bee",
+      "from": 773,
+      "say": "A bee lands on exposed skin. Dagmar draws a thin breath.",
+      "if": [
+        "not",
+        [
+          "flag",
+          "bee"
+        ]
+      ]
+    },
+    {
+      "id": "death_bee",
+      "from": 845,
+      "place": "bee",
+      "if": [
+        "not",
+        [
+          "flag",
+          "bee"
+        ]
+      ],
+      "say": "The bees go on working.",
+      "then": [
+        [
+          "kill",
+          "dagmar",
+          "Throat closed after a bee sting."
+        ]
+      ]
+    },
+    {
+      "id": "wires3",
+      "from": 1140,
+      "place": "market",
+      "say": "The couriers check the day’s slips over soup. “Under “Knife man’s alias” it says Helikwald.”"
+    },
+    {
+      "id": "death_murder",
+      "from": 1010,
+      "place": "murder",
+      "if": [
+        "not",
+        [
+          "flag",
+          "murder"
+        ]
+      ],
+      "say": "The band plays on for eight bars without a conductor.",
+      "then": [
+        [
+          "kill",
+          "ludwig",
+          "Stabbed behind the bandstand."
+        ]
+      ]
+    },
+    {
+      "id": "flags",
+      "place": "inn",
+      "from": 1080,
+      "say": "“Flags up at dusk for the all-clear.” The mare rolls an eye.",
+      "if": [
+        "all",
+        [
+          "flag",
+          "alarm"
+        ],
+        [
+          "not",
+          [
+            "flag",
+            "brigade"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "death_brigade",
+      "from": 1145,
+      "place": "inn",
+      "if": [
+        "all",
+        [
+          "not",
+          [
+            "flag",
+            "brigade"
+          ]
+        ],
+        [
+          "flag",
+          "alarm"
+        ]
+      ],
+      "say": "The horse takes the corner on two legs. The driver goes over the rail.",
+      "then": [
+        [
+          "kill",
+          "julius",
+          "Thrown by a bolting fire horse."
+        ]
+      ]
+    },
+    {
+      "id": "machine",
+      "place": "bridge",
+      "from": 550,
+      "say": "Yuri opens a leather case. “Now where’s my screwdriver?”",
+      "if": [
+        "alive",
+        "yuri"
+      ]
+    },
+    {
+      "id": "show",
+      "place": "square",
+      "from": 1210,
+      "if": [
+        "alive",
+        "yuri"
+      ],
+      "say": "A projector starts up behind the fruit stalls.",
+      "heard": "The outdoor cinema is playing tonight."
+    },
+    {
+      "id": "death_cinema",
+      "from": 1260,
+      "place": "square",
+      "if": [
+        "all",
+        [
+          "not",
+          [
+            "flag",
+            "cinema"
+          ]
+        ],
+        [
+          "alive",
+          "yuri"
+        ]
+      ],
+      "say": "A spark at the plug. On the screen a man keeps dancing.",
+      "then": [
+        [
+          "kill",
+          "maxine",
+          "Electrocuted at the outdoor cinema."
+        ]
+      ]
+    },
+    {
+      "id": "boarding",
+      "place": "duel",
+      "from": 1025,
+      "say": "“Packet’s taking passengers!” “Any wires for me?”",
+      "if": [
+        "not",
+        [
+          "flag",
+          "duel"
+        ]
+      ]
+    },
+    {
+      "id": "death_duel",
+      "from": 1105,
+      "place": "duel",
+      "if": [
+        "not",
+        [
+          "flag",
+          "duel"
+        ]
+      ],
+      "say": "Two shots. Only one apology.",
+      "then": [
+        [
+          "kill",
+          "zofia",
+          "Shot in a duel over a forged challenge."
+        ]
+      ]
+    },
+    {
+      "id": "tapes7",
+      "place": "square",
+      "from": 1200,
+      "say": "The wire chatters. Tilda tears off a strip."
+    },
+    {
+      "id": "death_cart",
+      "from": 1225,
+      "place": "livery",
+      "if": [
+        "not",
+        [
+          "flag",
+          "cart"
+        ]
+      ],
+      "say": "A wheel clips the kerb. The mail scatters.",
+      "then": [
+        [
+          "kill",
+          "nikolai",
+          "Run over by a driverless mail cart."
+        ]
+      ]
+    },
+    {
+      "id": "briefing0",
+      "place": "market",
+      "from": 379,
+      "say": "“Another cup?” “The council only pays for one meeting.”"
+    },
+    {
+      "id": "briefing1",
+      "place": "market",
+      "from": 389,
+      "say": "“Where’s the constable today?” “Taking statements among the horses.”"
+    },
+    {
+      "id": "briefing2",
+      "place": "market",
+      "from": 399,
+      "say": "“We get the confidential wires with supper.” “Lucky us.”"
+    },
+    {
+      "id": "arrival",
+      "place": "murder",
+      "from": 516,
+      "say": "“Any word on the night passenger?” “He’s on the morning list. Cross him off.”"
+    },
+    {
+      "id": "afternoon",
+      "place": "murder",
+      "from": 877,
+      "say": "“You found the missing man?” “He found us. He wants his photograph back.”"
+    },
+    {
+      "id": "wires8",
+      "from": 1150,
+      "place": "market",
+      "say": "Two printers stop for a smoke. “Did you get that?” “For the striped gun cabinet combination, read 8448.”"
+    },
+    {
+      "id": "vanknife",
+      "place": "pier",
+      "from": 790,
+      "say": "A van stops without quite stopping. One parcel knife, on the step.",
+      "then": [
+        [
+          "set",
+          "keep4"
+        ]
+      ]
+    },
+    {
+      "id": "tapes11",
+      "place": "murder",
+      "from": 1180,
+      "say": "The wire chatters. Sven tears off a strip."
+    }
+  ],
+  "souls": [
+    "yuri",
+    "pieter",
+    "gustav",
+    "dagmar",
+    "ludwig",
+    "zofia",
+    "nikolai"
+  ],
+  "secrets": [
+    {
+      "id": "s1",
+      "key": "Malsanau",
+      "about": "recalled maker’s name",
+      "tragedy": "tonic",
+      "carrier": {
+        "kind": "document",
+        "place": "mill",
+        "source": "examine_locks1_12",
+        "witness": [
+          "go Paper Mill",
+          "enter 7232 on steel drawer",
+          "examine steel drawer"
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "key": "7232",
+      "about": "steel drawer combination",
+      "tragedy": "tonic",
+      "carrier": {
+        "kind": "voice",
+        "place": "pier",
+        "source": "ask_agnes_9",
+        "witness": [
+          "wait until 20:45",
+          "go Packet Pier",
+          "ask Agnes Rehn about steel drawer combination"
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "key": "Helikwald",
+      "about": "knife man’s alias",
+      "tragedy": "murder",
+      "carrier": {
+        "kind": "hearing",
+        "place": "market",
+        "source": "wires3",
+        "witness": [
+          "go Auction Rooms",
+          "wait until 19:05"
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "key": "6611",
+      "about": "alarm release number",
+      "tragedy": "murder",
+      "carrier": {
+        "kind": "report",
+        "place": "mill",
+        "source": "examine_reports4_38",
+        "witness": [
+          "wait until 12:40",
+          "go Paper Mill",
+          "examine claims register"
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "key": "Finvevik",
+      "about": "forger’s alias",
+      "tragedy": "duel",
+      "carrier": {
+        "kind": "document",
+        "place": "market",
+        "source": "examine_locks5_49",
+        "witness": [
+          "go Auction Rooms",
+          "enter 5402 on dispatch box",
+          "examine dispatch box"
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "key": "5402",
+      "about": "dispatch box combination",
+      "tragedy": "duel",
+      "carrier": {
+        "kind": "body",
+        "place": "bridge",
+        "source": "examine_yuri_47",
+        "witness": [
+          "wait until 09:10",
+          "go Canal Bridge",
+          "examine Yuri Fehr"
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "key": "4407",
+      "about": "harness combination",
+      "tragedy": "cart",
+      "carrier": {
+        "kind": "voice",
+        "place": "square",
+        "source": "ask_tilda_56",
+        "witness": [
+          "wait until 20:15",
+          "go Market Square",
+          "ask Tilda Eckert about harness combination"
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "key": "8448",
+      "about": "striped gun cabinet combination",
+      "tragedy": "duel",
+      "carrier": {
+        "kind": "hearing",
+        "place": "market",
+        "source": "wires8",
+        "witness": [
+          "go Auction Rooms",
+          "wait until 19:15"
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "key": "7697",
+      "about": "yellow tool chest combination",
+      "tragedy": "bridge",
+      "carrier": {
+        "kind": "report",
+        "place": "murder",
+        "source": "examine_reports9_75",
+        "witness": [
+          "wait until 17:05",
+          "go Dance Hall",
+          "examine incident book"
+        ]
+      }
+    },
+    {
+      "id": "s10",
+      "key": "6525",
+      "about": "span index number",
+      "tragedy": "bridge",
+      "carrier": {
+        "kind": "body",
+        "place": "tonic",
+        "source": "examine_pieter_77",
+        "witness": [
+          "wait until 10:45",
+          "go Mineral Pharmacy",
+          "examine Pieter Zell"
+        ]
+      }
+    },
+    {
+      "id": "s11",
+      "key": "Ulinholt",
+      "about": "millwright’s surname",
+      "tragedy": "mill",
+      "carrier": {
+        "kind": "voice",
+        "place": "murder",
+        "source": "ask_sven_80",
+        "witness": [
+          "wait until 19:55",
+          "go Dance Hall",
+          "ask Sven Ritter about millwright’s surname"
+        ]
+      }
+    }
+  ],
+  "tragedies": [
+    {
+      "id": "bridge",
+      "tpl": "bridge",
+      "title": "The last rivet",
+      "victims": [
+        "yuri"
+      ],
+      "place": "bridge",
+      "at": 535,
+      "cause": "Fell through the hinged span of the bridge.",
+      "blurb": "The iron deck has a loose hinge and a missing bolt.",
+      "secrets": [
+        "s9",
+        "s10"
+      ],
+      "solved": [
+        "flag",
+        "bridge"
+      ]
+    },
+    {
+      "id": "tonic",
+      "tpl": "tonic",
+      "title": "The blue dose",
+      "victims": [
+        "pieter"
+      ],
+      "place": "tonic",
+      "at": 630,
+      "cause": "Drank liniment from a bottle marked tonic.",
+      "blurb": "Only the label is right.",
+      "secrets": [
+        "s1",
+        "s2"
+      ],
+      "solved": [
+        "flag",
+        "tonic"
+      ]
+    },
+    {
+      "id": "mill",
+      "tpl": "mill",
+      "title": "The mill race",
+      "victims": [
+        "gustav"
+      ],
+      "place": "mill",
+      "at": 745,
+      "cause": "Caught between the rollers when the sluice opened.",
+      "blurb": "A governor that sticks on the first run.",
+      "secrets": [
+        "s11"
+      ],
+      "solved": [
+        "flag",
+        "mill"
+      ]
+    },
+    {
+      "id": "bee",
+      "tpl": "bee",
+      "title": "The first sting",
+      "victims": [
+        "dagmar"
+      ],
+      "place": "bee",
+      "at": 845,
+      "cause": "Throat closed after a bee sting.",
+      "blurb": "A second spring among the hives.",
+      "secrets": [],
+      "solved": [
+        "flag",
+        "bee"
+      ]
+    },
+    {
+      "id": "murder",
+      "tpl": "murder",
+      "title": "The last request",
+      "victims": [
+        "ludwig"
+      ],
+      "place": "murder",
+      "at": 1010,
+      "cause": "Stabbed behind the bandstand.",
+      "blurb": "A protection racket and an unsigned dance card.",
+      "secrets": [
+        "s3",
+        "s4"
+      ],
+      "solved": [
+        "flag",
+        "murder"
+      ]
+    },
+    {
+      "id": "duel",
+      "tpl": "duel",
+      "title": "A point of honour",
+      "victims": [
+        "zofia"
+      ],
+      "place": "duel",
+      "at": 1105,
+      "cause": "Shot in a duel over a forged challenge.",
+      "blurb": "A letter with the wrong signature.",
+      "secrets": [
+        "s5",
+        "s6",
+        "s8"
+      ],
+      "solved": [
+        "flag",
+        "duel"
+      ]
+    },
+    {
+      "id": "brigade",
+      "tpl": "brigade",
+      "title": "The volunteer",
+      "victims": [
+        "julius"
+      ],
+      "place": "inn",
+      "at": 1145,
+      "cause": "Thrown by a bolting fire horse.",
+      "blurb": "A false alarm sends a half-trained horse into the street.",
+      "secrets": [],
+      "solved": [
+        "any",
+        [
+          "flag",
+          "brigade"
+        ],
+        [
+          "not",
+          [
+            "flag",
+            "alarm"
+          ]
+        ]
+      ],
+      "secondOrder": true
+    },
+    {
+      "id": "cart",
+      "tpl": "cart",
+      "title": "Downhill all the way",
+      "victims": [
+        "nikolai"
+      ],
+      "place": "livery",
+      "at": 1225,
+      "cause": "Run over by a driverless mail cart.",
+      "blurb": "The brake handle is locked in the harness room.",
+      "secrets": [
+        "s7"
+      ],
+      "solved": [
+        "flag",
+        "cart"
+      ]
+    },
+    {
+      "id": "cinema",
+      "tpl": "cinema",
+      "title": "The second reel",
+      "victims": [
+        "maxine"
+      ],
+      "place": "square",
+      "at": 1260,
+      "cause": "Electrocuted at the outdoor cinema.",
+      "blurb": "If Yuri lives to lend the projector, the show goes on.",
+      "secrets": [],
+      "solved": [
+        "any",
+        [
+          "flag",
+          "cinema"
+        ],
+        [
+          "not",
+          [
+            "alive",
+            "yuri"
+          ]
+        ]
+      ],
+      "secondOrder": true
+    }
+  ],
+  "solution": {
+    "commands": [
+      "go Mineral Pharmacy",
+      "take square spanner",
+      "go Shooting Lodge",
+      "enter 7697 on yellow tool chest",
+      "take coarse-threaded bolt",
+      "go Canal Bridge",
+      "give coarse-threaded bolt to Yuri",
+      "enter 6525 on span index dial",
+      "use square spanner on span hinge",
+      "go Mineral Pharmacy",
+      "tell Pieter Malsanau",
+      "go Canal Bridge",
+      "take left glove",
+      "go Market Square",
+      "give left glove to Elsa",
+      "take wire veil",
+      "go Paper Mill",
+      "tell Gustav Ulinholt",
+      "use square spanner on sluice governor",
+      "go Canal Bridge",
+      "ask Yuri about earthing the projector",
+      "go Apiary",
+      "wait until 11:10",
+      "give wire veil to Dagmar",
+      "go Paper Mill",
+      "wait until 12:11",
+      "go Shooting Lodge",
+      "tell Zofia Finvevik",
+      "go Packet Pier",
+      "wait until 13:20",
+      "take parcel knife",
+      "go Livery",
+      "give parcel knife to Udo",
+      "tell Udo Helikwald",
+      "go Packet Pier",
+      "enter 4407 on harness rack",
+      "wait until 17:15",
+      "take brake handle",
+      "go Livery",
+      "use brake handle on mail cart"
+    ],
+    "saved": 7
+  }
+}

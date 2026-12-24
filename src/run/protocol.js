@@ -1,6 +1,6 @@
 import { hhmm, ledgerText } from '../engine/engine.js';
 
-export const PROTOCOL_VERSION = 4;
+export const PROTOCOL_VERSION = 5;
 export const MAX_COMMANDS = 40;
 
 const VERB = /^(?:go|look|wait|examine|talk|ask|tell|take|drop|give|use|enter|follow|end|walk|goto|inspect|x|read|search|get|pick|say|sleep|open|type)(?=\s|$|[.;])/i;

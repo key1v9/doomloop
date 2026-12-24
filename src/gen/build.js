@@ -10,14 +10,26 @@ export const gone = (id) => ['move', id, 'gone'];
 export function build(w, r) {
   const jobs = [];
   const v = (...choices) => r.pick(choices);
+  // Lines that turn up often are dealt like cards, so a town runs through all of them before repeating one.
+  const deck = (...lines) => {
+    let left = [];
+    return (...args) => {
+      if (!left.length) left = r.shuffle(lines);
+      return left.pop()(...args);
+    };
+  };
+  const seenAt = deck(
+    (at) => 'Last I saw it, it was ' + at + '.',
+    (at) => 'The porter left it ' + at + '. Said he’d be right back.',
+    (at) => 'It turned up ' + at + '. Everything does, eventually.',
+    (at) => 'Somebody borrowed it and put it down ' + at + '.',
+    (at) => 'It’s ' + at + ', unless it’s been tidied. It won’t have been tidied.',
+    (at) => 'I’d swear it was ' + at + '. I’d swear quietly.',
+    (at) => 'My cousin tripped over it ' + at + '.',
+    (at) => 'It lives ' + at + ' these days. Better view.',
+  );
   const trace = (n, topic, place) => {
-    const landmark = mark(place);
-    const line = v(
-      'Last I saw it, it was ' + landmark + '.',
-      'The porter left it ' + landmark + '. Said he’d be right back.',
-      'It turned up ' + landmark + '. Everything does, eventually.',
-    );
-    ask(n, topic, '“' + line + '”');
+    ask(n, topic, '“' + seenAt(mark(place)) + '”');
   };
   function signal(id, place, from, say, condition) {
     w.events.push({ id, place, from, say, ...(condition ? { if: condition } : {}) });
@@ -39,6 +51,11 @@ export function build(w, r) {
   function item(place, id, name, desc) {
     w.items.push({ id, name, desc, at: 'place:' + place });
     return place;
+  }
+  // A lookalike left in the open. The scene says which one fits.
+  function decoy(place, id, name, desc) {
+    item(place, id, name, desc);
+    w.items.at(-1).custody = 'decoy';
   }
   function rule(verb, on, text, extra = {}) {
     const entry = { id: verb + '_' + on + '_' + w.rules.length, verb, on, text, ...extra };
@@ -94,13 +111,14 @@ export function build(w, r) {
     });
     if (when) t.solved = ['any', flag(t.id), not(when)];
   }
-  function local(t, n, role, doing, tip, thanks, start) {
+  function local(t, n, role, doing, tip, thanks, start, lines) {
     person(n, role, t.place, doing, tip, start);
     n.lines.unshift({ if: flag(t.id), text: '“' + thanks + '”' });
-    const [topic, ...replies] = topics[t.tpl];
+    const [topic, ...usual] = topics[t.tpl],
+      replies = lines ?? usual;
     ask(n, topic, '“' + r.pick(replies) + '”', { if: not(flag(t.id)) });
     if (['bridge', 'lift', 'bakery', 'ferry', 'gas', 'mill', 'dive'].includes(t.tpl)) {
-      trace(n, 'the council spanner', w.items.find((i) => i.id === 'spanner').at.slice(6));
+      trace(n, 'the council spanner', w.items.find((i) => i.id === 'driver').at.slice(6));
     }
   }
   function use(t, on, name, mins, text, extra = {}) {
@@ -127,12 +145,14 @@ export function build(w, r) {
     w,
     r,
     v,
+    deck,
     trace,
     signal,
     placeName,
     site,
     fixture,
     item,
+    decoy,
     rule,
     ask,
     op,
