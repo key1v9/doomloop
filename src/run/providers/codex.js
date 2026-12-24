@@ -10,6 +10,10 @@ const DISABLED_FEATURES = [
   'standalone_web_search', 'tool_search', 'unified_exec',
 ];
 
+// Same service and sign-in, but a connection that goes silent is retried after 90 seconds instead of 5 minutes.
+const TRANSPORT = 'model_providers.doomloop={name="OpenAI",requires_openai_auth=true,wire_api="responses",' +
+  'stream_idle_timeout_ms=90000,stream_max_retries=6}';
+
 const ITEM_TOOLS = {
   collabAgentToolCall: (item) => item.tool,
   commandExecution: () => 'shell',
@@ -75,6 +79,7 @@ export function codexProvider({ model, effort }) {
 
       const process = jsonProcess('codex', ['app-server', '--listen', 'stdio://',
         '--log-dir', join(home, 'logs'), '-c', 'web_search="disabled"', '-c', 'mcp_servers={}',
+        '-c', TRANSPORT, '-c', 'model_provider="doomloop"',
         ...DISABLED_FEATURES.flatMap((feature) => ['--disable', feature])], {
         cwd, env: cliEnv({ CODEX_HOME: home }), onFailure: reject,
         onEvent(event) {
@@ -117,6 +122,8 @@ export function codexProvider({ model, effort }) {
               const text = item.content.filter((block) => block.type === 'output_text').map((block) => block.text).join('\n');
               if (text.trim()) message(item.id).raw = text;
             }
+          } else if (event.method === 'error' && params.willRetry) {
+            pending.messages.clear(); // the dropped attempt's half-written text is not part of the reply
           } else if (event.method === 'model/rerouted') {
             reject(new ProviderError('Codex rerouted the requested model', { flags: ['model:rerouted'] }));
           } else if (event.method === 'thread/tokenUsage/updated') {

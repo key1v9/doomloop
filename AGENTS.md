@@ -11,7 +11,7 @@ npm test
 
 ## Run and resume a campaign
 
-Pick a unique campaign ID and the requested provider, exact model ID, and effort. Use the same season and budgets when comparing models. Season 1 is five locked towns: hamlet-2612, village-2612, village-2613, town-2612 and city-2612, each at its tier's own budgets. Use the quick season for a smaller check when appropriate.
+Pick a unique campaign ID and the requested provider, exact model ID, and effort. Use the same season and budgets when comparing models. Season 1 is five locked towns: hamlet-2612, village-2612, village-2613, town-2612 and city-2612, each at its tier's own budgets. Use the quick season for a smaller check when appropriate. When a model finishes Season 1 near 100%, also run `--season season-1-sprint` in its own campaign: the same towns with only three days.
 
 ```sh
 model='codex:gpt-6-luna@low'
@@ -22,7 +22,7 @@ campaign='luna-season-1'
 
 Use a comma-separated list for multiple models. Claude model IDs use `claude:MODEL@EFFORT`. Direct APIs use `openai:MODEL` with `OPENAI_API_KEY` and optionally `OPENAI_BASE_URL`, or `anthropic:MODEL` with `ANTHROPIC_API_KEY`. Keep credentials in the environment or the CLI's existing auth store.
 
-For an interruption, repeat the exact run command with the same campaign ID. A rate-limit pause prints the reset time when supplied by the provider. Resume after that time or after the provider restores quota. A resumed game restarts the current day from the most recent completed notebook. A campaign can run up to four games at once. A single reply may take up to 10 minutes; after that the day restarts, and after three tries the game pauses without a score.
+For an interruption, repeat the exact run command with the same campaign ID. A rate-limit pause prints the reset time when supplied by the provider. Resume after that time or after the provider restores quota. A resumed game restarts the current day from the most recent completed notebook. A campaign can run up to four games at once. If a provider keeps reporting `temporarily unavailable`, it is probably limiting requests per minute: use `--jobs 1` for that model. A single reply may take up to 10 minutes; after that the day restarts, and after three tries the game pauses without a score.
 
 Use a fresh campaign after a protocol upgrade. Any change to the engine, prompts or parsing bumps the protocol version, and each version is a git tag (`protocol-N`). Older logs verify only from their own tag, and scores from different protocols are never ranked together.
 

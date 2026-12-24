@@ -223,7 +223,11 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
     send({ id, result: { turn: { id: turnId } } });
     const event = (method, params) => send({ method, params: { threadId: 'demo', turnId, ...params } });
     if (turn === 1) event('rawResponseItem/completed', { item: { id: 'raw', type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'look' }] } });
-    if (turn === 2) event('item/agentMessage/delta', { itemId: 'delta', delta: 'end day' });
+    if (turn === 2) {
+      event('item/agentMessage/delta', { itemId: 'dropped', delta: 'end d' });
+      event('error', { error: { message: 'stream disconnected' }, willRetry: true });
+      event('item/agentMessage/delta', { itemId: 'delta', delta: 'end day' });
+    }
     if (turn === 3) event('item/completed', { item: { id: 'comment', type: 'agentMessage', phase: 'commentary', text: 'look' } });
     event('rawResponseItem/completed', { item: { type: 'function_call', name: 'fake_tool' } });
     event('thread/tokenUsage/updated', { tokenUsage: { total: { inputTokens: turn * 100, outputTokens: turn * 20 } } });
