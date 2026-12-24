@@ -81,7 +81,7 @@ export function relive(world, log) {
     l.final = l.k + base === planned;
   });
   const second = [...new Set(loops.flatMap((l) => l.deaths.map((d) => d.npc)))].filter((id) => !world.souls.includes(id));
-  return { world, log, loops, planned, base, name, second, drift, label: log.header?.model?.label ?? log.header?.model?.spec ?? 'unknown', spec: log.header?.model?.spec ?? '', done: !!log.end, status: log.end?.status ?? 'live' };
+  return { world, log, loops, planned, base, name, second, drift, label: (log.header?.model?.label ?? log.header?.model?.spec ?? 'unknown') + inherited(log.header?.swap?.author), spec: log.header?.model?.spec ?? '', done: !!log.end, status: log.end?.status ?? 'live' };
 }
 
 /** Wall-clock pacing: how many seconds each minute deserves. Slow at deaths, brisk when nothing happens. */
@@ -99,3 +99,6 @@ export function pace(loop, world) {
   return out;
 }
 export function minuteAt(table, sec, start) { let lo = 0, hi = table.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (table[m] <= sec) lo = m; else hi = m - 1; } return start + Math.min(table.length - 1, lo + clamp((sec - table[lo]) / ((table[lo + 1] ?? table[lo] + 1) - table[lo]))); }
+
+/** Whose notebook a swap game was given. */
+function inherited(author) { return !author ? '' : author === 'blank' ? ', blank notebook' : `, notebook by ${author.replace(/^[^:]*:|@.*$/g, '')}`; }
