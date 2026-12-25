@@ -57,8 +57,8 @@ attribution follows flags, not alive/at/has conditions.
 - Even with 5 or more towns a percentile bootstrap runs **narrow**. `lo`/`hi` are also `null` when every
   resample is identical: "cannot estimate", not certainty. Overlapping rows are not a test; read the pair.
 - Means are rounded to whole points (bounds outward). Funnel counts are sums, `relapse` is pooled,
-  `wasted` and `turns` are per-game means. `curve[i]` averages the games that have a day i, so tiers with
-  different day counts should not be mixed when reading its tail.
+  `wasted` and `turns` are per-game means. `curve[i]` averages all games; a game with fewer days
+  keeps its final score after it ends, so the last point equals the mean score.
 - A model's repeated games on one town are not pooled: the newest finished one counts (flag `duplicate`).
   Effort levels are different specs.
 

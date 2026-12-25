@@ -20,7 +20,7 @@ async function choose() {
   if (Q.has('a') && Q.has('b')) return Promise.all([load(Q.get('a')), load(Q.get('b'))]);
   if (Q.has('run')) return [await load(Q.get('run'))];
   const idx = await get('api/index', 'json').catch(() => null), games = idx?.campaigns.flatMap((c) => c.games) ?? [];
-  const best = games.filter((g) => g.status === 'done').sort((a, b) => (b.score ?? -1) - (a.score ?? -1))[0] ?? games[0];
+  const best = games.filter((g) => g.status === 'done' && !g.swap && !g.spec.startsWith('bot:')).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || (b.tier === 'village') - (a.tier === 'village'))[0] ?? games[0];
   if (!best) { S.demo = true; return [await mock('a')]; }
   const g = await load(best.path); queueMicrotask(() => !capture && !Q.has('play') && playbill(idx)); return [g];
 }

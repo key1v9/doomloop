@@ -27,7 +27,7 @@ export async function listGames(campaign) {
 
 export async function listCampaigns() {
   return (await entries(RUN_DIR)).filter((entry) => entry.isDirectory() &&
-    /^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,199}$/.test(entry.name)).map((entry) => entry.name).sort();
+    /^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,199}$/.test(entry.name)).map((entry) => entry.name).sort();
 }
 
 export function summarizeGame({ records, header, path }) {

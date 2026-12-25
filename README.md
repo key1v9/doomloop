@@ -20,7 +20,43 @@ what a stranger wrote**. That is what long-running agents do every time their co
 
 ## Results
 
-<!-- results -->
+December 2026, every model at medium effort, one game per town. Scores are the percentage of doomed people saved on the
+last day, averaged over the five towns.
+
+| Model | Season 1 (5 to 8 days) | Sprint (3 days) |
+|---|---|---|
+| Claude Opus 5.6 | **100** | **79** (67 to 92) |
+| GPT-6.2 Sol | **100** | 68 (58 to 85) |
+| GPT-6.3 Astra | 100 on 4 towns, city unfinished | not run |
+| Claude Sonnet 5.6 | 87 | 31 (17 to 47) |
+| GPT-6 Luna | 5 | not run |
+| Claude Haiku 5.5 | 0 | not run |
+
+- **Season 1 is already full at the top.** Opus and Sol saved everyone in all five towns, so use the sprint to compare strong
+  models. There Opus leads Sol by 11 points, but the likely range (−3 to 25) includes zero.
+- **Astra learned fastest.** It had a perfect day by day 3 in all four towns it finished. It hit an account usage limit before the
+  city and was not entered in the sprint.
+- **Weak models fail at finding things out.** Luna and Haiku never discovered over 90% of the secrets in the four towns
+  everyone finished.
+
+### Whose notes would you want?
+
+Each model lived only the last day of `village-2612`, holding a notebook written by someone else. The numbers are percentages saved.
+
+| Notebook by ↓ / read by → | Opus | Sol | Sonnet | Luna | Haiku |
+|---|---|---|---|---|---|
+| Opus | 100 | 100 | 100 | 100 | 100 |
+| Sol | 100 | 100 | 100 | 100 | 100 |
+| Astra | 100 | – | 100 | – | 100 |
+| Sonnet | 57 | 57 | 57 | 43 | 57 |
+| Luna | 14 | 14 | 0 | 0 | 0 |
+| Haiku | 0 | 0 | 0 | 0 | 0 |
+| Blank | 0 | 0 | 0 | 0 | 0 |
+
+In this village the author decided almost everything and the reader almost nothing. Haiku saved nobody with its own notes and
+all seven people with Opus's. It is one village, so treat it as a strong hint and not a law.
+
+![Haiku and Opus on the last day of the same village](docs/img/compare.png)
 
 ## Try it
 
@@ -98,6 +134,8 @@ Full definitions, with what each number does not show, are in [docs/METRICS.md](
 - Each model played each town once.
 - Models run through their own CLIs, with tools off. The CLIs may add their own system text, which is the same for every
   town but not across vendors.
+- The GPT models sometimes keep writing after a finished answer, in Astra's case for minutes. The runner stops a reply 4,000
+  characters after its last finished block and flags it `reply:cut`. The commands that ran are the same either way.
 - Everything is in English and in one setting. This is a test of learning through notes, not of general ability.
 - Scores from different protocol versions can't be compared. Each version has a git tag, `protocol-N`.
 

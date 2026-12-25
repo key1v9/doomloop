@@ -386,7 +386,7 @@ export function buildReport(games, worldsById, swaps = []) {
         label: list[0].label, spec, games: counted.length, excluded: list.filter((c) => c.excluded).length,
         souls: interval(stat),
         auc: dp(mean(counted.map((c) => c.auc))),
-        curve: Array.from({ length }, (_, i) => dp(mean(counted.filter((c) => i < c.curve.length).map((c) => c.curve[i])))),
+        curve: Array.from({ length }, (_, i) => dp(mean(counted.map((c) => c.curve[Math.min(i, c.curve.length - 1)])))),
         funnel: {
           total: sum((c) => c.funnel.total), seen: sum((c) => c.funnel.seen), noted: sum((c) => c.funnel.noted), used: sum((c) => c.funnel.used),
           verdicts: Object.fromEntries(VERDICTS.map((v) => [v, sum((c) => c.funnel.verdicts[v])])),
@@ -402,7 +402,7 @@ export function buildReport(games, worldsById, swaps = []) {
   }).sort((a, b) => b.raw[0] - a.raw[0] || b.raw[1] - a.raw[1] || a.row.spec.localeCompare(b.row.spec)).map((m) => m.row);
 
   if (new Set(main.filter((e) => !e.why).map((e) => e.cell.curve.length)).size > 1) {
-    notes.push('Games have different numbers of days: curve points past the shortest game average fewer games.');
+    notes.push('Games have different numbers of days: in the averaged curve, a game that is over keeps its final score.');
   }
 
   const pairs = [];

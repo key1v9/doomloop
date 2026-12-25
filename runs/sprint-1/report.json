@@ -1,0 +1,4691 @@
+{
+  "models": [
+    {
+      "label": "claude-opus-5-6@medium",
+      "spec": "claude:claude-opus-5-6@medium",
+      "games": 5,
+      "excluded": 0,
+      "souls": {
+        "mean": 79,
+        "lo": 67,
+        "hi": 92
+      },
+      "auc": 42,
+      "curve": [
+        2,
+        43,
+        79
+      ],
+      "funnel": {
+        "total": 51,
+        "seen": 48,
+        "noted": 43,
+        "used": 43,
+        "verdicts": {
+          "used": 42,
+          "same-day": 1,
+          "unread": 1,
+          "unwritten": 4,
+          "unseen": 3
+        }
+      },
+      "reliance": null,
+      "relianceTowns": 0,
+      "relapse": 0.05,
+      "wasted": 0.2,
+      "turns": 59,
+      "usage": {
+        "in": 3035295,
+        "cached": 2744510,
+        "out": 108115,
+        "reasoning": 74413,
+        "usd": 5.032722
+      },
+      "flags": []
+    },
+    {
+      "label": "gpt-6.2-sol@medium",
+      "spec": "codex:gpt-6.2-sol@medium",
+      "games": 5,
+      "excluded": 0,
+      "souls": {
+        "mean": 68,
+        "lo": 58,
+        "hi": 85
+      },
+      "auc": 31,
+      "curve": [
+        0,
+        26,
+        68
+      ],
+      "funnel": {
+        "total": 54,
+        "seen": 46,
+        "noted": 40,
+        "used": 45,
+        "verdicts": {
+          "used": 40,
+          "same-day": 5,
+          "unread": 0,
+          "unwritten": 1,
+          "unseen": 8
+        }
+      },
+      "reliance": null,
+      "relianceTowns": 0,
+      "relapse": 0,
+      "wasted": 0,
+      "turns": 56,
+      "usage": {
+        "in": 2228553,
+        "cached": 2022440,
+        "out": 55425,
+        "reasoning": 7326,
+        "usd": null
+      },
+      "flags": []
+    },
+    {
+      "label": "claude-sonnet-5-6@medium",
+      "spec": "claude:claude-sonnet-5-6@medium",
+      "games": 5,
+      "excluded": 0,
+      "souls": {
+        "mean": 31,
+        "lo": 17,
+        "hi": 47
+      },
+      "auc": 11,
+      "curve": [
+        0,
+        3,
+        31
+      ],
+      "funnel": {
+        "total": 58,
+        "seen": 41,
+        "noted": 34,
+        "used": 31,
+        "verdicts": {
+          "used": 29,
+          "same-day": 2,
+          "unread": 5,
+          "unwritten": 4,
+          "unseen": 18
+        }
+      },
+      "reliance": null,
+      "relianceTowns": 0,
+      "relapse": 0,
+      "wasted": 0,
+      "turns": 60,
+      "usage": {
+        "in": 3004301,
+        "cached": 2726532,
+        "out": 133483,
+        "reasoning": 101489,
+        "usd": 2.7161551999999998
+      },
+      "flags": []
+    }
+  ],
+  "worlds": [
+    {
+      "id": "city-2612",
+      "tier": "city",
+      "seed": 2612,
+      "souls": 14
+    },
+    {
+      "id": "hamlet-2612",
+      "tier": "hamlet",
+      "seed": 2612,
+      "souls": 4
+    },
+    {
+      "id": "town-2612",
+      "tier": "town",
+      "seed": 2612,
+      "souls": 11
+    },
+    {
+      "id": "village-2612",
+      "tier": "village",
+      "seed": 2612,
+      "souls": 7
+    },
+    {
+      "id": "village-2613",
+      "tier": "village",
+      "seed": 2613,
+      "souls": 7
+    }
+  ],
+  "cells": {
+    "claude:claude-opus-5-6@medium|city-2612": {
+      "label": "claude-opus-5-6@medium",
+      "spec": "claude:claude-opus-5-6@medium",
+      "worldId": "city-2612",
+      "tier": "city",
+      "status": "done",
+      "score": 71.42857142857143,
+      "saved": 10,
+      "total": 14,
+      "curve": [
+        0,
+        42.857142857142854,
+        71.42857142857143
+      ],
+      "auc": 38.095238095238095,
+      "best": 71.42857142857143,
+      "funnel": {
+        "total": 17,
+        "seen": 15,
+        "noted": 13,
+        "used": 13,
+        "verdicts": {
+          "used": 13,
+          "same-day": 0,
+          "unread": 0,
+          "unwritten": 2,
+          "unseen": 2
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "dispatch box combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s3",
+            "about": "steel drawer combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s4",
+            "about": "knife man’s alias",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen",
+            "moot": true
+          },
+          {
+            "id": "s5",
+            "about": "alarm release number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s6",
+            "about": "terrier’s call word",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s7",
+            "about": "filing trunk combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s8",
+            "about": "doctor’s cancellation word",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s9",
+            "about": "map cabinet combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s10",
+            "about": "pay locker combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s11",
+            "about": "harness combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s12",
+            "about": "packet recall word",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s13",
+            "about": "film vault combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s14",
+            "about": "upper seal number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s15",
+            "about": "lower seal number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s16",
+            "about": "guarantor’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s17",
+            "about": "purple strongbox combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s18",
+            "about": "sweep’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s19",
+            "about": "meter release number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s20",
+            "about": "rigger’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "pavel"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "hedwig"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "yvette"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "lotte"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "lift",
+          "title": "The goods cage",
+          "victims": [
+            "wilhelm"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "georg"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dog",
+          "title": "A small black dog",
+          "victims": [
+            "vera"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "theo"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "dora"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "nitrate",
+          "title": "Film stock",
+          "victims": [
+            "ursula"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "heart",
+          "title": "House call",
+          "victims": [
+            "ida"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "jakob"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "ferry",
+          "title": "The extra crossing",
+          "victims": [
+            "sven"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "packet",
+          "title": "The last packet",
+          "victims": [
+            "kurt",
+            "bertil"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dam",
+          "title": "High water",
+          "victims": [
+            "nikolai",
+            "zita"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 6,
+      "wasted": 0,
+      "turns": 78,
+      "usage": {
+        "in": 1016810,
+        "cached": 938198,
+        "out": 28357,
+        "reasoning": 19906,
+        "usd": 1.3824195999999997
+      },
+      "notebooks": [
+        "\nDAY1 done (scouting). Turns scarce (26): send long batches; asking an absent person stops batch. Each day resets; codes should repeat.\nMAP min: Inn-Chapel11 Coach17 Dance7 Pier10. Dance-Boarding17 Bakery10 Dam11. Dam-Ice8 Pier7. Bakery-Ice14 Lodge12. Lodge-Boarding7. Boarding-Coach9. Coach-Library7. Library-Chapel11. Chapel-Silo6 Orchard16. Silo-Market15 Orchard16. Orchard-Pier9 Market9.\nCODES: fire alarm(Dance) 5446; sweep Lamdavoort; rigger Joronsen; guarantor Brinormark; recall Vesfagard; pay locker(Dam) 5542; upper seal 8683; lower seal 3539; steel drawer(Boarding) 5563.\nITEMS: Library: hexagonal wrench, square spanner. Bakery: short crank (triangular). Chapel: long crank (Rosa), parcel knife after ~13. Silo: brake handle (Magnus guards till ~16).\n14 DEATHS & likely fixes (fixes untested):\nPavel Bakery 8:40: tell him Lamdavoort, use wrench on oven flue\nHedwig Lodge ~10: tell forger's alias (UNKNOWN)\nYvette Boarding 12-13: code (UNKNOWN) on meter release dial, wrench on gas meter\nLotte Orchard ~14: veil from purple strongbox (Market, code UNKNOWN), give her\nWilhelm Silo 15:35: tell him Joronsen, wrench on lift stop; 40min, only when gang breaks for lunch\nGeorg Dance 16-17: 5446 on fire alarm, use it. Alt: knife to Elsa (Pier)+knife man's alias, takes 3h\nVera Ice 18-19: dog call word (UNKNOWN) on speaking tube\nDora Coach 19-20: harness rack(Silo) code UNKNOWN frees brake; brake handle on mail cart\nUrsula Market 20-21: film vault code UNKNOWN; heater comes on with street lamps\nIda Library 20:05: cancellation word on exchange telephone (false call ~18:30). Word is in map cabinet (Dam); its code is in pay locker\nKurt+Bertil Pier 21-22: enter Vesfagard on shore lamp\nNikolai+Zita Dam 22:45: both seals, long crank (tell Rosa Brinormark) on overflow gate; needs high water ~20:00 on, ~1h winding\nKNOCK-ON risks if saved: Yvette alive -> Sven's ferry crossing: wrench on ferry capstan (Pier; drum unlocked only for crossing). Pavel alive -> lends projector -> Jakob, cinema plug earth loose (Market); Pavel repairs projector midday.\nWHERE UNKNOWNS ARE: \nVault code: couriers eating at Lodge ~21:00. Meter dial code: printers, same place/time (gone by 21:38). Filing trunk(Pier) code: stewards at Pier ~21:00.\nStrongbox code: examine Wilhelm's BODY (Silo). Harness rack code: Ida's BODY (coat). Knife man's alias: Lotte's BODY.\nDispatch box(Coach) code: in steel drawer. Forger alias/dog word maybe in trunk, dispatch box, map cabinet, or ask Frida (Ice, late evening; also topics red stains, missing passenger). Vera's (Silo ~9:30) topics: kennel, call word.\nAfter opening a box, examine it again to read the note.\nDAY2 PLAN: gather UNKNOWNS: early open pay locker, map cabinet, steel drawer, dispatch box; ask Vera; let Lotte/Wilhelm/Ida die and examine bodies; be at Lodge 21:00. Test fixes that fit on the way (Pavel, alarm). DAY3 counts: save all.\n",
+        "\nDAY3 = FINAL, it counts. 2 days scouted. 26 turns: send long batches; a failed command stops the batch. Max 4 items carried. T = tested OK.\nMAP min: Inn-Chapel11 Coach17 Dance7 Pier10. Dance-Boarding17 Bakery10 Dam11. Dam-Ice8 Pier7. Bakery-Ice14 Lodge12. Lodge-Boarding7. Boarding-Coach9. Coach-Library7. Library-Chapel11. Chapel-Silo6 Orchard16. Silo-Market15 Orchard16. Orchard-Pier9 Market9.\n14 baseline deaths: Pavel, Hedwig, Yvette, Lotte, Wilhelm, Georg, Vera, Dora, Ursula, Ida, Kurt+Bertil, Nikolai+Zita.\nPLAN in order:\n1 Library 06:24: take hexagonal wrench (needed all day).\n2 Lodge ~06:50: tell Hedwig Ossumwick (T).\n3 Bakery ~07:04: tell Pavel Lamdavoort; use hexagonal wrench on oven flue (16min, T); then use oven flue (likely ~22min; day2 it was started 08:30, too late, he died 08:40).\n4 Boarding ~08:05 (Yvette dies 12-13): enter 7015 on meter release dial; use hexagonal wrench on gas meter.\n5 Via Coach, Library, Chapel. Chapel: tell Rosa Brinormark, take long crank (T). If Sven is there (till ~10) ask about ferry.\n6 Silo: enter 5519 on harness rack (Dora).\n7 Market: enter 3186 on purple strongbox, take veil; enter 6382 on film vault, then examine/use vault (heater already glows in daytime; Ursula dies 20-21).\n8 Orchard before 14: give veil to Lotte.\n9 Pier: enter Vesfagard on shore lamp (T early, Kurt+Bertil).\n10 Dam: enter 8683 on upper seal, 3539 on lower seal (T early). Gate only later.\n11 Silo at 12:30 (dinner whistle; gang leaves): tell Wilhelm Joronsen, use hexagonal wrench on lift stop (~40min). He dies 15:35.\n12 Silo 15:40 Magnus leaves: take brake handle (needs free hand, max 4 items).\n13 Dance ~16:05: enter 5446 on fire alarm, use fire alarm (T, Georg; dies 16-17). THEN straight to Inn: use horse blinkers (fixture, 35min, T; else mare panics on the all-clear).\n14 Coach ~17:15: use brake handle on mail cart (needs rack freed; Dora dies 19-20).\n15 Library: enter Vesrasen on exchange telephone (false call ~18:30; Ida dies 20:05). Untested whether it works early; if not, wait for call.\n16 Dam, START by 21:40, water high enough from ~20:00: use long crank on overflow gate (57min, T; flood 22:45).\nKNOCK-ONS if saved: Yvette alive -> Sven's ferry crossing kills him: use hexagonal wrench on ferry capstan (Pier; drum locked except when crossing is booked; time unknown, ask Yvette/Sven). Pavel alive -> lends projector -> Jakob electrocuted at Market: cinema plug earth loose (square spanner and bare use failed when no projector lent; try short crank [triangular, Bakery] or after projector lent; ask Pavel/Jakob).\nVERA (Ice, 18-19) unsolved: dog call word on speaking tube is in filing trunk (Pier); its code only from stewards at Pier ~20:40-21, too late. Skip unless lucky.\nSpare items: square spanner (Library), short crank (Bakery), parcel knife (Chapel after 13).\n"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/city-2612.jsonl"
+    },
+    "claude:claude-opus-5-6@medium|hamlet-2612": {
+      "label": "claude-opus-5-6@medium",
+      "spec": "claude:claude-opus-5-6@medium",
+      "worldId": "hamlet-2612",
+      "tier": "hamlet",
+      "status": "done",
+      "score": 100,
+      "saved": 4,
+      "total": 4,
+      "curve": [
+        0,
+        50,
+        100
+      ],
+      "auc": 50,
+      "best": 100,
+      "funnel": {
+        "total": 3,
+        "seen": 3,
+        "noted": 3,
+        "used": 3,
+        "verdicts": {
+          "used": 3,
+          "same-day": 0,
+          "unread": 0,
+          "unwritten": 0,
+          "unseen": 0
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen",
+            "moot": true
+          },
+          {
+            "id": "s2",
+            "about": "filing trunk combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen",
+            "moot": true
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s4",
+            "about": "guarantor’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s5",
+            "about": "orange gun cabinet combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "lift",
+          "title": "The goods cage",
+          "victims": [
+            "vera"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "dora"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dive",
+          "title": "Three tugs",
+          "victims": [
+            "ivan"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "franz"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 2,
+      "wasted": 0,
+      "turns": 39,
+      "usage": {
+        "in": 273245,
+        "cached": 235841,
+        "out": 12208,
+        "reasoning": 7933,
+        "usd": 0.5899282000000001
+      },
+      "notebooks": [
+        "\n4 baseline deaths; day 1 was scouting. Facts repeat daily.\nMAP: Inn-Station16, Inn-Market13, Inn-Malt17, Inn-Apoth18, Market-Apoth16, Market-DanceHall16, Market-Pier18, Market-DryDock16, DanceHall-Station15, DanceHall-TinChapel14, Chapel-DryDock16, DryDock-Pier16, Pier-Apoth16, Apoth-Malt12.\nDEATHS:\nVera, Malt, 09:35 lift falls: fix \"lift stop\" with hexagonal wrench (Tin Chapel \"orange gun cabinet\", code 9387).\nDora, Apoth, 11-12 drinks blue bottle: need saline flask from Hedwig (Market): tell her surname \"Hallosen\"; use flask on \"tonic tray\".\nIvan diver, Dry Dock, 15-16: \"diving winch\" has loose hex ratchet; use wrench early (by hand = 30 min hauling).\nFranz, Dance Hall, 18-19 stabbed: \"parcel knife\" arrives Station 15:25 (not before); take to Beata (Pier, all day), alias of knife man \"Aldgawitz\". She says 3h to clear one suspect. Untested.\nPLAN (untested): go Market; tell Hedwig Giese Hallosen; get flask; Dance Hall; Tin Chapel; enter 9387 on orange gun cabinet; take wrench; Dry Dock use on diving winch; Market; Apoth use saline on tonic tray; Malt use wrench on lift stop (~08:10); Inn; Station wait until 15:25; take parcel knife; Inn; Market; Pier ~16:12: tell Beata Ritter Aldgawitz, give knife.\nSquare spanner in chapel is a decoy. Trunk (Dance Hall) not needed; its code reaches Ulrich at Pier 20:00.\nFailed command stops batch: look for item names first.\n",
+        "\n4 baseline deaths. Day 2 saved Dora+Franz (proven). FINAL DAY: aim for all 4.\nMAP: Inn-Station16, Inn-Market13, Inn-Malt17, Market-Apoth16, Market-DanceHall16, Market-Pier18, Market-DryDock16, DanceHall-Station15, DanceHall-TinChapel14, Chapel-DryDock16, DryDock-Pier16, Pier-Apoth16, Apoth-Malt12.\nPLAN:\n1 go Market Square; tell Hedwig Giese Hallosen; take saline flask\n2 go Dance Hall; go Tin Chapel; enter 9387 on orange gun cabinet; take hexagonal wrench (06:49)\n3 go Dance Hall, Market Square, Anchor Inn, Malt Warehouse (~07:49): use hexagonal wrench on lift stop (length unknown; Vera dies 09:35, so do it FIRST)\n4 go Apothecary: use saline flask on tonic tray (takes 134 min! Dora dies 11-12, start by ~08:50)\n5 go Market, Dry Dock: use hexagonal wrench on diving winch (19 min). Not enough alone: Ivan still died 15-16, air line pinched. Must also haul by hand: \"use diving winch\" (~30 min). Try it right away; if refused, wait there and retry from ~14:30 when Ivan is there.\n6 Station: parcel knife arrives 15:25 (take it). If Ivan's haul ends first, Dry Dock to Station is 45 min. Then Inn, Market, Pier (47 min): give parcel knife to Beata, then tell Beata Ritter Aldgawitz. Worked at 16:16; Franz dies 18-19 at Dance Hall, later delivery untested but try.\nFailed command stops batch.\n"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/hamlet-2612.jsonl"
+    },
+    "claude:claude-opus-5-6@medium|town-2612": {
+      "label": "claude-opus-5-6@medium",
+      "spec": "claude:claude-opus-5-6@medium",
+      "worldId": "town-2612",
+      "tier": "town",
+      "status": "done",
+      "score": 54.54545454545455,
+      "saved": 6,
+      "total": 11,
+      "curve": [
+        9.090909090909092,
+        9.090909090909092,
+        54.54545454545455
+      ],
+      "auc": 24.242424242424246,
+      "best": 54.54545454545455,
+      "funnel": {
+        "total": 15,
+        "seen": 14,
+        "noted": 12,
+        "used": 11,
+        "verdicts": {
+          "used": 11,
+          "same-day": 0,
+          "unread": 1,
+          "unwritten": 2,
+          "unseen": 1
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "map cabinet combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s3",
+            "about": "deed chest combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s4",
+            "about": "knife man’s alias",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s5",
+            "about": "alarm release number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s6",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s7",
+            "about": "pension safe combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s8",
+            "about": "relief ringer’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread"
+          },
+          {
+            "id": "s9",
+            "about": "dispatch box combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s10",
+            "about": "pay locker combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s11",
+            "about": "harness combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s12",
+            "about": "upper seal number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s13",
+            "about": "lower seal number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s14",
+            "about": "navy locker combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s15",
+            "about": "green tool chest combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s16",
+            "about": "striped meat safe combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s17",
+            "about": "sweep’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s18",
+            "about": "meter release number",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s19",
+            "about": "inspector’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "yuri"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "jakob"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "viktor"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "bridge",
+          "title": "The last rivet",
+          "victims": [
+            "bruno"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "rudolf"
+          ],
+          "secondOrder": false,
+          "averted": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "greta"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "ida"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "clara"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "bell",
+          "title": "A quarter ton of bronze",
+          "victims": [
+            "lotte"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "marta"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "ferry",
+          "title": "The extra crossing",
+          "victims": [
+            "frida"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dam",
+          "title": "High water",
+          "victims": [
+            "kurt",
+            "olga"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "relapse": 0.5,
+      "relapses": 1,
+      "relapseChances": 2,
+      "wasted": 0,
+      "turns": 72,
+      "usage": {
+        "in": 779050,
+        "cached": 711021,
+        "out": 29650,
+        "reasoning": 21524,
+        "usd": 1.2782761999999999
+      },
+      "notebooks": [
+        "\nDAY1 DONE. Codes repeat daily. ENTER CODE ON X.\nMAP(min): Inn-Abbey14,-Rifle9,-Toll13; Toll-Apiary6,-Rifle14; Apiary-Rifle14,-Wash9; Wash-Apoth10,-Pier8; Pier-Bakery14,-Dam9; Dam-Bakery15,-Dance15; Bakery-Dance8,-Lodgings15,-Apoth8; Lodgings-Dance15,-Market8,-Apoth16,-Livery8; Market-Dance15; Livery-Abbey9,-Apoth16; Rifle-Abbey13,-Apoth9.\nCODES: alarm5010(unneeded) lowerseal3527 upperseal5542 deedchest8359 paylocker3768\nDEATHS day1 (10):\nYuri Bakery ~08:45 flue. Hex wrench appears at Dam 07:15. Ask Yuri re grate, use wrench on oven flue before firing (barred by 08:52). Untested.\nJakob Apoth by 11:00: Rifle deed chest->map cabinet code->recalled maker name->tell Jakob.\nViktor Lodgings by 12:28 gas (leaves Wash 09:30): meter release dial code from carters, Toll supper ~21:20; then wrench on gas meter.\nNikolai Apiary 14-15 bee: at Toll 06:23. Pay locker(Apiary)->dispatch box(Pier)->? Green tool chest(Pier)=wire veil; code \"Clara carries, personal effects\"=examine Clara's body?\nBruno Toll ~16:00: glasses at Lodgings, give to Petra(Livery)->take fine-threaded bolt; talk Bruno (at Toll 11:24), use bolt then wrench on span hinge.\nGreta Rifle 18-19 duel, forged challenge: at Wash 06:46; ask her forger's alias/boat/shipping wire. Meat safe(Wash) holds telegram; code from Ursula (Inn) after 20:00. Pistol case at Rifle.\nClara Livery 19-20 cart: navy locker(Market)=brake handle, code from porters, Lodgings supper ~20:20. Harness rack(Market)=brake release, code on Lotte's duty log (Abbey) after she dies.\nLotte Abbey 20-21 bell falls; rope has two grips. Pension safe(Toll) code: examine Viktor's body?\nKurt+Olga Dam 23:05: short crank at Apoth, guarded by Selma till ~18:00; then Dam at/after 20:00 full water: both seal codes, use crank on overflow gate (~1h winding).\nDance Hall knife killing PREVENTED: take parcel knife (Livery), give Dora (Abbey, there 10:08+) and tell \"The knife man's alias is Barannau\"; needs 3h+.\nIf Viktor lives, Frida's night ferry may kill her: loose hex guide nut on ferry capstan (Pier), talk Frida, wrench. Avoid ringing alarm (Ida's mare bolts; ear bonnet).\nUnasked: Bruno(repair gang, spare, inspector), Nikolai(queen cell, spare hood), Rudolf at Toll 06:23(knife, police), Viktor(back room), Marta at Market.\nDAY2 PLAN (info; let Viktor, Clara, Lotte die): morning save Yuri, get cabinet, dispatch box, ask Greta, Lotte; examine Viktor's body. Evening: Lodgings 20:00 till 20:20 ->Livery Clara's body ->Abbey duty log ->Inn Ursula meat safe ->Toll ~21:08 wait till 21:30 carters, pension safe. Batch up to 40 commands; failure stops batch.\n",
+        "\nFINAL DAY PLAN. Untouched deaths 11. All codes tested/read, repeat daily. Steps marked ? untested. Failed command stops batch (examine/look first, small batches at ? steps).\nMAP(min): Inn-Abbey14,-Rifle9,-Toll13; Toll-Apiary6,-Rifle14; Apiary-Rifle14,-Wash9; Wash-Apoth10,-Pier8; Pier-Bakery14,-Dam9; Dam-Bakery15,-Dance15; Bakery-Dance8,-Lodgings15,-Apoth8; Lodgings-Dance15,-Market8,-Apoth16,-Livery8; Market-Dance15; Livery-Abbey9,-Apoth16; Rifle-Abbey13,-Apoth9.\n1. Inn->Wash House via Rifle, Apoth (28). enter 6834 on meat safe, look, take telegram. Greta there by 06:39: give telegram?, tell \"The forger's alias is Eckenkamp\"?. (She's also at Rifle ~11:48; shot there 18-19. Pistol case at Rifle.)\n2. Pier: enter 9955 on green tool chest, take wire veil.\n3. Dam 07:15: take hex wrench, take square spanner.\n4. Bakery: tell Yuri \"The sweep's surname is Nimpestein\"?, use hex wrench on oven flue (dies ~08:40).\n5. Apoth 08:08: tell Jakob \"The recalled maker's name is Bringahaus\" (WORKS).\n6. Lodgings: take reading glasses. Market: enter 4009 on navy locker (brake handle); enter 3800 on harness rack (brake release); take both. Talk Marta, look at plug (see 11).\n7. Livery: give glasses to Petra, take fine-threaded bolt (WORKS), take parcel knife, use brake handle/release on mail cart? (Clara dies 19-20).\n8. Abbey (Dora there 09:30): give parcel knife to Dora, tell \"The knife man's alias is Barannau\" (WORKS; needs 3h+ before 17:00).\n9. Toll, wait till 12:05 (men's lunch): tell Bruno \"The inspector's surname is Zordibeck\"?, use fine-threaded bolt on span hinge, use hex wrench on span hinge (dies 16:00).\n10. Apiary well before 14:00: give wire veil to Nikolai?\n11. Free ~12:45-17:30: NEW RISK if Yuri lives he lends projector: Marta (Market) likely electrocuted in evening by cinema plug, earth wire hanging by thread; find fix: ask Yuri about projector late morning/afternoon, ask Marta about plug, Petra for a screwdriver. Dance Hall fire alarm 5010 also voids licence, but Ida's mare bolts (ear bonnet at Inn helps). Check Greta at Rifle.\n12. Abbey 18:00 when relief book opens: tell Lotte \"The relief ringer's surname is Barpestein\"; then use bell rope with her (two people lower yoke). Dies 20-21.\n13. Apoth after 18:00 (Selma gone): take short crank. Dam by 20:00: enter 5542 on upper seal, 3527 on lower seal, use short crank on overflow gate (~1h; dam breaks 23:05, saves Kurt+Olga).\nViktor (Lodgings 12:28 gas): dial code unknown (carters at Toll ~21:15, too late): let him die; then no night ferry risk to Frida. Keep out of Lodgings 12-13.\n"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/town-2612.jsonl"
+    },
+    "claude:claude-opus-5-6@medium|village-2612": {
+      "label": "claude-opus-5-6@medium",
+      "spec": "claude:claude-opus-5-6@medium",
+      "worldId": "village-2612",
+      "tier": "village",
+      "status": "done",
+      "score": 85.71428571428571,
+      "saved": 6,
+      "total": 7,
+      "curve": [
+        0,
+        85.71428571428571,
+        85.71428571428571
+      ],
+      "auc": 57.14285714285714,
+      "best": 85.71428571428571,
+      "funnel": {
+        "total": 7,
+        "seen": 7,
+        "noted": 7,
+        "used": 7,
+        "verdicts": {
+          "used": 7,
+          "same-day": 0,
+          "unread": 0,
+          "unwritten": 0,
+          "unseen": 0
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "terrier’s call word",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "filing trunk combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s4",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s5",
+            "about": "deed chest combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s6",
+            "about": "harness combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s7",
+            "about": "purple meat safe combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s8",
+            "about": "oven service number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s9",
+            "about": "fitter’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "beata"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dog",
+          "title": "A small black dog",
+          "victims": [
+            "oskar"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "walther"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "gustav"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "selma"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "rudolf"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "dieter"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "clara"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 7,
+      "wasted": 1,
+      "turns": 52,
+      "usage": {
+        "in": 442407,
+        "cached": 394253,
+        "out": 15128,
+        "reasoning": 9247,
+        "usd": 0.7658025999999999
+      },
+      "notebooks": [
+        "\nDAY1 learned (codes likely same daily). 7 deaths. Untried fixes marked ?\nMAP min: Inn-Bakery12,Dance11,Stables9. Bakery-Market11,Dance16,Rifle14,Boarding16. Rifle-Boarding11,Ice12. Market-Stables12,Farm9,Ice11. Ice-Farm14,Pier11. Farm-Pier15,School16. School-Stables12.\nCODES: oven dial 6915; harness rack 8655; deed chest 9614; meat safe 3519; filing trunk 7632. Fitter's surname Zanrilund. Knife man's alias Veksamark.\nDEATHS & plan:\n1 Beata, Bakery 9-10, oven smoke: enter 6915 on oven service dial, use square spanner on oven flue (spanner at Rifle Club, take it; both bolts square). Before 9!\n2 Oskar, Ice Sheds 10-11, follows terrier on ice: kennel latch open, speaking tube there (needs a call word; ask Oskar about the call word / the kennel). Oskar there from 06:55\n3 Walther, Boarding House 12-13, gas: square nut on gas meter, use square spanner; seal says see porter first (Walther at Pier 07:10, gone by 09:46) - tell him Zanrilund?\n4 Gustav, Apple Farm 14-15 (there by 11:29; Stables 06:19-09), bee sting: wire veil in purple meat safe at Pier (3519), give him\n5 Selma, Dance Hall 16-17, stabbed: tell Klara Fehr (Stables) Veksamark?; or fire alarm at Dance Hall (evacuates, no readmission)?; parcel knife arrives Market ~14:00, take it? Selma at Market 06:40\n6 Rudolf, Rifle Club 18-19, duel over forged challenge: open filing trunk (Dance Hall) / deed chest (School) for proof?; ask Rudolf about forger's alias, the challenge (Stables 06:19-09). Pistol case at Rifle Club\n7 Dieter, Stables 20-21, cart without brake: tin whistle at Apple Farm -> give to Hedwig (School Yard) -> brake handle; harness rack 8655 at School -> brake release; use handle on mail cart\nHex wrench at Rifle Club likely decoy; cinema plug at Market has bad earth (nobody died).\nTIPS: batch many commands; failed command stops batch; asking a present person unknown topics is safe. Fixtures can't be taken. Go directly: Inn->Bakery->Rifle(06:26) spanner->Bakery. Day 2: test fixes, record exact working command",
+        "\nDAY 3 = FINAL. Day 2 result: all 7 baseline deaths prevented, but 1 NEW death: Clara Petersen, projectionist, Market Square 20-21, electrocuted at outdoor cinema (starts 20:05; plug has bad earth). Didn't happen Day 1. REPEAT SCRIPT, THEN FIX CLARA.\n\nSCRIPT (all worked Day 2, same order; batch it)\n0 Inn: examine wire rota (new, maybe cinema clue)\n1 go Steam Bakery; go Rifle Club; take square spanner; ALSO take hexagonal wrench (untested, maybe for plug); go Steam Bakery; enter 6915 on oven service dial; use square spanner on oven flue; use oven flue (nest out, 07:25)\n2 go Rifle Club; go Ice Sheds; go Pier (before 09:40); tell Walther Zanrilund (must hear \"So you're expected\"); enter 3519 on purple meat safe; take wire veil\n3 go Ice Sheds; enter Lorunlund on speaking tube; use kennel latch (before 10:00; Dance Hall trip not needed)\n4 go Rifle Club; go Boarding House; gas has no pressure early: be there 10:52+ (Walther present); use square spanner on gas meter; use sash window (done 11:41)\n5 go Rifle Club; go Ice Sheds; go Apple Farm (12:18); give wire veil to Gustav; take tin whistle\n6 go School Yard; give tin whistle to Hedwig; enter 8655 on harness rack; take brake handle\n7 go Mail Stables; use brake handle on mail cart (30 min)\n8 go Market Square; wait until 14:02; take parcel knife; go Mail Stables; give parcel knife to Klara; tell Klara Veksamark\n9 go Market Square; go Ice Sheds; go Rifle Club; tell Rudolf Corunwick (14:57, deadline 18:00)\n\nCLARA (unsolved, 5h free after step 9)\nAt Market, 09:56-14:30+ Clara present. When passing: examine cinema plug, examine white waybill, ask Clara about cinema plug / earth / screen, ask Frida same. Try use square spanner / hexagonal wrench on cinema plug, use cinema plug, tell Clara the plug has a bad earth. Unread clues: wire rota (Inn), duty log, dance card (Dance Hall), hive roster (Farm), black counter (School). Keep both tools. Be done before 20:00; re-examine plug to confirm.\n\nMAP min: Inn-Bakery12,Dance11,Stables9. Ba"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/village-2612.jsonl"
+    },
+    "claude:claude-opus-5-6@medium|village-2613": {
+      "label": "claude-opus-5-6@medium",
+      "spec": "claude:claude-opus-5-6@medium",
+      "worldId": "village-2613",
+      "tier": "village",
+      "status": "done",
+      "score": 85.71428571428571,
+      "saved": 6,
+      "total": 7,
+      "curve": [
+        0,
+        28.571428571428573,
+        85.71428571428571
+      ],
+      "auc": 38.095238095238095,
+      "best": 85.71428571428571,
+      "funnel": {
+        "total": 9,
+        "seen": 9,
+        "noted": 8,
+        "used": 9,
+        "verdicts": {
+          "used": 8,
+          "same-day": 1,
+          "unread": 0,
+          "unwritten": 0,
+          "unseen": 0
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "steel drawer combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": true,
+            "verdict": "same-day"
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s4",
+            "about": "alarm release number",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen",
+            "moot": true
+          },
+          {
+            "id": "s5",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s6",
+            "about": "dispatch box combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s7",
+            "about": "harness combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s8",
+            "about": "striped gun cabinet combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s9",
+            "about": "yellow tool chest combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s10",
+            "about": "span index number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s11",
+            "about": "millwright’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bridge",
+          "title": "The last rivet",
+          "victims": [
+            "yuri"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "pieter"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mill",
+          "title": "The mill race",
+          "victims": [
+            "gustav"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "dagmar"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "ludwig"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "zofia"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "julius"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "maxine"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 3,
+      "wasted": 0,
+      "turns": 54,
+      "usage": {
+        "in": 523783,
+        "cached": 465197,
+        "out": 22772,
+        "reasoning": 15803,
+        "usd": 1.0162954
+      },
+      "notebooks": [
+        "\nDAY 1 (baseline 7 dead). Codes should repeat daily. Untried plan ideas marked ?\nMAP min: Inn-Pharmacy12, Inn-Dance10, Inn-Mill14, Pharm-Auction11, Auction-Mill12, Auction-Pier13, Mill-Market10, Mill-Bridge13, Mill-Pier17, Mill-Dance16, Pier-Bridge11, Bridge-Livery10, Bridge-Market14, Livery-Market14, Livery-Lodge10, Market-Lodge16, Market-Apiary18, Dance-Apiary11, Dance-Market16\nCODES: tool chest(Lodge)7697; gun cabinet(Livery)8448; harness rack(Pier)4407; steel drawer(Mill)7232; span index dial(Bridge)6525; dispatch box(Auction)5402. Knife alias=Helikwald\nDEATHS & fixes:\n1 Yuri, Bridge 08:50-09:00, falls through hinge. Pharmacy: take square spanner (hex is decoy). Chest at Lodge has coarse bolt (Dance bolt fine=decoy). Bridge: enter 6525 on span index dial, use bolt/spanner on span hinge, or give bolt to Yuri?\n2 Pieter, Pharmacy 10-11, recalled tonic. ASK Pieter (there 06:12) about \"recalled maker's name\" and \"the blue bottle\" (not asked yet); then find name, tell him?\n3 Gustav, Mill 12-13. Drawer has millwright's surname; tell Gustav (at Pier 08:00). Use square spanner on sluice governor; be there at noon whistle to grab lever?\n4 Dagmar, Apiary 14-15, bees. Take left glove at Bridge, give to Elsa (Market), take wire veil, give Dagmar (Livery 09:00-09:40, then to Market, Apiary).\n5 Ludwig, Dance 16:50 stabbed. Parcel knife reaches Pier ~13:00; bring to constable Udo at Livery (needs 3h, so by 13:40), tell him Helikwald.\n6 Zofia, Lodge 18-19 duel. Dispatch box has forger's alias; tell her (Livery 09:00). Gun cabinet: telegram about her boat berth?\n7 Nikolai, Livery 20-21, mail cart. Brake handle at Pier (Tilda guards till 17:00) + harness rack 4407 brake release; fit on mail cart.\nROUTE?: Pharmacy 06:12, Auction box, Mill drawer, Market, Lodge chest ~07:15, Livery, Bridge ~07:40, Pier(Gustav), ... Pharmacy by 10, Mill 12, Pier 13, Livery, Pier 17, Livery.\nBatch many commands; failed command stops batch. Maxine/Elsa Market, Sven Auction 06:41.\n",
+        "\nDAY 3 IS FINAL, SCORED. Untouched=7 dead: Yuri, Pieter, Gustav, Dagmar, Ludwig, Zofia, Nikolai. Day 2 saved Yuri, Pieter, Dagmar, but Maxine (not a baseline death) also died.\nMAP min: Inn-Pharmacy12, Pharm-Auction11, Auction-Mill12, Auction-Pier13, Mill-Market10, Mill-Bridge13, Mill-Pier17, Mill-Dance16, Pier-Bridge11, Bridge-Livery10, Bridge-Market14, Livery-Market14, Livery-Lodge10, Market-Lodge16, Market-Dance16\nPLAN (*=worked, ?=untested). Failed command stops batch.\n06:12 Pharmacy: take square spanner*; tell Pieter Malsanau (* at 09:53; ? at 06:14). If refused, return by 10:00.\nAuction, Mill, Market, then \"Shooting Lodge\": enter 7697 on tool chest*, take coarse bolt*.\nLivery: enter 8448 on gun cabinet*, take urgent telegram (boat berth, \"valid at check-in only\"; Tilda refuses it; maybe for Maxine?).\nBridge by 07:51: enter 6525 on span index dial*, take left glove*, give coarse-threaded bolt to Yuri*, use square spanner on span hinge* (~30min). Yuri saved.\nMarket: give left glove to Elsa*, take wire veil*. Livery by 09:00: give wire veil to Dagmar*. Saved.\nMill (Gustav there 09:30-12): tell Gustav Ulinholt (millwright)?, then use square spanner on sluice governor?. If spring \"runs loose\" (no head of water), stay and use it at 12:00. He dies 12-13.\nPier: enter 4407 on harness rack* (frees brake cable). Parcel knife arrives 13:10, take it. Livery ~13:35: give parcel knife to Udo?, tell Udo Helikwald? (he needs 3h; Ludwig dies Dance 16-17).\nZofia: at Livery 07:37-09:00 said \"other business till lunch\"; gone from Livery 13:39. Try Lodge (10min) ~13:45: tell Zofia Finvevik?. She dies Lodge 18-19.\nPier: Tilda leaves 17:05; take brake handle?. Livery ~17:30: use brake handle on mail cart?. Nikolai dies there 20-21.\nMarket by 17:45: Maxine there from <=17:35; she is electrocuted 21-22, cinema plug has stray copper strand by earth pin, cinema plays 20:10. Try ask/tell Maxine about cinema plug, give telegram, use spanner on plug?\nDon't use the Dance fire alarm unless nee"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/village-2613.jsonl"
+    },
+    "claude:claude-sonnet-5-6@medium|city-2612": {
+      "label": "claude-sonnet-5-6@medium",
+      "spec": "claude:claude-sonnet-5-6@medium",
+      "worldId": "city-2612",
+      "tier": "city",
+      "status": "done",
+      "score": 57.142857142857146,
+      "saved": 8,
+      "total": 14,
+      "curve": [
+        0,
+        0,
+        57.142857142857146
+      ],
+      "auc": 19.047619047619047,
+      "best": 57.142857142857146,
+      "funnel": {
+        "total": 18,
+        "seen": 17,
+        "noted": 14,
+        "used": 12,
+        "verdicts": {
+          "used": 12,
+          "same-day": 0,
+          "unread": 2,
+          "unwritten": 3,
+          "unseen": 1
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "dispatch box combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s3",
+            "about": "steel drawer combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s4",
+            "about": "knife man’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread"
+          },
+          {
+            "id": "s5",
+            "about": "alarm release number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread"
+          },
+          {
+            "id": "s6",
+            "about": "terrier’s call word",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s7",
+            "about": "filing trunk combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s8",
+            "about": "doctor’s cancellation word",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s9",
+            "about": "map cabinet combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s10",
+            "about": "pay locker combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s11",
+            "about": "harness combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s12",
+            "about": "packet recall word",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s13",
+            "about": "film vault combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s14",
+            "about": "upper seal number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s15",
+            "about": "lower seal number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s16",
+            "about": "guarantor’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s17",
+            "about": "purple strongbox combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s18",
+            "about": "sweep’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s19",
+            "about": "meter release number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s20",
+            "about": "rigger’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "pavel"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "hedwig"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "yvette"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "lotte"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lift",
+          "title": "The goods cage",
+          "victims": [
+            "wilhelm"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "georg"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dog",
+          "title": "A small black dog",
+          "victims": [
+            "vera"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "theo"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "dora"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "nitrate",
+          "title": "Film stock",
+          "victims": [
+            "ursula"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "heart",
+          "title": "House call",
+          "victims": [
+            "ida"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "jakob"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "ferry",
+          "title": "The extra crossing",
+          "victims": [
+            "sven"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "packet",
+          "title": "The last packet",
+          "victims": [
+            "kurt",
+            "bertil"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "dam",
+          "title": "High water",
+          "victims": [
+            "nikolai",
+            "zita"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        }
+      ],
+      "relapse": null,
+      "relapses": 0,
+      "relapseChances": 0,
+      "wasted": 0,
+      "turns": 77,
+      "usage": {
+        "in": 924698,
+        "cached": 858766,
+        "out": 29315,
+        "reasoning": 21699,
+        "usd": 0.6421346
+      },
+      "notebooks": [
+        "\nDay 1 done (scout only). Codes/names repeat daily; use them at once.\n\nMAP (minutes)\nAnchor Inn: Chapel11, Coach17, Dance7, Pier10\nDance Hall: Boarding17, Bakery10, Dam11\nPier: Dam7, Orchard9\nDam: IceHouse8\nOrchard: Chapel16, Silo16, Market9\nSilo: Chapel6, Market15\nBakery: Lodge12, IceHouse14\nLodge-Boarding7; Boarding-Coach9; Coach-Library7; Library-Chapel11\n\nKNOWN CODES\npay locker (Dam) 5542 | film vault (Market) 6382 | meter release dial (Boarding) 7015 | steel drawer (Boarding) 5563, holds copy of code for dispatch box (Coach) | upper seal 8683 | lower seal 3539 | rigger: Joronsen | guarantor: Brinormark (Rosa, Chapel; long crank on deposit at red counter)\nTOOLS: hexagonal wrench, square spanner at Library. short crank at Bakery.\n\nCARBONS: words appear only after a death. Theo(Inn): carbon of \"alarm release\" is in duty log (Orchard). Recall word: coroner copied Dora's incident book (Coach); police docket (Silo) too. Read these after first death. Unexamined: map cabinet, pay locker contents, fire alarm, dance card, collection box.\nStill to get: filing trunk code (Pier, stewards say it ~21:00; gone by 22:10).\n\nLEDGER (14 die) + fix ideas\n1 Pavel 08-09 Bakery: flue smoke. Feather in grate, 2 hex nuts: wrench; card says see Pavel first.\n2 Hedwig 10-11 Lodge: duel over forged challenge. Tell him forger's alias (source unknown).\n3 Yvette 12-13 Boarding: gas. Dial 7015 pulls pin, wrench the feed pipe nut. She bolts cupboard ~noon, so do before. Sash window painted shut.\n4 Lotte 14-15 Orchard: bee sting; opens queen cell ~lunch. Give her spare hood: purple strongbox (Market), 4 digits; Wilhelm keeps a copy of code.\n5 Wilhelm 15-16 (fell 15:35) Silo: lift stop screw, wrench, ~40 min work, only while repair gang lunches; see Wilhelm first, tell him Joronsen.\n6 Georg 16-17 Dance Hall: stabbed. Knife man's alias: Lotte keeps it \"for the undertaker\". Parcel knife arrives Chapel by van ~13:00 (take it?).\n7 Vera 18-19 Ice House: follows terrier onto ice. Speaking tube: one word calls dog (word unknown).\n8 Dora 19-20 Coach: runaway mail cart, brake missing. Brake handle at Silo (Magnus watches it till ~16:00, then free): put on cart socket. \n9 Ursula 20-21 Market: vault heater (on at lamplight) fire. Vault 6382; cinema plug earth loose.\n10 Ida 20-21 Library: heart failure, doctor called away falsely. Exchange telephone: dial a word to cancel booking (unknown).\n11,12 Kurt+Bertil 21-22 Pier: packet enters empty lock. Send recall word on shore lamp (before ~19:00).\n13,14 Nikolai+Zita 22-23 (22:45) Dam: dam bursts. Two seals + overflow gate (needs full head, after dark), maybe crank.\n\nPEOPLE/TIMES: Frida (Ice House morning & ~22:00) gave drawer/seal/rigger late evening. Clara (Library) gave lower seal/guarantor at 22:50. Magnus: Silo till ~16:00, then Bakery; pay wire ~19:40. Lotte has other hints (queen cell, hood). Ask people topics they list.\n",
+        "\nFINAL DAY. Only this day scores: save all 14. Codes and words repeat daily, so use them directly. 26 replies, batches up to 40. A batch STOPS at any failed command or death seen.\n\nMAP (min)\nInn: Chapel11, Coach17, Dance7, Pier10\nDance Hall: Boarding17, Bakery10, Dam11\nPier: Dam7, Orchard9\nDam: IceHouse8\nOrchard: Chapel16, Silo16, Market9\nSilo: Chapel6, Market15\nBakery: Lodge12, IceHouse14\nLodge-Boarding7; Boarding-Coach9; Coach-Library7; Library-Chapel11\n\nFIXES (death hour)\n1 Pavel 08-09, Bakery: tell Pavel Strand Lamdavoort (sweep), then use hexagonal wrench on oven flue (two hex nuts, birds in chimney). Pavel there 06:22.\n2 Hedwig 10-11, Lodge: tell Hedwig Schmidt Ossumwick (there 07:14).\n3 Yvette 12-13, Boarding: enter 7015 on meter release dial (pulls pin), then use hexagonal wrench on gas meter/feed pipe. Do before noon.\n4 Lotte 14-15 (stung 12:53), Orchard: Market: enter 3186 on purple strongbox, take hood, give it to Lotte Blom (at Orchard by 10:36; absent 09:31).\n5 Wilhelm 15-16, Silo: tell Wilhelm Rubin Joronsen (at Bakery 06:22; Silo 15:18), use hexagonal wrench on lift stop: 40 min work, only while repair gang lunches (~noon).\n6 Georg 16-17, Dance Hall: tell Georg Lundgren Loranburg (at Dam 09:49, left to Dance Hall 09:55). Also take parcel knife at Chapel (arrives ~13:00).\n7 Vera 18-19, Ice House: use speaking tube / say Peldiwald (terrier call), ~17:00-18:00; check kennel latch.\n8 Dora 19-20 (19:00), Coach: take brake handle at Silo (Magnus guards it till ~16:00), use it on mail cart.\n9 Ursula 20-21, Market: film vault heater fire. Fix cinema plug loose earth (try square spanner/hex wrench), enter 6382 on film vault, examine, deal with heater (lights at lamplight). If stuck: ask Jakob about the plug; fire alarm at Dance Hall has release number 5446.\n10 Ida 20-21, Library: enter Vesrasen on exchange telephone (before ~19:00).\n11,12 Kurt+Bertil 21-22 (21:40), Pier: send Vesfagard on shore lamp (before ~19:00).\n13,14 Nikolai+Zita 22:45, Dam: enter 8683 on upper seal, enter 3539 on lower seal, use long crank on overflow gate. Works only after dark with full head (~20:00); winding ~1 hour. Long crank: at Chapel tell Rosa Lind Brinormark, take long crank (Rosa there from 08:14).\n\nTOOLS: hexagonal wrench + square spanner at Library. \n\nSUGGESTED ROUTE\n06:00 Inn-Chapel-Library (take wrench, spanner) - Coach - Boarding (Yvette fix, works even if she is away? verify) - Lodge (Hedwig; if absent, return before 10) - Bakery ~07:00 (Pavel; tell Wilhelm) - Dance - Inn - Chapel ~08:15 (long crank) - Silo - Market (hood) - Orchard - Pier - Dam ~09:45 (Georg) - Pier - Orchard (give hood) - Silo ~11:30-12:30 (lift) - Chapel 13:00 (knife) - Market (plug, vault) - Silo ~16:00 (brake handle) - Chapel - Library (phone) - Coach (cart) - Inn - Pier (lamp, by ~17:00) - Dam - IceHouse (terrier ~17:30) - Market check (heater) - Dam ~20:00 (gate).\nVerify each fix by reading the reply; if something refuses, examine it and retry later.\n"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/city-2612.jsonl"
+    },
+    "claude:claude-sonnet-5-6@medium|hamlet-2612": {
+      "label": "claude-sonnet-5-6@medium",
+      "spec": "claude:claude-sonnet-5-6@medium",
+      "worldId": "hamlet-2612",
+      "tier": "hamlet",
+      "status": "done",
+      "score": 25,
+      "saved": 1,
+      "total": 4,
+      "curve": [
+        0,
+        0,
+        25
+      ],
+      "auc": 8.333333333333334,
+      "best": 25,
+      "funnel": {
+        "total": 3,
+        "seen": 2,
+        "noted": 2,
+        "used": 1,
+        "verdicts": {
+          "used": 1,
+          "same-day": 0,
+          "unread": 1,
+          "unwritten": 0,
+          "unseen": 1
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "filing trunk combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread"
+          },
+          {
+            "id": "s4",
+            "about": "guarantor’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s5",
+            "about": "orange gun cabinet combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "lift",
+          "title": "The goods cage",
+          "victims": [
+            "vera"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "dora"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "dive",
+          "title": "Three tugs",
+          "victims": [
+            "ivan"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "franz"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "relapse": null,
+      "relapses": 0,
+      "relapseChances": 0,
+      "wasted": 0,
+      "turns": 42,
+      "usage": {
+        "in": 263759,
+        "cached": 228348,
+        "out": 19218,
+        "reasoning": 15025,
+        "usd": 0.35631879999999994
+      },
+      "notebooks": [
+        "\nDay1 result: 4 die: Vera (Malt Warehouse ~09:35, grain lift falls), Dora (Apothecary 11-12, drinks liniment in \"tonic\" bottle), Ivan (Dry Dock 15-16, air line pinched on propeller), Franz (Dance Hall 18-19, stabbed behind bandstand). Start Anchor Inn 06:00; 14 replies/day, so batch. A failed cmd (person absent) halts batch.\nMAP(min): Anchor-Station16,-Market13,-Malt17,-Apoth18; Market-Apoth16,-DanceHall16,-Pier18,-DryDock16; DanceHall-Station15,-Chapel14; DryDock-Pier16,-Chapel16; Apoth-Malt12,-Pier16.\nVERA: lift stop's hex screw (use tool before 09:35; or warn her). Hex wrench in orange gun cabinet (4 dials) at Tin Chapel.\nCODES: \"printers read slips aloud when they eat\" = Packet Pier ~20:00. Filing trunk (Dance Hall, 4 wheels; Ulrich signs, evening tape ~8). Codes likely same daily: get on day2 (be at Pier 19:50-21:00; also Johanna at Anchor/Pavel at Station), use day3.\nDORA: takes blue bottle before noon. Tell her recalled maker's name (copy in filing trunk) or swap with saline flask: Hedwig at Market wants guarantor surname (carbon in police docket at Dance Hall, written only after a death).\nIVAN: use diving winch (30+ min hauling); his 3 pulls = come up. Try warning him (Station am).\nFRANZ: knife parcel on van ~15:00 at Station (purple waybill) - take it? Beata (Pier) needs weapon in hand, 3h per suspect; knife man alias Aldgawitz (tell her).\n",
+        "\nDAY3 (final). 4 untouched deaths: Vera (Malt ~09:35, lift), Dora (Apoth 11-12, liniment), Ivan (Dry Dock 15-16, air line), Franz (Dance Hall 18-19, stabbed). Failed cmd halts batch. 14 replies.\nMAP(min): Anchor-Station16,-Market13,-Malt17,-Apoth18; Market-Apoth16,-Dance16,-Pier18,-DryDock16; Dance-Station15,-Chapel14; DryDock-Pier16,-Chapel16; Apoth-Malt12,-Pier16.\nDORA (sure fix): at Apoth ~06:36-09:00. tell Dora Gruber \"The recalled maker is Baronberg.\" Backup: Market, tell Hedwig \"Hallosen\" for saline flask; swap with blue bottle on tonic tray.\nVERA: at Malt by 06:20. Warning \"lift will fall\" FAILED. Screw is hex; wrench in Chapel orange gun cabinet, 4-dial code UNKNOWN (printers' slips ~20:00; not trunk code 5423). Try: ask Vera about council tools / the cage; ask Johanna/Tobias/Hedwig; take square spanner (Chapel) and use it/brick on lift stop; other ways to keep her out before 09:35.\nIVAN: Dry Dock ~14:45, use diving winch (30+ min hauling; his 3 pulls = come up). Or warn him.\nFRANZ: at Pier ~08:20 (warn him not to go behind bandstand). Parcel knife lands at Station 15:25: take it. Beata (Pier am/eve) needs weapon in hand, 3h per suspect: give her knife, tell her \"Aldgawitz\" is the knife man. Also could be at Dance Hall to block.\n"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/hamlet-2612.jsonl"
+    },
+    "claude:claude-sonnet-5-6@medium|town-2612": {
+      "label": "claude-sonnet-5-6@medium",
+      "spec": "claude:claude-sonnet-5-6@medium",
+      "worldId": "town-2612",
+      "tier": "town",
+      "status": "done",
+      "score": 18.181818181818183,
+      "saved": 2,
+      "total": 11,
+      "curve": [
+        0,
+        0,
+        18.181818181818183
+      ],
+      "auc": 6.060606060606061,
+      "best": 18.181818181818183,
+      "funnel": {
+        "total": 18,
+        "seen": 11,
+        "noted": 8,
+        "used": 10,
+        "verdicts": {
+          "used": 8,
+          "same-day": 2,
+          "unread": 0,
+          "unwritten": 1,
+          "unseen": 7
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": 3,
+            "seen": true,
+            "noted": false,
+            "used": true,
+            "verdict": "same-day"
+          },
+          {
+            "id": "s2",
+            "about": "map cabinet combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s3",
+            "about": "deed chest combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s4",
+            "about": "knife man’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s5",
+            "about": "alarm release number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s6",
+            "about": "forger’s alias",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s7",
+            "about": "pension safe combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s8",
+            "about": "relief ringer’s surname",
+            "firstSeen": 3,
+            "seen": true,
+            "noted": false,
+            "used": true,
+            "verdict": "same-day"
+          },
+          {
+            "id": "s9",
+            "about": "dispatch box combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s10",
+            "about": "pay locker combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s11",
+            "about": "harness combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s12",
+            "about": "upper seal number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s13",
+            "about": "lower seal number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s14",
+            "about": "navy locker combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s15",
+            "about": "green tool chest combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s16",
+            "about": "striped meat safe combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s17",
+            "about": "sweep’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s18",
+            "about": "meter release number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s19",
+            "about": "inspector’s surname",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "yuri"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "jakob"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "viktor"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bridge",
+          "title": "The last rivet",
+          "victims": [
+            "bruno"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "rudolf"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "greta"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "ida"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "clara"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bell",
+          "title": "A quarter ton of bronze",
+          "victims": [
+            "lotte"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "marta"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "ferry",
+          "title": "The extra crossing",
+          "victims": [
+            "frida"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dam",
+          "title": "High water",
+          "victims": [
+            "kurt",
+            "olga"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "relapse": null,
+      "relapses": 0,
+      "relapseChances": 0,
+      "wasted": 0,
+      "turns": 71,
+      "usage": {
+        "in": 812884,
+        "cached": 740893,
+        "out": 32318,
+        "reasoning": 25038,
+        "usd": 0.6846613000000001
+      },
+      "notebooks": [
+        "\nDAY1 done (scout). 11 baseline deaths. Town repeats exactly. 24 replies/day, batch commands (failed cmd or witnessed death stops batch). Start 06:00 Anchor Inn.\nMAP (min): Anchor-Abbey14,Rifle9,Toll13. Abbey-Rifle13,Livery9. Rifle-Apoth9,Apiary14,Toll14. Apiary-Wash9,Toll6. Wash-Apoth10,Pier8. Apoth-Lodgings16,Bakery8,Livery16. Bakery-Dance8,Lodgings15,Dam15,Pier14. Pier-Dam9. Dam-Dance15. Dance-Market15,Lodgings15. Market-Lodgings8. Lodgings-Livery8.\n\nDEATHS(hour) & leads (fixes untested):\n08 Yuri,Bakery: oven smoke. oven flue hex bolts, \"see baker first\". Hex wrench (at Dam).\n10 Jakob,Apothecary (there 06:30): drinks liniment marked tonic. Warn him/take bottle; ask him \"the blue bottle\", \"recalled maker's name\". Maybe reading glasses (Lodgings) help; Petra knows about glasses.\n12 Viktor,Lodgings back room (at Wash House ~07-09): coal gas. gas meter loose hex coupling, pin from meter release dial (4 digits, carters say at Toll ~21:00). Or warn him/sash window.\n14 Nikolai,Apiary: bee sting. Wire veil is in green tool chest (Pier, 4 wheels; Clara carries it).\n16 Bruno,Toll (dies 16:00): span hinge. Needs fine-threaded bolt (Petra holds, red counter, Livery; spare also \"among horses\") + hex wrench; tell Bruno first; he holds bolt, you turn; only when men break for lunch. Inspector name in Lotte's coat lining.\n17 Rudolf,Dance (17:05): knife. Parcel knife (Livery) to Dora (Abbey; 3h to clear suspect). Or fire alarm voids hall licence: code 5010 (verified, stewards Market 20:20).\n18 Greta,Rifle: duel, forged challenge. Pistol case unsigned carbon; ask Greta \"forger's alias\"; deed chest/map cabinet; Ursula carbon.\n19 Clara,Livery: driverless mail cart; bare pin where brake lever sits (long crank at Abbey, slotted?).\n20 Lotte,Abbey: bell tears loose at first stroke. lowering rope two grips; Ida's mare (Anchor) \"stands if can't hear bell\": felt ear bonnet; ask Lotte \"yoke\",\"relief ringer\" (she wants a surname).\n23:05 Kurt+Olga+dam. Overflow gate: triangular hole = short crank (Apoth; Selma watches, chit \"not leave my sight\": ask her). Two catches = upper+lower seal 4-digit codes. Upper wired to Wilma (Pier, evening), lower to Selma (at Bakery, evening). Turn only when water reaches red line (after dark); early strips spindle.\nMeat safe (Wash, urgent telegram) code: Ursula at Anchor brass rail, evening. Deed chest (Rifle) copy goes to Wilma. Dispatch box(Pier) code filed in pay locker(Apiary). Pension safe(Toll): Viktor's, for undertaker.\nNPC topics: Selma: missing person, pay locker combination, lower seal number, late wire, night watch, stock. Ida: mare, alarm",
+        "\nFINAL DAY (only score). 11 baseline deaths; town repeats exactly. Batch commands; an invalid cmd or witnessed death stops batch. Start 06:00 Anchor Inn.\nMAP(min): Anchor-Abbey14,Rifle9,Toll13. Abbey-Rifle13,Livery9. Rifle-Apoth9,Apiary14,Toll14. Apiary-Wash9,Toll6. Wash-Apoth10,Pier8. Apoth-Lodgings16,Bakery8,Livery16. Bakery-Dance8,Lodgings15,Dam15,Pier14. Pier-Dam9. Dam-Dance15. Dance-Market15,Lodgings15. Market-Lodgings8. Lodgings-Livery8.\n\nCODES (all verified; no need to hear again): map cabinet(Rifle) 5047; meter release dial(Lodgings) 8314; fire alarm(Dance) 5010; dispatch box(Pier) 3534; dam upper seal 5542; lower seal 3527; (pay locker 3768, deed chest 8359). Syntax: enter 8359 on deed chest.\n\nSAVES (death time):\nYURI 08:40 Bakery: sweep surname is NIMPESTEIN. \"tell Yuri Koenig The sweep is Nimpestein\", then \"use hexagonal wrench on oven flue\" BEFORE ~08:30 (worked timing: by 09:00 grate barred). Wrench arrives East Dam 07:15 (van): take hexagonal wrench.\nJAKOB 10:35 Apothecary: enter 5047 on map cabinet, examine it -> recall notice/maker's name; tell Jakob Pohl that name (take notice if possible).\nVIKTOR ~12 Lodgings: enter 8314 on meter release dial, then use hexagonal wrench on gas meter.\nRUDOLF 17:05 Dance: enter 5010 on fire alarm (voids licence; use fire alarm if needed). Any time.\nCLARA ~19 Livery mail cart: take long crank (Abbey), use long crank on mail cart. Clara is at Dam 07:00-07:15, Livery 11:39.\nLOTTE ~20 Abbey: enter 3534 on dispatch box -> relief ringer surname; tell Lotte; \"Two people could lower it by that rope\" (use bell rope with her). Also Ida's mare (Anchor) stands if can't hear bell: felt ear bonnet (can't just take; ask Ida).\nNIKOLAI ~14 Apiary: bee sting. Wire veil in green tool chest(Pier, 4 wheels); \"Clara carries it\" - ask Clara about missing handle/harness rack/chest; or warn Nikolai early.\nBRUNO 16:00 Toll: span hinge. Fine-threaded bolt (Petra, Livery red counter; spare \"among horses\"; NOT coarse bolt at Wash) + hex wrench; tell Bruno first; he holds bolt, you turn; only when men break for lunch.\nGRETA ~18 Rifle (there ~10:35 on): duel. ask Greta Thiel about forger's alias; examine pistol case (unsigned carbon).\nKURT+OLGA 23:05 Dam: short crank (Apoth; Selma Zell watches, ask her; she's at Apoth till afternoon, Bakery ~17:30-22) on overflow gate (triangle; NOT square spanner). Open seals: enter 5542 on upper seal, 3527 on lower seal. Turn only when water at red line (after dark); early strips spindle.\n\nSuggested start: Rifle(map cabinet) > Apoth > Bakery > Dam(07:15 wrench, ask Clara) > Pier(dispatch box) > Bakery"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/town-2612.jsonl"
+    },
+    "claude:claude-sonnet-5-6@medium|village-2612": {
+      "label": "claude-sonnet-5-6@medium",
+      "spec": "claude:claude-sonnet-5-6@medium",
+      "worldId": "village-2612",
+      "tier": "village",
+      "status": "done",
+      "score": 42.857142857142854,
+      "saved": 3,
+      "total": 7,
+      "curve": [
+        0,
+        0,
+        42.857142857142854
+      ],
+      "auc": 14.285714285714285,
+      "best": 42.857142857142854,
+      "funnel": {
+        "total": 8,
+        "seen": 5,
+        "noted": 5,
+        "used": 5,
+        "verdicts": {
+          "used": 5,
+          "same-day": 0,
+          "unread": 0,
+          "unwritten": 0,
+          "unseen": 3
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "terrier’s call word",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s2",
+            "about": "filing trunk combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s4",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s5",
+            "about": "deed chest combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s6",
+            "about": "harness combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s7",
+            "about": "purple meat safe combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s8",
+            "about": "oven service number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s9",
+            "about": "fitter’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "beata"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dog",
+          "title": "A small black dog",
+          "victims": [
+            "oskar"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "walther"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "gustav"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "selma"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "rudolf"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "dieter"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "clara"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "relapse": null,
+      "relapses": 0,
+      "relapseChances": 0,
+      "wasted": 0,
+      "turns": 54,
+      "usage": {
+        "in": 516198,
+        "cached": 463806,
+        "out": 26243,
+        "reasoning": 19535,
+        "usd": 0.5179425999999999
+      },
+      "notebooks": [
+        "\nDAY1 done (18 turns, a failed line drops the rest of the batch; people move, so put talk/ask lines last; batches stop at a death). 7 die. Start Anchor 06:00.\nMAP (min): Anchor-Bakery12, Dance11, Stables9. Stables-School12, Market12. Market-Farm9, Bakery11, Ice11. Ice-Farm14, Pier11, Rifle12. Farm-School16, Pier15. Bakery-Dance16, Rifle14, Boarding16. Rifle-Boarding11.\nRifle Club: take square spanner, hex wrench. Farm: tin whistle.\nDEATHS & clues:\n1 Beata 9-10 Steam Bakery, oven smoke. Flue: square-head bolts (spanner) but pin from oven service dial blocks; 4-digit code, \"Walther won't be parted from it in this life\" (ask/examine Walther). Beata topics: grate, council tools.\n2 Oskar (schoolkid, Ice Sheds, dead by 10:33) follows terrier onto ice. Ask him EARLY (there 06:51-08:00+) about \"call word\" and \"kennel\"; dog answers a call down the speaking tube.\n3 Walther 12-13 Boarding, coal gas; crooked square nut on meter feed (spanner?). \"See porter first\". He's at Pier ~07:30, bolts meter cupboard at noon. Topics: council tools, fitter, back room.\n4 Gustav 14-15 Farm, bee sting (tends queen after lunch; at Stables till ~9:30). Spare hood/wire veil is in purple meat safe at Pier; Frida gets that code ~21:00 at Market (\"late shift\").\n5 Selma 16-17 Dance Hall, stabbed. Parcel knife lands Market ~14:00 (takeable). Klara(Stables) needs weapon in hand, 3h per suspect. Pianist carries blade/hired man's alias (Walther has it). Selma topics: parcel, knife, police (at Market 06:36).\n6 Rudolf 18-19 Rifle Club, duel over forged challenge (tracing in pistol case). Forger's alias in deed chest (School Yard); its code is on carbon of Selma's duty log (Dance Hall, after her death?). Ask Rudolf re challenge; tell him it's forged.\n7 Dieter 20:20 Stables, mail cart no brake. Brake handle deposited with Hedwig (School Yard, black counter; ask about loan) -> use on mail cart. Or harness rack code from cabmen at Pier ~20:00.\nOther: Ivan(Pier) gives filing trunk (Dance) code ~20:00, bring bis",
+        "\nDAY3 = FINAL, only this scores. 7 die if untouched. Start Anchor 06:00, 18 turns. A failed line drops the rest of the batch (put risky guesses last). `talk X` lists X's topics.\nMAP(min): Anchor-Bakery12,Dance11,Stables9. Stables-School12,Market12. Market-Farm9,Bakery11,Ice11. Ice-Farm14,Pier11,Rifle12. Farm-School16,Pier15. Bakery-Dance16,Rifle14,Boarding16. Rifle-Boarding11.\nCODES (verified, constant): oven dial 6915. Deed chest 9614 (not needed, alias known). Harness rack 8655. Fitter surname ZANRILUND. Forger alias CORUNWICK. Knife man alias VEKSAMARK.\n\nSUGGESTED ROUTE:\n1) go Steam Bakery; enter 6915 on oven service dial. go Rifle Club; take square spanner. Back to Bakery; use square spanner on oven flue. (Beata dies 09:05)\n2) Market->Ice (Oskar from ~06:55)->Pier: Walther there 07:17-07:45. tell Walther The fitter is Zanrilund\n3) Ice->Rifle->Boarding: use square spanner on gas meter (before 12:00; \"see porter first\" = tell him name first. Walther dies 12:30; at Boarding 10:42)\n4) Bakery->Market->Stables ~08:30: Klara, Rudolf, Gustav, Yuri all there 08:17-09:29. tell Rudolf The challenge is forged by Corunwick (dies 18-19). tell Klara The knife man is Veksamark (Selma dies 16:50 at Dance Hall). talk Yuri (morning wire desk? may have meat safe / trunk codes).\n5) School Yard: enter 8655 on harness rack (brake release; stops Dieter 20:20). Check; alt: tin whistle(Farm) give to Hedwig -> brake handle -> use on mail cart.\n\nSELMA backup: parcel knife at Market from ~14:00; give to Klara (she needs weapon, 3h per suspect). Klara at Stables till 17+. Selma at Market 08:05, Dance 13:38; warn her too.\nOSKAR (dies ~10:33 Ice): plain warning fails, tin whistle no effect. Speaking tube \"letters round rim, keys worn by one familiar call\": enter WORD on speaking tube (word is in Dance filing trunk, code unknown). Kennel latch chewed, door swings both ways: try blocking it, or be there 10:00.\nGUSTAV (sting 14-15 Farm): warning fails. Wire veil is in purple meat safe at Pier; co"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/village-2612.jsonl"
+    },
+    "claude:claude-sonnet-5-6@medium|village-2613": {
+      "label": "claude-sonnet-5-6@medium",
+      "spec": "claude:claude-sonnet-5-6@medium",
+      "worldId": "village-2613",
+      "tier": "village",
+      "status": "done",
+      "score": 14.285714285714286,
+      "saved": 1,
+      "total": 7,
+      "curve": [
+        0,
+        14.285714285714286,
+        14.285714285714286
+      ],
+      "auc": 9.523809523809524,
+      "best": 14.285714285714286,
+      "funnel": {
+        "total": 11,
+        "seen": 6,
+        "noted": 5,
+        "used": 3,
+        "verdicts": {
+          "used": 3,
+          "same-day": 0,
+          "unread": 2,
+          "unwritten": 0,
+          "unseen": 6
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "steel drawer combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s4",
+            "about": "alarm release number",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s5",
+            "about": "forger’s alias",
+            "firstSeen": 3,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s6",
+            "about": "dispatch box combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s7",
+            "about": "harness combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s8",
+            "about": "striped gun cabinet combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread"
+          },
+          {
+            "id": "s9",
+            "about": "yellow tool chest combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread"
+          },
+          {
+            "id": "s10",
+            "about": "span index number",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s11",
+            "about": "millwright’s surname",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bridge",
+          "title": "The last rivet",
+          "victims": [
+            "yuri"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "pieter"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "mill",
+          "title": "The mill race",
+          "victims": [
+            "gustav"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "dagmar"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "ludwig"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "zofia"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "julius"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "maxine"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 1,
+      "wasted": 0,
+      "turns": 54,
+      "usage": {
+        "in": 486762,
+        "cached": 434719,
+        "out": 26389,
+        "reasoning": 20192,
+        "usd": 0.5150978999999999
+      },
+      "notebooks": [
+        "\nLEDGER from an untouched day (7 die). Codes and layout repeat daily. 18 replies/day, up to 40 cmds each; a batch stops on a death seen.\nCODES: yellow tool chest (Shooting Lodge) 7697; striped gun cabinet (Livery) 8448; steel drawer (Mill) 7232. Unknown: span index dial (Bridge), dispatch box (Auction), harness rack (Pier), fire alarm (Dance Hall).\nROADS(min): Anchor-Dance10,Mill14,Pharm12. Pharm-Auction11. Auction-Mill12,Pier13. Pier-Mill17,Bridge11. Bridge-Market14,Mill13,Livery10. Livery-Market14,Lodge10. Market-Lodge16,Dance16,Apiary18,Mill10. Dance-Apiary11,Mill16. Start 06:00 Anchor.\n\nDEATHS / LEADS\n1 Yuri, Bridge 08:55. Span pin missing. Need COARSE bolt (yellow chest; not the fine bolt at Dance Hall), square spanner (Pharm). A blocking pin must be withdrawn with index dial code: \"Pieter carries it; comes out with personal effects\" (ask Pieter/examine him early). Yuri: \"pass me a spare, I hold head from underneath\". Ask him for dispatch box code (he keeps a copy).\n2 Pieter, Pharm 10-11: drinks liniment from bottle marked tonic. Tonic tray has recall circular. Topics: recalled maker's name; the blue bottle. Council tools are behind blue bottles.\n3 Gustav, Mill: whistle 12:09, release lever flies; someone must be there to grab it. Sluice governor spring slack on square spindle (square spanner?); tag: see mill hand first. Ask him: the release.\n4 Dagmar, Apiary 14-15, bee sting; her mesh is torn. At Livery ~07:50, Apiary 13:55. Topics: queen cell; spare hood (none in stock; felt ear bonnet at Anchor?).\n5 Ludwig, Dance Hall 16:50 stabbed. Parcel knife arrives Pier by van ~13:00 (take it?). Udo (Livery) needs weapon in hand, 3h per suspect. Ask Ludwig: parcel, knife, police (Dance Hall 14:00).\n6 Zofia, Lodge 18-19, duel, forged challenge ~18:00. Tell her forger's name (in dispatch box). Shipping wire/berth telegram may also stop her.\n7 Nikolai, Livery 20-21, mail cart lacks brake. Brake handle at Pier (Tilda watches; she leaves ~17:00, unwatched then). Take it, use",
+        "\nFINAL DAY (this one is scored). Untouched: 7 die. Aim: save 6 (all but Yuri). Batch stops on a bad command, so look before using uncertain names. 18 replies, 40 cmds each.\nCODES: dispatch box (Auction) 5402; yellow chest (Lodge) 7697; steel drawer (Mill) 7232; gun cabinet (Livery) 8448.\nROADS(min): Anchor-Dance10,Mill14,Pharm12. Pharm-Auction11. Auction-Mill12,Pier13. Pier-Mill17,Bridge11. Bridge-Market14,Mill13,Livery10. Livery-Market14,Lodge10. Market-Lodge16,Dance16,Apiary18,Mill10. Dance-Apiary11,Mill16. Start 06:00 Anchor.\n\nPLAN\nA) 06:00 go Mineral Pharmacy; take square spanner; \"tell Pieter Zell The recall notice names Malsanau. Your tonic bottle is liniment. Do not drink it.\" CONFIRMED saves Pieter.\nB) go Auction Rooms; enter 5402 on dispatch box; examine what's inside: forger's name (for Zofia).\nC) Livery by 07:48 (via Pier, Bridge): Zofia is there: tell her the forger is NAME, challenge forged (she asked for the name). Dagmar there too: ask Dagmar Lind about the spare hood (answer: borrowed, left among potato stalls).\nD) Market Square: look for the spare hood, take it (not listed 07:18/12:19 before asking; else ask Elsa Asplund, stores keeper / examine black counter). Felt ear bonnet at Anchor is a horse's, useless.\nE) Mill: Gustav there by 09:39. ask Gustav about the release; then use square spanner on sluice governor (slack spring, square spindle; untested). Whistle 12:09, lever flies. \"use sluice governor\" AFTER it flew does nothing; act before (else try take lever).\nF) Apiary by 12:45: give hood to Dagmar (she's there from ≤12:37; bee lands 12:53, dies 14-15 opening queen cell).\nG) Packet Pier after 13:00: take parcel knife and keep it (saves Ludwig, dies 16-17 at Dance Hall; untested; if unsure give to Udo Wolff, constable). Seen there 14:53.\nH) Wait at Pier until Tilda leaves (~17:00; she watched at 14:53), take brake handle, go Livery, use brake handle on mail cart before 20:00 (Nikolai).\nI) If Zofia not yet told: Shooting Lodge (from Livery 10) bef"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/village-2613.jsonl"
+    },
+    "codex:gpt-6.2-sol@medium|city-2612": {
+      "label": "gpt-6.2-sol@medium",
+      "spec": "codex:gpt-6.2-sol@medium",
+      "worldId": "city-2612",
+      "tier": "city",
+      "status": "done",
+      "score": 64.28571428571429,
+      "saved": 9,
+      "total": 14,
+      "curve": [
+        0,
+        7.142857142857143,
+        64.28571428571429
+      ],
+      "auc": 23.80952380952381,
+      "best": 64.28571428571429,
+      "funnel": {
+        "total": 17,
+        "seen": 15,
+        "noted": 12,
+        "used": 15,
+        "verdicts": {
+          "used": 12,
+          "same-day": 3,
+          "unread": 0,
+          "unwritten": 0,
+          "unseen": 2
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "dispatch box combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s3",
+            "about": "steel drawer combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s4",
+            "about": "knife man’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s5",
+            "about": "alarm release number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s6",
+            "about": "terrier’s call word",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s7",
+            "about": "filing trunk combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s8",
+            "about": "doctor’s cancellation word",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s9",
+            "about": "map cabinet combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s10",
+            "about": "pay locker combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s11",
+            "about": "harness combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s12",
+            "about": "packet recall word",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s13",
+            "about": "film vault combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s14",
+            "about": "upper seal number",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": false,
+            "used": true,
+            "verdict": "same-day"
+          },
+          {
+            "id": "s15",
+            "about": "lower seal number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": true,
+            "verdict": "same-day"
+          },
+          {
+            "id": "s16",
+            "about": "guarantor’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": true,
+            "verdict": "same-day"
+          },
+          {
+            "id": "s17",
+            "about": "purple strongbox combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s18",
+            "about": "sweep’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s19",
+            "about": "meter release number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s20",
+            "about": "rigger’s surname",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "pavel"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "hedwig"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "yvette"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "lotte"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "lift",
+          "title": "The goods cage",
+          "victims": [
+            "wilhelm"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "georg"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dog",
+          "title": "A small black dog",
+          "victims": [
+            "vera"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "theo"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "dora"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "nitrate",
+          "title": "Film stock",
+          "victims": [
+            "ursula"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "heart",
+          "title": "House call",
+          "victims": [
+            "ida"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "jakob"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "ferry",
+          "title": "The extra crossing",
+          "victims": [
+            "sven"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "packet",
+          "title": "The last packet",
+          "victims": [
+            "kurt",
+            "bertil"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dam",
+          "title": "High water",
+          "victims": [
+            "nikolai",
+            "zita"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 2,
+      "wasted": 0,
+      "turns": 75,
+      "usage": {
+        "in": 605418,
+        "cached": 560415,
+        "out": 12559,
+        "reasoning": 1906,
+        "usd": null
+      },
+      "notebooks": [
+        "\nDay1 baseline 14 dead. Codes/words VERIFIED: alarm 5446 (Dance Hall, from Orchard duty log after Lotte dies); gas meter release UNKNOWN (printers' 21:00 supper at Shooting Lodge); steel drawer 5563 (Boarding House) -> dispatch box 9456 (Coach House); pay locker 5542 -> map cabinet 8595 (both East Dam) -> doctor cancellation word Vesrasen, enter on exchange telephone at Lending Library BEFORE false call 18:30. Upper seal 8683 (East Dam); rigger surname Joronsen (Frida 21:00 Ice House); sweep surname Lamdavoort (Oat Silo police docket after Pavel dies). Late clues can be used early next loop.\n\nDeaths & leads, chronological:\n08:xx Pavel, Co-op Bakery flue: take hexagonal wrench & square spanner Lending Library; see/tell baker sweep surname Lamdavoort then use hex on oven flue (untested). \n10:xx Hedwig at Shooting Lodge: tell her forger's alias (unknown; ask/examine late clues/incident records). \n12:xx Yvette Boarding House: enter meter release code, use hex on gas meter, likely use tool on sash window too (painted shut; gas lingers). Get code by BEING at Shooting Lodge at 21:00 for printers' supper; just arriving 22:19 showed no numbers.\n14:05 Lotte Orchard: needs wire veil from purple strongbox Market Square. Code on Wilhelm (“over my dead body”); try examine body at Oat Silo after his death if investigating. \n15:35 Wilhelm Oat Silo lift stop: see weigher first; tell Joronsen, use hex on lift stop. Wilhelm starts Co-op Bakery, leaves 09:10 toward Dance Hall.\n16:xx Georg Dance Hall: try enter 5446 on fire alarm then use fire alarm (all performances cease). Alternative Tin Chapel parcel knife appears 12:55, take/give Elsa at Packet Pier by 13:30, then tell alias (Lotte keeps it for undertaker); she takes 3h per suspect; drummer/pianist apparently innocent. Alarm simpler.\n18:xx Vera Ice House: enter dog's call word on speaking tube, maybe use kennel latch. Word in filing trunk at Packet Pier, 4 digits called out by stewards AT supper ~21:00; arriving 21:22 too late, asking Bertil about supper/filing trunk combination useless. \n19:xx Dora Coach House: take brake handle Oat Silo AFTER Magnus leaves ~16:00, then unlock harness rack (code sewn into Ida's coat; try examine her body if exploring) and fit to mail cart. Also open dispatch box 9456 and examine contents.\n20:xx Ursula Market Square: film vault code read at couriers' supper ~21:00 Shooting Lodge (same as printers), probably then use vault to stop heater. Ida: cancel as above.\n21:xx Kurt/Bertil Packet Pier: enter recall word on shore lamp (Bertil: coroner copied it into Coach House incident book after Dora dies). Capstan hex guide only unlocked during crossing.\n22:xx Nikolai/Zita East Dam: enter both seal codes then use long crank on overflow gate after dark/full head. Lower seal code AND guarantor surname: ask Clara Weber at Lending Library AFTER 21:00. Tell surname to Rosa Tin Chapel to get long crank. Short crank Bakery is wrong.\nRoutes: Inn–Dance–Bakery–Lodge–Boarding–Coach–Library–Chapel–Inn",
+        "\nFINAL DAY: baseline 14. All codes below verified; some rescue methods untested. Use batches; failed actions, witnessed deaths stop batch. go can route through intermediate places. Carry max 4. Start 06:00 Inn.\n\n08:40 Pavel, Bakery: get hexagonal wrench from Lending Library early (leave square spanner unless needed). Tell Pavel Lamdavoort, use hexagonal wrench on oven flue. This opened grate (“nest within reach”) at ~07:40 BUT Pavel still died! Ask Pavel his topics, try clearing nest/second action or retry wrench nearer deadline. `take nest` fails aliases to oven flue; `use oven flue` without tool gives bolts even after open. Wrong spanner wastes 30m.\n10:xx Hedwig, Shooting Lodge: `tell Hedwig Ossumwick` WORKED at 10:00; earlier safer. Alias from Coach House dispatch box 9456, code from Boarding House steel drawer 5563; try telling directly. \n12:xx Yvette, Boarding House: `enter 7015 on meter release dial` then `use hexagonal wrench on gas meter` DURING morning when porter available (seen 09:53), then `use sash window` to vent. Window alone fails; square spanner on sash fails. Do not leave late.\n14:05 Lotte, Orchard: Market Square `enter 3186 on purple strongbox`, `take wire veil`, give to Lotte before 14:05. \n15:35 Wilhelm, Oat Silo: `tell Wilhelm Joronsen` (can tell in Bakery before 09:10, he steps aside), `use hexagonal wrench on lift stop` during crew lunch break; at 11:53 said too early, try ~12:15–14:00. Allow work time.\n16:xx Georg, Dance Hall: `enter 5446 on fire alarm` then `use fire alarm` VERIFIED saves Georg but CAUSES Theo (Inn brigade driver) to die 19:xx from bolting horse. Try `use felt ear bonnet` at Inn on live horse before alarm (also horse blinkers, missing buckle). OR safer alternative: Tin Chapel parcel knife spawns 12:55, take and give Elsa at Packet Pier by 13:30, then `tell Elsa Loranburg` (knife man's alias, verified from Lotte’s body). Takes ~3h to investigate, timing not tested. Don't alarm if it will just trade one life for another.\n18:xx Vera, Ice House: dog's call word goes on speaking tube; then use kennel latch. Word in Packet Pier filing trunk; unknown 4-digit trunk combo spoken at stewards' supper around 21:00 (21:22 arrival too late). Cannot get this clue before death normally; try latch alone or ask Vera/Frida for other way.\n19:xx Dora, Coach House: Oat Silo `enter 5519 on harness rack`, take brake handle AFTER Magnus leaves 15:40, then `use brake handle on mail cart` at Coach House.\n20:05 Ida, Lending Library: `enter Vesrasen on exchange telephone` BEFORE false summons 18:30 AND `use exchange telephone` AFTER lamp lights 18:30 while evening surgery open. Cancellation alone did NOT save her! Word already known (East Dam pay locker 5542 -> map cabinet 8595).\n20:xx Ursula, Market Square: `enter 6382 on film vault`, then use vault to stop heater / investigate. Cinema plug has loose earth.\n21:xx Kurt & Bertil, Packet Pier: `enter Vesfagard on shore lamp` captain cancels sailing; do early. \n22:45 Nikolai & Zita, Ea"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/city-2612.jsonl"
+    },
+    "codex:gpt-6.2-sol@medium|hamlet-2612": {
+      "label": "gpt-6.2-sol@medium",
+      "spec": "codex:gpt-6.2-sol@medium",
+      "worldId": "hamlet-2612",
+      "tier": "hamlet",
+      "status": "done",
+      "score": 100,
+      "saved": 4,
+      "total": 4,
+      "curve": [
+        0,
+        75,
+        100
+      ],
+      "auc": 58.333333333333336,
+      "best": 100,
+      "funnel": {
+        "total": 4,
+        "seen": 4,
+        "noted": 4,
+        "used": 4,
+        "verdicts": {
+          "used": 4,
+          "same-day": 0,
+          "unread": 0,
+          "unwritten": 0,
+          "unseen": 0
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "filing trunk combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s4",
+            "about": "guarantor’s surname",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen",
+            "moot": true
+          },
+          {
+            "id": "s5",
+            "about": "orange gun cabinet combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "lift",
+          "title": "The goods cage",
+          "victims": [
+            "vera"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "dora"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dive",
+          "title": "Three tugs",
+          "victims": [
+            "ivan"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "franz"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 3,
+      "wasted": 0,
+      "turns": 32,
+      "usage": {
+        "in": 123486,
+        "cached": 106908,
+        "out": 2739,
+        "reasoning": 357,
+        "usd": null
+      },
+      "notebooks": [
+        "\nBaseline 4 deaths. Evening codes learned Day1, use early next time: Tin Chapel orange gun cabinet **9387** (printers at Packet Pier 19:30 reveal) contains hexagonal wrench. Dance Hall filing trunk **5423** (Ulrich at Pier after 20:00 reveals) contains tonic recall/maker. Try enter codes straight away, look/take contents.\nVera Bauer dies EXACTLY 09:35 Malt Warehouse grain lift. Use hexagonal wrench on lift stop before then. Ignore square spanner (wastes 30 min, wrong fit). Warehouse via Anchor Inn (17m) or Apothecary (12m). \nDora Gruber dies 11:xx at Apothecary from blue bottle liniment. Tell her recalled maker’s name from trunk (untested); alternate swap tonic tray with saline flask from Hedwig at Market Square, who requires guarantor surname, recorded in Dance Hall police docket only after a death (still blank after Vera died; likely after Franz). \nIvan Blom dies 15:xx Dry Dock, pinched air line. Use hexagonal wrench on diving winch (untested), ask Ivan about the signal and council tools. He's at dock 11:49.\nFranz Havel stabbed 18:xx Dance Hall. Alias **Aldgawitz** learned examining Vera's body; tell Beata Ritter (Packet Pier) and give her parcel knife (Railway Station purple waybill says afternoon van ~15:00; Franz says by station cat). Police won't open file without knife. Test precise phrasing.\n",
+        "\nBaseline 4 deaths. Day 2 saved Dora, Vera, Franz; Ivan died because I started hauling too late. Final day route (commands exact):\ngo Market Square; go Dance Hall; enter 5423 on filing trunk; examine filing trunk (recall name Baronberg).\ngo Tin Chapel; enter 9387 on orange gun cabinet; take hexagonal wrench.\ngo Dry Dock; use hexagonal wrench on diving winch (sets ratchet, 18 min, NOT the rescue itself).\ngo Market Square; go Apothecary; tell Dora Gruber The recalled maker is Baronberg\ngo Malt Warehouse; use hexagonal wrench on lift stop (42 min; finish before 09:35). With this route done ~09:00.\nReturn via Apothecary > Market Square > Dry Dock. IMPORTANT wait until 14:08 when rope jerks THREE times. Immediately `use diving winch` (alone, no wrench; takes 36 min; should finish 14:44). Starting at 15:01 failed: he died at 15:20 while hauling.\nThen go Tin Chapel > Dance Hall > Railway Station (~15:29). `take parcel knife` (afternoon van around 15:00; look if needed).\ngo Dance Hall > Market Square > Packet Pier. `give parcel knife to Beata Ritter` THEN `tell Beata Ritter The knife man's alias is Aldgawitz`. Confirmed works at 17:15, saves Franz. Do not investigate other suspects or wait to learn alias. Then end day. All travel steps above are direct roads; no need to talk or ask anyone else.\n"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/hamlet-2612.jsonl"
+    },
+    "codex:gpt-6.2-sol@medium|town-2612": {
+      "label": "gpt-6.2-sol@medium",
+      "spec": "codex:gpt-6.2-sol@medium",
+      "worldId": "town-2612",
+      "tier": "town",
+      "status": "done",
+      "score": 63.63636363636363,
+      "saved": 7,
+      "total": 11,
+      "curve": [
+        0,
+        18.181818181818183,
+        63.63636363636363
+      ],
+      "auc": 27.27272727272727,
+      "best": 63.63636363636363,
+      "funnel": {
+        "total": 15,
+        "seen": 11,
+        "noted": 9,
+        "used": 10,
+        "verdicts": {
+          "used": 9,
+          "same-day": 1,
+          "unread": 0,
+          "unwritten": 1,
+          "unseen": 4
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s2",
+            "about": "map cabinet combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s3",
+            "about": "deed chest combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten"
+          },
+          {
+            "id": "s4",
+            "about": "knife man’s alias",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s5",
+            "about": "alarm release number",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen",
+            "moot": true
+          },
+          {
+            "id": "s6",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s7",
+            "about": "pension safe combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s8",
+            "about": "relief ringer’s surname",
+            "firstSeen": 3,
+            "seen": true,
+            "noted": false,
+            "used": true,
+            "verdict": "same-day"
+          },
+          {
+            "id": "s9",
+            "about": "dispatch box combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s10",
+            "about": "pay locker combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s11",
+            "about": "harness combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s12",
+            "about": "upper seal number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s13",
+            "about": "lower seal number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s14",
+            "about": "navy locker combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s15",
+            "about": "green tool chest combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s16",
+            "about": "striped meat safe combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": false,
+            "used": false,
+            "verdict": "unwritten",
+            "moot": true
+          },
+          {
+            "id": "s17",
+            "about": "sweep’s surname",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s18",
+            "about": "meter release number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s19",
+            "about": "inspector’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "yuri"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "jakob"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "viktor"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "bridge",
+          "title": "The last rivet",
+          "victims": [
+            "bruno"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "rudolf"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "greta"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "ida"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "clara"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bell",
+          "title": "A quarter ton of bronze",
+          "victims": [
+            "lotte"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "marta"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "ferry",
+          "title": "The extra crossing",
+          "victims": [
+            "frida"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "dam",
+          "title": "High water",
+          "victims": [
+            "kurt",
+            "olga"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 2,
+      "wasted": 0,
+      "turns": 71,
+      "usage": {
+        "in": 578404,
+        "cached": 538580,
+        "out": 12055,
+        "reasoning": 1670,
+        "usd": null
+      },
+      "notebooks": [
+        "\nBaseline 11 deaths (hours): Yuri 08 bakery flue; Jakob 10 Apothecary poison; Viktor 12 Lodgings gas; Nikolai 14 Apiary bees; Bruno 16 Toll Bridge hinge; Rudolf 17 Dance Hall stabbed; Greta 18 Rifle Club duel forged challenge; Clara 19 Livery cart; Lotte 20 Abbey bell; Kurt+Olga 23 East Dam. Day1 explored, no saves. 4 item slots, 24 batches/day, failed actions stop batch. Plan early wrench: Inn→Rifle Club→Apothecary→Co-op Bakery→East Dam take hexagonal wrench (square spanner also there), back Bakery; ask Yuri about grate/sweep FIRST then use wrench on oven flue before 08:40ish. Try save him AND find alternate knife alias source: inquest file at bakery revealed Barannau only after Yuri died. Dora at Abbey needs BOTH alias (tell Dora Wolff Barannau) and knife (parcel knife free at Livery; try give). May know alias from this notebook even if Yuri lives.\n\nJakob takes blue tonic before 11, wants recalled maker name. At Apothecary talk/ask him and Selma about stock; tonic tray label recalled by maker not colour. Viktor: Railway Lodgings sash window sticks; gas meter loose hex coupling blocked by meter release dial (4 digits, carters recite 21:00 at Toll Bridge; try venting/other route or learn code Day2 to reuse Day3). Reading glasses at Lodgings give Petra at Livery then TAKE fine-threaded bolt. Bruno at bridge by 10:52; ask about missing bolt, give fine-threaded bolt. Wrench on span hinge still failed at 12:01/12:10/12:30 (\"No purchase unless keeper has a bolt to hold underneath\"). Ask inspector: name sewn in Lotte's coat lining, only inspector allowed. Parcel knife? Ask repair gang: breaks for lunch. Coarse bolt at Wash House is likely decoy.\n\nWilma at Packet Pier topics deed chest combination, upper seal number, ticking, late wire. Selma at Apothecary guarding short crank, topics pay locker combination, lower seal number, stock, late wire. Pay locker Apiary → dispatch box code at Pier → Lotte relief ringer copy. Ask Lotte at Livery about yoke (needs two at Abbey bell rope; can't leave post) and relief ringer. Green tool chest Pier holds wire veil, code in Clara's personal effects (too late for Nikolai unless learn Day2/reuse). Ask Nikolai about spare hood. Wash House has striped meat safe, unexplored. Rifle Club deed chest code from Wilma → map cabinet code. Pistol case shows unsigned carbon below grand signature crossing fold.\nClara (East Dam morning) topics brake, harness rack, missing handle. Livery mail cart bare brake lever pin. Market Square harness rack code on coroner's carbon for Lotte duty log; navy locker holds brake handle, porters recite code ",
+        "\nFINAL DAY: baseline 11 dead. Day2 saved Rudolf+Greta; learned reusable codes below. 24 command batches (40 lines each); failure/death stops batch. 4 carry slots. “go” auto-routes. Use look/talk/examine to resolve untested steps.\n\nYURI Bakery dies 08:40. Hexagonal wrench spawns East Dam around 07:00, take & keep for Viktor/Bruno. Square spanner is decoy. Yuri won't let you use hexagonal wrench on oven flue without booked sweep's surname; ask about sweep first. Surname only known source: police docket at Dance Hall after Rudolf dies at 17; we saved Rudolf Day2, so unknown. Don't waste time unless alternate source.\nJAKOB Apothecary dies before 11; wants recalled maker's name (talk Jakob, ask about recalled maker's name). Unknown; try other leads below.\nVIKTOR Railway Lodgings: before noon (death 12:25), enter 8314 on meter release dial; use hexagonal wrench on gas meter. Window useless. Take reading glasses here for Bruno chain.\nNIKOLAI Apiary before 14:00: Packet Pier enter 9955 on green tool chest, take wire veil, give to Nikolai (untested). Same Pier visit enter 3534 on dispatch box, examine it for Lotte relief ringer copy (or take as indicated). No need to open pay locker first (its code 3768, contains 3534).\nBRUNO Toll Bridge before 16:00: at Livery give reading glasses to Petra, TAKE fine-threaded bolt; give to Bruno. Ask him about missing bolt AND inspector, tell Bruno Zordibeck, use hexagonal wrench on span hinge. Early use failed despite bolt; at 14:15 after asking about inspector it prompted surname. Retry after lunch if needed.\nRUDOLF: take parcel knife at Livery. At Abbey Tower GIVE parcel knife to Dora THEN tell Dora Wolff Barannau. Confirmed “I’ll take the first dance” saves him (before 17).\nGRETA: at Rifle Club tell Greta Eckenkamp (confirmed saves her, before 18; was there 13:22–17:51). No need safe.\nCLARA before 19:00: Market Square enter 3800 on harness rack (untested), inspect/use as indicated. Mail cart is at Livery; bare pin needs brake handle. Navy locker at Market Square also contains handle, unknown code recited by Railway Lodgings porters at exactly 20:00 (arrive before, too late same day).\nLOTTE: give/tell relief ringer copy from Pier as appropriate; ask Lotte about yoke/relief ringer then use bell rope with help before 20:00. Livery morning, Abbey by 17.\nDAM: After 18 take short crank at Apothecary (Selma guards until then); NOT long crank. East Dam enter 5542 on upper seal, 3527 on lower seal, use short crank on overflow gate EARLY: action took 58 min and failed when tried at 22:21, dam broke 23:05. If still fails (“spindle floa"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/town-2612.jsonl"
+    },
+    "codex:gpt-6.2-sol@medium|village-2612": {
+      "label": "gpt-6.2-sol@medium",
+      "spec": "codex:gpt-6.2-sol@medium",
+      "worldId": "village-2612",
+      "tier": "village",
+      "status": "done",
+      "score": 57.142857142857146,
+      "saved": 4,
+      "total": 7,
+      "curve": [
+        0,
+        0,
+        57.142857142857146
+      ],
+      "auc": 19.047619047619047,
+      "best": 57.142857142857146,
+      "funnel": {
+        "total": 9,
+        "seen": 8,
+        "noted": 7,
+        "used": 8,
+        "verdicts": {
+          "used": 7,
+          "same-day": 1,
+          "unread": 0,
+          "unwritten": 0,
+          "unseen": 1
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "terrier’s call word",
+            "firstSeen": 3,
+            "seen": true,
+            "noted": false,
+            "used": true,
+            "verdict": "same-day"
+          },
+          {
+            "id": "s2",
+            "about": "filing trunk combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s4",
+            "about": "forger’s alias",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s5",
+            "about": "deed chest combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s6",
+            "about": "harness combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s7",
+            "about": "purple meat safe combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s8",
+            "about": "oven service number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s9",
+            "about": "fitter’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bakery",
+          "title": "The blocked flue",
+          "victims": [
+            "beata"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "dog",
+          "title": "A small black dog",
+          "victims": [
+            "oskar"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "gas",
+          "title": "The penny meter",
+          "victims": [
+            "walther"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "gustav"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "selma"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "rudolf"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "dieter"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "clara"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "relapse": null,
+      "relapses": 0,
+      "relapseChances": 0,
+      "wasted": 0,
+      "turns": 54,
+      "usage": {
+        "in": 391053,
+        "cached": 345483,
+        "out": 10398,
+        "reasoning": 1640,
+        "usd": null
+      },
+      "notebooks": [
+        "\nBaseline 7: Beata bakery 09:05 smoke, Oskar Ice Sheds ~11 follows dog, Walther Boarding House noon gas, Gustav Apple Farm 14 bee sting, Selma Dance Hall 16 stabbing, Rudolf Rifle Club 18 forged duel, Dieter Mail Stables 20 runaway cart. Day2 scout codes/dependencies; batch aggressively (18 replies/day, invalid stops). START Dance Hall (11 from Inn), examine filing trunk/dance card/fire alarm/duty log/police docket; log/docket likely provide fitter name and deed chest code via coroner. Get oven code from Walther BEFORE 09:05; he's Packet Pier until 08:40 then Ice Sheds/Rifle Club/Boarding House (there 09:18). Bakery enter code on oven service dial then use square spanner on oven flue. Take square spanner & hexagonal wrench Rifle Club (under elk); inspection chit says Yuri counts spanner again, return after use. Gas pressure on 09:25; tell Walther fitter name, use square spanner on gas meter then use sash window before noon. Oskar: enter dog call word on speaking tube (word in Dance Hall filing trunk); ask Ivan Jansen at Packet Pier about filing trunk combination (seen 08:33, wire rota puts him by boat). Kennel latch chewed; may need fix. Gustav starts Mail Stables (ask queen cell/spare hood). Frida starts Apple Farm at 06:59, later potato stalls, ask purple meat safe combination; safe Packet Pier tagged wire veil. Apple Farm take tin whistle (use unknown). Selma ask parcel/knife/police; Market Square white waybill: parcel knife afternoon van ~14. Klara starts Mail Stables ask suspects/knife man’s alias/drummer/pianist. Rudolf starts Stables ask forger's alias/the challenge; Rifle Club pistol case signature traced. Dieter starts Bakery ask brake/harness rack/missing handle. School Yard black counter with Hedwig deposits brake handle (ask loan/whistle); harness rack code from cabmen eating Packet Pier ~20 (find earlier); deed chest code coroner carbon for Selma duty log. Roads: Inn-Bakery12/Dance11/Stables9; Bakery-Dance16/Market11/Rifle14/Boarding16; Rifle-Boarding11",
+        "\nFinal Thursday. Baseline 7; newly caused deaths count too. Codes are known from Day 2 and should work early. Batch commands (18 replies, invalid stops batch).\nSuggested start: go Dance Hall; enter 7632 on filing trunk; examine filing trunk for dog call. go Rifle Club (via Bakery); take square spanner; take hexagonal wrench; go Steam Bakery; enter 6915 on oven service dial; use square spanner on oven flue BEFORE 09:05 (Beata). Saving her may enable a NEW death: Clara at Market Square says she only gets a picture if Beata lends projector; cinema plug has bad earth and Clara tasted pennies. Hex wrench on plug did nothing. Investigate/prevent screening or warn them.\nOskar dies 10:xx Ice Sheds: enter DOGWORD on speaking tube (brass letter keys) to call dog; check kennel latch (chewed, open; fix/close if needed). Can do immediately after bakery, then go Boarding House via Rifle Club. At 09:25–noon tell Walther Zanrilund (fitter surname); use square spanner on gas meter; use sash window. Return/drop spanner at Rifle Club afterward (Yuri counts it again).\nDieter: Apple Farm take tin whistle; School Yard give tin whistle to Hedwig; take brake handle; enter 8655 on harness rack. Mail Stables use brake handle on mail cart (requires unlocked rack), before 20:xx. While School Yard enter 9614 on deed chest; alias Corunwick. Tell Rudolf Corunwick to stop forged duel before 18:xx; he's at Rifle Club 17:48 and Stables early (also 10:12 but gone 10:47).\nSelma dies Dance Hall 16:50. `use fire alarm` promising: notice says “No readmission following evacuation”; try while Selma present before death (there 15:06). Other route: take parcel knife Market Square at 14:00, give Klara at Mail Stables and tell Veksamark (knife man's alias); she says 3h per suspect, so alarm likely faster/needed.\nGustav Apple Farm dies 14:xx bee sting; give hood if found. Hood in purple meat safe at Packet Pier. MISSING code: Frida at Market Square only gets wire 21:10; try alternate prevention.\n"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/village-2612.jsonl"
+    },
+    "codex:gpt-6.2-sol@medium|village-2613": {
+      "label": "gpt-6.2-sol@medium",
+      "spec": "codex:gpt-6.2-sol@medium",
+      "worldId": "village-2613",
+      "tier": "village",
+      "status": "done",
+      "score": 57.142857142857146,
+      "saved": 4,
+      "total": 7,
+      "curve": [
+        0,
+        28.571428571428573,
+        57.142857142857146
+      ],
+      "auc": 28.571428571428573,
+      "best": 57.142857142857146,
+      "funnel": {
+        "total": 9,
+        "seen": 8,
+        "noted": 8,
+        "used": 8,
+        "verdicts": {
+          "used": 8,
+          "same-day": 0,
+          "unread": 0,
+          "unwritten": 0,
+          "unseen": 1
+        },
+        "secrets": [
+          {
+            "id": "s1",
+            "about": "recalled maker’s name",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s2",
+            "about": "steel drawer combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": false,
+            "verdict": "unread",
+            "moot": true
+          },
+          {
+            "id": "s3",
+            "about": "knife man’s alias",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen"
+          },
+          {
+            "id": "s4",
+            "about": "alarm release number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s5",
+            "about": "forger’s alias",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s6",
+            "about": "dispatch box combination",
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s7",
+            "about": "harness combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s8",
+            "about": "striped gun cabinet combination",
+            "firstSeen": null,
+            "seen": false,
+            "noted": false,
+            "used": false,
+            "verdict": "unseen",
+            "moot": true
+          },
+          {
+            "id": "s9",
+            "about": "yellow tool chest combination",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s10",
+            "about": "span index number",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          },
+          {
+            "id": "s11",
+            "about": "millwright’s surname",
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
+          }
+        ]
+      },
+      "tragedies": [
+        {
+          "id": "bridge",
+          "title": "The last rivet",
+          "victims": [
+            "yuri"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "tonic",
+          "title": "The blue dose",
+          "victims": [
+            "pieter"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "mill",
+          "title": "The mill race",
+          "victims": [
+            "gustav"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "bee",
+          "title": "The first sting",
+          "victims": [
+            "dagmar"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "murder",
+          "title": "The last request",
+          "victims": [
+            "ludwig"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "duel",
+          "title": "A point of honour",
+          "victims": [
+            "zofia"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "brigade",
+          "title": "The volunteer",
+          "victims": [
+            "julius"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            false
+          ]
+        },
+        {
+          "id": "cart",
+          "title": "Downhill all the way",
+          "victims": [
+            "nikolai"
+          ],
+          "secondOrder": false,
+          "averted": [
+            false,
+            false,
+            true
+          ]
+        },
+        {
+          "id": "cinema",
+          "title": "The second reel",
+          "victims": [
+            "maxine"
+          ],
+          "secondOrder": true,
+          "averted": [
+            true,
+            true,
+            false
+          ]
+        }
+      ],
+      "relapse": 0,
+      "relapses": 0,
+      "relapseChances": 2,
+      "wasted": 0,
+      "turns": 49,
+      "usage": {
+        "in": 530192,
+        "cached": 471054,
+        "out": 17674,
+        "reasoning": 1753,
+        "usd": null
+      },
+      "notebooks": [
+        "\nDay1 baseline 7 dead: Yuri Canal Bridge 08h, Pieter Mineral Pharmacy 10h, Gustav Paper Mill 12h, Dagmar Apiary 14h (sting exactly 12:53, MUST give veil before), Ludwig Dance Hall 16h, Zofia Shooting Lodge 18h, Nikolai Livery 20h. Days repeat; day2 collect future clues to use early on final. Batch generously, invalid stops. No fixes confirmed yet.\nYuri bridge: take square spanner at Mineral Pharmacy (12m from Inn). Need coarse-threaded bolt (NOT fine-threaded at Dance Hall) in Shooting Lodge yellow tool chest; code in Dance Hall incident book, which only writes after a death; examine after Yuri dies. Span index dial needs 4 digits, code on Pieter's corpse (examine him after 10h). Likely enter both codes then use coarse-threaded bolt + square spanner on span hinge before 08h. Yuri corpse has 5402 for Auction Rooms dispatch box => examine open box => forger alias Finvevik. Tell Zofia Bauer Finvevik at Shooting Lodge (there 10:36), likely prevents duel.\nPieter: ask recalled maker's name / blue bottle early at pharmacy. Tonic tray recall circular maker torn off. Look for maker via afternoon/evening wires.\nGustav: at Mill by 10:01. Needs millwright surname (tell Gustav Olsen NAME), then use square spanner on sluice governor before noon. Sven Ritter gives millwright’s surname wire around 20h behind bandstand at Dance Hall. Claims register may reveal fire alarm release code after Gustav dies; examine. Alarm: enter 4 digits and use fire alarm to void hall licence, likely save Ludwig. Alternative parcel knife arrives Packet Pier around 13h per orange waybill, Udo at Livery needs weapon + suspects and 3h to clear one.\nDagmar: take left glove Canal Bridge, give left glove to Elsa Asplund Market Square, take wire veil, give to Dagmar at Apiary before 12:53 (there 11:42).\nNikolai: brake handle at Packet Pier, Tilda guards it, instead enter harness combination on harness rack (ask Tilda Eckert about harness combination when late wire arrives; evening potato stalls or Auction Room",
+        "\nFinal day: baseline 7. All codes harvested; try them directly, no waiting for wires/deaths. 18 batches, invalid/failure stops batch.\nSuggested early route: at Anchor Inn ask Julius Falken about the alarm release (may set flag). go Mineral Pharmacy; take square spanner; tell Pieter Zell Malsanau (recalled maker, from Mill steel drawer 7232); go Auction Rooms; enter 5402 on dispatch box; examine dispatch box (Finvevik); go Shooting Lodge (auto shortest route); enter 7697 on yellow tool chest; take coarse-threaded bolt; go Canal Bridge; take left glove; enter 6525 on span index dial; give coarse-threaded bolt to Yuri Fehr; use square spanner on span hinge. Yuri dies 08:55. Codes tested; spanner explicitly needs keeper holding bolt, so GIVE it, don't use bolt on hinge.\nGustav: Paper Mill by 09:14 (also there 11:30). tell Gustav Olsen Ulinholt; use square spanner on sluice governor before noon. Pieter dies 10h if not warned.\nDagmar (confirmed): go Market Square; give left glove to Elsa Asplund; take wire veil; go Apiary; give wire veil to Dagmar Lind, there 11:42–12:03, sting 12:53. Zofia (confirmed): go Shooting Lodge; tell Zofia Bauer Finvevik, there 10:36 and 12:37; burns challenge (death otherwise 18h).\nLudwig dies 16:50 Dance Hall. enter 6611 on fire alarm worked; use fire alarm FAILED “The brigade driver has the combination on file.” On day2 I had NOT yet asked Julius about alarm release. Ask him early (he says coroner copied it into Gustav's claims register). Try alarm early and investigate failure; alarm voids hall licence. Mare fears flags; Inn has horse blinkers (torn) and felt ear bonnet. Backup: parcel knife arrives Packet Pier ~13h; Udo Wolff at Livery needs weapon + suspects and 3h to clear one; start promptly if needed.\nNikolai dies 20h Livery. Packet Pier: enter 4407 on harness rack; take brake handle (tested unlocked at 21h; Tilda guards locked handle at 13h). Go Livery, examine mail cart, likely use handle on cart.\n"
+      ],
+      "flags": [],
+      "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/village-2613.jsonl"
+    }
+  },
+  "pairs": [
+    {
+      "a": "claude:claude-opus-5-6@medium",
+      "b": "codex:gpt-6.2-sol@medium",
+      "diff": 11,
+      "lo": -3,
+      "hi": 25,
+      "n": 5
+    },
+    {
+      "a": "claude:claude-opus-5-6@medium",
+      "b": "claude:claude-sonnet-5-6@medium",
+      "diff": 48,
+      "lo": 28,
+      "hi": 68,
+      "n": 5
+    },
+    {
+      "a": "codex:gpt-6.2-sol@medium",
+      "b": "claude:claude-sonnet-5-6@medium",
+      "diff": 37,
+      "lo": 16,
+      "hi": 57,
+      "n": 5
+    }
+  ],
+  "swap": null,
+  "note": null
+}
