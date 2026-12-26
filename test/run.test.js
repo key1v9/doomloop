@@ -270,6 +270,8 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
     assert(cut.flags.includes('reply:cut'));
     assert.equal(cut.usage.out, null);
     assert(!runsOn(`${'x'.repeat(9_000)}\n~~~do\nlook\n~~~\nDone.`) && !runsOn(`~~~do\n${'look\n'.repeat(2_000)}`));
+    const block = '~~~do\nlook\n~~~\n';
+    assert(runsOn(block + ' .\n'.repeat(400)) && !runsOn(block + 'why '.repeat(200) + block));
     await assert.rejects(session.send('missing'), { transient: true, message: /output tokens without delivering reply text/ });
   } finally {
     await session.close();

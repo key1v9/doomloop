@@ -40,7 +40,7 @@ async function isolatedHome(cwd) {
   return home;
 }
 
-const RUNAWAY = 4_000;
+const RUNAWAY = 1_000; // in 5,310 recorded replies, real answers never paused between blocks for more than 398
 
 /** True once a finished reply (closed commands or notebook) is trailed by far more text than any real answer has. */
 export function runsOn(text) {
@@ -127,9 +127,9 @@ export function codexProvider({ model, effort }) {
           } else if (event.method === 'item/agentMessage/delta') {
             const item = message(params.itemId);
             item.delta += params.delta;
-            // Some models miss their stop signal and trail blanks for minutes after a complete answer.
+            // Some models miss their stop signal and trail filler for minutes after a complete answer.
             if (!pending.cut && item.delta.length >= (item.check ?? RUNAWAY)) {
-              item.check = item.delta.length + 1_000;
+              item.check = item.delta.length + 250;
               if (runsOn(item.delta)) {
                 pending.cut = true;
                 pending.flags.add('reply:cut');
