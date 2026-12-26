@@ -14,7 +14,7 @@
   <section id="deck" class="deck" aria-label="Playback" hidden>
     <ol id="days" class="day-tabs"></ol>
     <div class="reel"><div id="track" class="track"><svg id="ticks" aria-hidden="true" preserveAspectRatio="none"></svg><input id="scrub" type="range" min="360" max="1560" step="1" aria-label="Time of day"></div><div class="hours" aria-hidden="true" id="hours"></div></div>
-    <div class="keys"><button id="play" class="key" type="button">Play</button><div class="speeds" role="group" aria-label="Speed" id="speeds"></div><label><input type="checkbox" id="ghosts" checked> Earlier lives</label><label><input type="checkbox" id="sound"> Bell</label></div>
+    <div class="keys"><button id="play" class="key" type="button">Play</button><div class="speeds" role="group" aria-label="Speed" id="speeds"></div><label id="follow" hidden><input type="checkbox" id="live"> Follow live</label><label><input type="checkbox" id="ghosts" checked> Earlier lives</label><label><input type="checkbox" id="sound"> Bell</label><span id="wait" class="wait-note" role="status"></span></div>
   </section>
 </div>
 <dialog id="bill" aria-labelledby="bill-h"></dialog>
