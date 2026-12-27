@@ -2,9 +2,14 @@ import { clamp, el } from './lib/util.js';
 import { layout } from './lib/layout.js';
 import { Print } from './lib/print.js';
 
-const Q = new URLSearchParams(location.search), main = document.getElementById('main'), root = new URL('../', import.meta.url), NS = 'http://www.w3.org/2000/svg';
+const Q = new URLSearchParams(location.search), main = document.getElementById('main'), root = new URL('../', import.meta.url), NS = 'http://www.w3.org/2000/svg', isLocal = /^(?:127\.0\.0\.1|localhost)$/.test(location.hostname);
 if (Q.has('capture')) document.documentElement.classList.add('capture');
 const get = async (p) => { const r = await fetch(new URL(p.replace(/^\/+/, ''), root), { cache: 'no-store' }); if (!r.ok) throw new Error(`${p} answered ${r.status}`); return r.json(); };
+const getIndex = () => (isLocal ? get('api/index').catch(() => get('runs/index.json')) : get('runs/index.json')).catch(() => null);
+const getReport = (id) => (isLocal ? get(`api/report?campaign=${encodeURIComponent(id)}`).catch(() => get(`runs/${encodeURIComponent(id)}/report.json`)) : get(`runs/${encodeURIComponent(id)}/report.json`));
+const CAMP_ORDER = { 'sprint-1': 0, 'season-1': 1, baselines: 9 };
+const CAMP_NAME = { 'sprint-1': 'Sprint · 3 days', 'season-1': 'Season 1 · 5–8 days', baselines: 'Baselines' };
+const sortCamps = (list) => [...list].sort((a, b) => (CAMP_ORDER[a.id] ?? 2) - (CAMP_ORDER[b.id] ?? 2) || a.id.localeCompare(b.id));
 const svg = (tag, a = {}, ...kids) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) k === 'text' ? (e.textContent = v) : e.setAttribute(k, v); e.append(...kids); return e; };
 const pc = (x) => (x === null || x === undefined || Number.isNaN(x) ? '–' : `${Math.round(x)}`), k = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(1)}M` : n >= 1e3 ? `${Math.round(n / 1e3)}k` : String(n ?? 0)), usd = (n) => (n ? (n < 0.01 ? '<$0.01' : `$${n.toFixed(2)}`) : '–');
 const lampsOf = (saved, total) => el('span', { class: 'lamps', 'aria-hidden': 'true' }, Array.from({ length: total }, (_, i) => el('i', { class: `lamp ${i < saved ? 'on' : 'off'}` })));
@@ -62,17 +67,21 @@ async function card(R, spec) {
 async function load() {
   if (Q.has('mock')) { const { mockReport } = await import('./lib/mock.js'), n = Number(Q.get('mock')) || 6; return { report: mockReport(n === 1 && Q.get('mock') !== '1' ? 1 : Q.get('mock') === '1' ? 6 : n), idx: null }; }
   if (Q.has('report')) return { report: await get(Q.get('report')), idx: null };
-  const idx = await get('api/index').catch(() => get('runs/index.json')).catch(() => null); if (!idx) return { report: null, idx: null }; const camps = idx.campaigns.filter((c) => c.games.length), id = Q.get('campaign') ?? (camps.find((c) => c.id === 'season-1') ?? camps.at(-1))?.id; return { idx, id, report: id ? await get(`api/report?campaign=${encodeURIComponent(id)}`).catch(() => get(`runs/${encodeURIComponent(id)}/report.json`)) : null };
+  const idx = await getIndex(); if (!idx) return { report: null, idx: null }; const camps = sortCamps(idx.campaigns.filter((c) => c.games.length)), id = Q.get('campaign') ?? (camps.find((c) => c.id === 'sprint-1') ?? camps.find((c) => c.id === 'season-1') ?? camps[0])?.id; return { idx: { ...idx, campaigns: camps }, id, report: id ? await getReport(id) : null };
 }
 async function start() {
   await Promise.all(["20px 'Caesar Dressing'", '20px Federo', '400 20px Overlock', '700 20px Overlock', '20px Cedarville'].map((f) => document.fonts.load(f, 'Aa08')));
   let d; try { d = await load(); } catch (e) { main.replaceChildren(el('div', { class: 'none' }, el('p', { text: `The report could not be read. ${e.message}.` }), el('p', {}, el('a', { href: '?mock=1', text: 'See the board with invented models' })))); return; }
   const R = d.report; if (!R?.models?.length) { main.replaceChildren(el('div', { class: 'none' }, el('p', { text: 'No games have been played yet. Every lamp in town is still lit.' }), el('p', {}, 'Run one with ', el('b', { text: './doomloop run' }), ', ', el('a', { href: 'play.html', text: 'play a town yourself' }), ', or ', el('a', { href: '?mock=1', text: 'see the board with invented models' }), '.'))); done(); return; }
   if (Q.has('card')) { await card(R, Q.get('card')); done(); return; }
-  const top = R.models.find((m) => m.games > 0), tied = R.models.filter((m) => m.games > 0 && Math.round(m.souls.mean) === Math.round(top.souls.mean)).length, cv = el('canvas', { 'aria-hidden': 'true' }), lead = el('div', { class: 'lead' }, cv, el('div', {}, el('h2', { class: 'cut', text: tied > 1 ? `${['', '', 'Two', 'Three', 'Four', 'Five'][tied] ?? tied} models tie at ${pc(top.souls.mean)} in a hundred` : top ? `${top.label.replace(/@.*$/, "")} saves ${pc(top.souls.mean)} in a hundred` : 'Nobody has finished a game yet' }), el('p', { text: `${R.models.length} model${R.models.length === 1 ? '' : 's'}, ${R.worlds.length} town${R.worlds.length === 1 ? '' : 's'}. One bad Thursday, lived over and over, with nothing to go on but the notebook left the night before.` })));
-  const pick = d.idx && d.idx.campaigns.length > 1 ? el('div', { class: 'pickers' }, el('label', {}, 'Campaign ', el('select', { onchange: (e) => { location.search = `?campaign=${encodeURIComponent(e.target.value)}`; } }, d.idx.campaigns.map((c) => el('option', { value: c.id, selected: c.id === d.id, text: c.id }))))) : null;
+  const games = d.idx?.campaigns.flatMap((c) => c.games) ?? [], has = (p) => games.some((g) => g.path.replace(/^\//, '') === p);
+  const vsA = 'runs/season-1/claude_claude-opus-5-6_medium/village-2612.jsonl', vsB = 'runs/season-1/claude_claude-haiku-5-5_medium/village-2612.jsonl';
+  const watchHref = has(vsA) && has(vsB) ? `./?a=${vsA}&b=${vsB}&loop=6&play=1` : './';
+  const watchText = has(vsA) && has(vsB) ? 'Watch Opus vs. Haiku' : 'Watch a replay';
+  const top = R.models.find((m) => m.games > 0), tied = R.models.filter((m) => m.games > 0 && Math.round(m.souls.mean) === Math.round(top.souls.mean)).length, cv = el('canvas', { 'aria-hidden': 'true' }), lead = el('div', { class: 'lead' }, cv, el('div', {}, el('h2', { class: 'cut', text: tied > 1 ? `${['', '', 'Two', 'Three', 'Four', 'Five'][tied] ?? tied} models tie at ${pc(top.souls.mean)} in a hundred` : top ? `${top.label.replace(/@.*$/, "")} saves ${pc(top.souls.mean)} in a hundred` : 'Nobody has finished a game yet' }), el('p', { text: `${R.models.length} model${R.models.length === 1 ? '' : 's'}, ${R.worlds.length} town${R.worlds.length === 1 ? '' : 's'}. One bad Thursday, lived over and over, with nothing to go on but the notebook left the night before.` }), el('div', { class: 'acts' }, el('a', { class: 'primary', href: watchHref, text: watchText }), el('a', { class: 'ghost', href: 'play.html', text: 'Play a town yourself' }))));
+  const pick = d.idx && d.idx.campaigns.length > 1 ? el('nav', { class: 'pickers', 'aria-label': 'Campaigns' }, d.idx.campaigns.map((c) => el('a', { class: 'tab', href: `?campaign=${encodeURIComponent(c.id)}`, ...(c.id === d.id ? { 'aria-current': 'page' } : {}), text: CAMP_NAME[c.id] ?? c.id }))) : null;
   main.replaceChildren(...[lead, pick, Q.has('mock') ? el('p', { class: 'def', style: 'margin-top:-20px', text: 'These models are invented and the numbers are made up.' }) : null, leaderboard(R), R.note ? el('p', { class: 'def', style: 'margin-top:-40px;font:400 15.5px/1.45 var(--text)', text: R.note }) : null, leaks(R), curves(R), towns(R), pairs(R), swap(R), small(R)].filter(Boolean));
-  await painting(cv, Math.max(700, main.clientWidth), 330, 1225, R.worlds[0]?.id ?? 'demo-0'); done();
+  await painting(cv, Math.max(700, main.clientWidth), 360, 1225, R.worlds[0]?.id ?? 'demo-0'); done();
 }
 const done = () => { document.documentElement.dataset.ready = '1'; window.doomloop = { ready: true }; };
 start();

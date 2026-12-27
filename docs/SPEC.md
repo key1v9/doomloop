@@ -112,7 +112,7 @@ towns at their own budgets; `season-1-sprint` is the same towns with three days 
 **Model spec strings** `provider:model[@effort]`: `claude:claude-opus-5-6@medium`, `codex:gpt-6.3-astra@high`,
 `openai:<model>` (any OpenAI-compatible endpoint, `OPENAI_BASE_URL`), `anthropic:<model>`, `bot:<name>`, `human:<name>`.
 Slug = spec with every char outside `[a-zA-Z0-9._-]` replaced by `_`.
-**Server** (`./doomloop serve`, default port 4242, binds 127.0.0.1) serves repo files under `/web/`, `/src/`, `/worlds/`, `/runs/`; `/` redirects to `/web/`.
+**Server** (`./doomloop serve`, default port 4242, binds 127.0.0.1) serves repo files under `/web/`, `/src/`, `/worlds/`, `/runs/`; `/` redirects to `/web/board.html`.
 - `GET /api/index` → `{campaigns:[{id, games:[{path, label, spec, worldId, tier, status, loop, score}]}], worlds:[{id,tier,seed,souls}]}` (static hosting falls back to `runs/index.json`)
 - `GET /api/report?campaign=ID` → the report below (static hosting falls back to `runs/<id>/report.json`)
 - `POST /api/human` body = finished JSONL text → stores under `runs/humans/`

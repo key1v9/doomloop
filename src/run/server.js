@@ -125,7 +125,7 @@ export async function startServer({ port = 4242, signal } = {}) {
       }
       if (req.method !== 'GET' && req.method !== 'HEAD') throw new HTTPError(405, 'Method not allowed');
       if (pathname === '/') {
-        res.writeHead(302, { location: '/web/' }).end();
+        res.writeHead(302, { location: '/web/board.html' }).end();
         return;
       }
       if (pathname === '/api/index') return json(res, 200, await catalog());

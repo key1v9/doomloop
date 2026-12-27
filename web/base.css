@@ -23,6 +23,7 @@ button, input, textarea, select { font: inherit; color: inherit; }
 button { cursor: pointer; background: none; border: 0; }
 a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 a:hover { color: var(--red); }
+.mast nav [aria-current="page"] { text-decoration: underline; text-decoration-color: var(--coat); text-decoration-thickness: 2.5px; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--coat); outline-offset: 2px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .cut { font-family: var(--cut); font-weight: 400; letter-spacing: .01em; line-height: .95; }

@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>DOOMLOOP</title>
-<meta http-equiv="refresh" content="0; url=web/">
+<meta http-equiv="refresh" content="0; url=web/board.html">
 <link rel="icon" href="web/icon.svg">
-<script>location.replace('web/' + location.search + location.hash);</script>
+<script>
+const q = new URLSearchParams(location.search);
+const target = q.has('run') || (q.has('a') && q.has('b')) || q.has('mock') ? 'web/' : 'web/board.html';
+location.replace(target + location.search + location.hash);
+</script>
 </head>
 <body>
-<p><a href="web/">Open DOOMLOOP</a></p>
+<p><a href="web/board.html">Open DOOMLOOP</a></p>
 </body>
 </html>
