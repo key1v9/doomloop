@@ -4,6 +4,8 @@ A small lakeside town in the 1920s is about to have one very bad Thursday. A mod
 again and again. Each midnight its memory is wiped, and only a short notebook it wrote survives.
 On the last day we count who is still alive.
 
+**[Explore the live scoreboard, watch replays, or play a town yourself → key1v9.github.io/doomloop](https://key1v9.github.io/doomloop/)**
+
 ![The theatre: every day of one game, played at once](docs/img/theatre.png)
 
 DOOMLOOP measures whether a model can **learn something, write it down for a stranger, and act on
@@ -94,7 +96,9 @@ was "borrowed and put down beside the chalk wickets" (location unknown; not Stea
 
 ## Try it
 
-You need Node 20 or later. There are zero runtime dependencies and nothing to install.
+Browse the scoreboard, watch full replays, or play a town in your browser at **[key1v9.github.io/doomloop](https://key1v9.github.io/doomloop/)**.
+
+To run locally, you need Node 20 or later. There are zero runtime dependencies and nothing to install.
 
 ```sh
 git clone https://github.com/key1v9/doomloop.git
@@ -102,12 +106,9 @@ cd doomloop
 ./doomloop serve          # then open http://127.0.0.1:4242
 ```
 
-- **Watch** shows any game, with every day side by side on the map.
 - **Board** shows scores, learning curves, the secret funnel and the notebook swap.
+- **Watch** shows any game—or two models side by side—with every day on the map.
 - **Play** lets you live the same towns under the same rules as the models. The hamlet is a good start.
-
-The viewer is plain ESM and also works on static hosting (such as GitHub Pages) with no server, reading
-`runs/index.json` and each campaign's `report.json` directly.
 
 You can also play in the terminal, verify every committed run, or render a shareable video (Node 22+, `ffmpeg` and Chromium):
 

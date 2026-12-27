@@ -4,7 +4,7 @@
   "type": "module",
   "license": "MIT",
   "description": "A time-loop benchmark for language models.",
-  "homepage": "https://github.com/key1v9/doomloop#readme",
+  "homepage": "https://key1v9.github.io/doomloop/",
   "repository": {
     "type": "git",
     "url": "https://github.com/key1v9/doomloop.git"

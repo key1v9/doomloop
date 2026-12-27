@@ -10,11 +10,11 @@ let views = [], raf = 0, prev = 0, logs = [], shownLog = 0;
 if (capture) document.documentElement.classList.add('capture');
 
 // ---------- loading ----------
-const root = new URL('../', import.meta.url);
+const root = new URL('../', import.meta.url), isLocal = /^(?:127\.0\.0\.1|localhost)$/.test(location.hostname);
 const get = async (path, as = 'text') => { const r = await fetch(new URL(String(path).replace(/^\/+/, ''), root), { cache: 'no-store' }); if (!r.ok) throw new Error(`${path} answered ${r.status}`); return r[as](); };
 async function worldOf(id, path = '') { const camp = /^\/?(runs\/[^/]+)\//.exec(path)?.[1]; if (camp) { const own = await get(`${camp}/worlds/${encodeURIComponent(id)}.json`, 'json').catch(() => null); if (own) return own; } try { return await get(`worlds/${encodeURIComponent(id)}.json`, 'json'); } catch (e) { if (id === 'demo-0') return (await import('../test/demo-world.js')).demo; throw new Error(`The town "${id}" is missing from worlds/. ${e.message}`); } }
 async function load(path) { const text = await get(path), log = parseLog(text); if (!log.header) throw new Error(`${path} has no header line, so it is not a run log.`); const world = await worldOf(log.header.worldId, path); return { ...relive(world, log), path, size: text.length }; }
-async function index() { return get('api/index', 'json').catch(() => get('runs/index.json', 'json')).catch(() => null); }
+async function index() { return (isLocal ? get('api/index', 'json').catch(() => get('runs/index.json', 'json')) : get('runs/index.json', 'json')).catch(() => null); }
 async function mock(who) { const { mockLog } = await import('./lib/mock.js'), world = await worldOf('demo-0'); return relive(world, parseLog(mockLog(world, who))); }
 async function choose() {
   if (Q.has('mock')) return Q.get('mock') === '2' ? [await mock('a'), await mock('b')] : [await mock(Q.get('mock') === 'b' ? 'b' : 'a')];
@@ -23,7 +23,7 @@ async function choose() {
   const idx = await index(), games = idx?.campaigns.flatMap((c) => c.games) ?? [];
   const best = games.filter((g) => g.status === 'done' && !g.swap && !g.spec.startsWith('bot:')).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || (b.tier === 'village') - (a.tier === 'village'))[0] ?? games[0];
   if (!best) { S.demo = true; return [await mock('a')]; }
-  const g = await load(best.path); queueMicrotask(() => !capture && !Q.has('play') && playbill(idx)); return [g];
+  S.featured = true; return [await load(best.path)];
 }
 
 // ---------- drawing ----------
@@ -98,9 +98,31 @@ addEventListener('keydown', (e) => {
     ' ': () => !onButton && (S.live && follow(false), play(!S.play), true), ArrowLeft: () => (seek(S.k, S.m - step), true), ArrowRight: () => (seek(S.k, S.m + step), true), ArrowUp: () => (seek(S.k - 1, S.m), true), ArrowDown: () => (seek(S.k + 1, S.m), true), Home: () => (seek(S.k, 360), true), n: () => (seek(S.k, end() + 1), true), g: () => { S.ghosts = !S.ghosts; $('ghosts').checked = S.ghosts; render(); return true; }, f: () => (document.fullscreenElement ? document.exitFullscreen() : views[0].print.requestFullscreen?.(), true),
     '[': () => (S.speed = SPEEDS[Math.max(0, SPEEDS.indexOf(S.speed) - 1)], buttons(), true), ']': () => (S.speed = SPEEDS[Math.min(3, SPEEDS.indexOf(S.speed) + 1)], buttons(), true) }[e.key]; if (act && /^(Arrow|Home|n$)/.test(e.key) && S.live) follow(false); if (act?.()) e.preventDefault();
 });
+const CAMP_ORDER = { 'sprint-1': 0, 'season-1': 1, baselines: 9 };
+const CAMP_NAME = { 'sprint-1': 'Sprint (3 days)', 'season-1': 'Season 1 (5–8 days)', baselines: 'Baselines' };
+const authorName = (a) => a === 'blank' ? 'Blank' : a.replace(/^[^:]+:/, '');
 async function playbill(idx) {
-  idx ??= await index(); const d = $('bill'), camps = idx?.campaigns.filter((c) => c.games.length) ?? [];
-  d.replaceChildren(el('div', { class: 'top' }, el('h2', { class: 'cut', id: 'bill-h', text: 'Now showing' }), el('button', { class: 'key', type: 'button', text: 'Close', onclick: () => d.close() })), ...(camps.length ? camps.flatMap((c) => [el('h3', { text: c.id }), el('table', {}, c.games.map((g) => el('tr', {}, el('td', {}, el('a', { href: `?run=${g.path.replace(/^\//, '')}&${['done', 'failed'].includes(g.status) ? 'play' : 'live'}=1`, text: g.label })), el('td', { text: g.worldId }), el('td', { text: g.status === 'done' ? `${Math.round(g.score)}% saved` : g.status === 'failed' ? 'failed' : `playing, day ${g.loop ?? 1}` }))))]) : [el('p', { text: 'No games on file yet. Run one with ./doomloop, or watch the rehearsal.' })]), el('p', { style: 'margin-top:18px' }, el('a', { href: '?mock=1&play=1', text: 'Watch the rehearsal' }), ' (invented models, demo town)'));
+  idx ??= await index(); const d = $('bill');
+  const camps = (idx?.campaigns.filter((c) => c.games.length) ?? []).sort((a, b) => (CAMP_ORDER[a.id] ?? 2) - (CAMP_ORDER[b.id] ?? 2) || a.id.localeCompare(b.id));
+  const all = camps.flatMap((c) => c.games), has = (p) => all.some((g) => g.path.replace(/^\//, '') === p);
+  const compares = [
+    ['Opus vs. Haiku · village-2612', 'runs/season-1/claude_claude-opus-5-6_medium/village-2612.jsonl', 'runs/season-1/claude_claude-haiku-5-5_medium/village-2612.jsonl', 6],
+    ['Astra vs. Opus · town-2612 (Sprint)', 'runs/sprint-1/codex_gpt-6.3-astra_medium/town-2612.jsonl', 'runs/sprint-1/claude_claude-opus-5-6_medium/town-2612.jsonl', 3],
+    ['Astra vs. Sol · city-2612 (Sprint)', 'runs/sprint-1/codex_gpt-6.3-astra_medium/city-2612.jsonl', 'runs/sprint-1/codex_gpt-6.2-sol_medium/city-2612.jsonl', 3],
+  ].filter(([, a, b]) => has(a) && has(b));
+  const rows = (list, swap = false) => el('table', {}, list.map((g) => el('tr', {}, el('td', {}, el('a', { href: `?run=${g.path.replace(/^\//, '')}&${['done', 'failed'].includes(g.status) ? 'play' : 'live'}=1`, text: swap ? `${authorName(g.swap.author)} notes → ${g.label}` : g.label })), el('td', { text: g.worldId }), el('td', { text: g.status === 'done' ? `${Math.round(g.score)}% saved` : g.status === 'failed' ? 'failed' : `playing, day ${g.loop ?? 1}` }))));
+  const sections = camps.flatMap((c) => {
+    const mainGames = c.games.filter((g) => !g.swap), swapGames = c.games.filter((g) => g.swap), title = CAMP_NAME[c.id] ?? c.id;
+    if (c.id === 'baselines') return [el('details', {}, el('summary', { text: `${title} (${c.games.length} bot runs)` }), mainGames.length ? rows(mainGames) : null, swapGames.length ? rows(swapGames, true) : null)];
+    return [el('h3', { text: title }), mainGames.length ? rows(mainGames) : null, swapGames.length ? el('details', {}, el('summary', { text: `Notebook swaps (${swapGames.length})` }), rows(swapGames, true)) : null];
+  });
+  d.replaceChildren(...[
+    el('div', { class: 'top' }, el('h2', { class: 'cut', id: 'bill-h', text: 'Now showing' }), el('button', { class: 'key', type: 'button', text: 'Close', onclick: () => d.close() })),
+    ...(compares.length ? [el('h3', { text: 'Compare side by side' }), el('div', { class: 'vs' }, compares.map(([text, a, b, loop]) => el('a', { href: `?a=${a}&b=${b}&loop=${loop}&play=1`, text })))] : []),
+    ...(sections.length ? sections : [el('p', { text: 'No games on file yet. Run one with ./doomloop, or watch the rehearsal.' })]),
+    el('p', { style: 'margin-top:18px' }, el('a', { href: '?mock=1&play=1', text: 'Watch the rehearsal' }), ' (invented models, demo town)'),
+  ].filter(Boolean));
+  d.onclick = (e) => { if (e.target === d) d.close(); };
   if (!d.open) d.showModal();
 }
 $('pick').onclick = () => playbill();
@@ -114,8 +136,8 @@ async function start() {
     await Promise.all(["20px 'Caesar Dressing'", '20px Federo', '400 20px Overlock', '700 20px Overlock', '20px Cedarville', '20px Nothing', '20px Mynerve', '20px Rainbow'].map((f) => document.fonts.load(f, 'Aa08')));
     const games = await choose(); if (games.some((g) => !g.loops.length)) throw new Error('This game has a header but no turns yet. Give it a minute, then reload.');
     views = games.map((g) => new View(g, { still: calm, compare: games.length > 1 })); S.tables = null; $('stages').replaceChildren(...views.map((v) => v.root)); if (!capture) deck(); else app.classList.toggle('two', views.length > 1);
-    document.title = `${games.map((g) => g.label).join(' and ')} in ${games[0].world.town}. DOOMLOOP`; S.k = Number(Q.get('loop')) || 1; S.m = parseT(Q.get('t') ?? Q.get('minute')); fit(); new ResizeObserver(fit).observe($('stages')); addEventListener('resize', fit);
-    api.ready = true; document.documentElement.dataset.ready = '1'; if (S.live) follow(true); else if (Q.get('play') === '1' && !calm) play(true); poll();
+    document.title = `${games.map((g) => g.label).join(' and ')} in ${games[0].world.town}. DOOMLOOP`; S.k = Number(Q.get('loop')) || (S.featured ? K() : 1); S.m = parseT(Q.get('t') ?? Q.get('minute')); fit(); new ResizeObserver(fit).observe($('stages')); addEventListener('resize', fit);
+    api.ready = true; document.documentElement.dataset.ready = '1'; if (S.live) follow(true); else if ((Q.get('play') === '1' || S.featured) && !calm && !capture) play(true); poll();
   } catch (e) { console.warn(e); $('stages').replaceChildren(el('div', { class: 'oops' }, el('p', { text: `This game could not be staged. ${e.message}` }), el('p', {}, el('a', { href: '?mock=1&play=1', text: 'Watch the rehearsal instead' })))); }
 }
 /** A game still being played grows its log; pick up new days without losing our place. */
