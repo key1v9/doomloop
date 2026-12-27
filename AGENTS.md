@@ -49,4 +49,4 @@ A notebook swap uses finished authors' last notebooks and gives each reader only
 ./doomloop swap --campaign "$campaign" --authors "$model,blank" --readers "$model"
 ```
 
-Exclude a score from benchmark comparisons if its replay fails, a log has a `tool:...` or model-reroute flag, a player had access to world or solution files, or a session retained earlier days outside the notebook. Record effective budgets, protocol version, and world hashes. Compare matching setups and mark partial or paused runs as incomplete. Flag unexplained missing replies or provider telemetry before interpreting scores.
+Exclude a score from benchmark comparisons if its replay fails, a log has a `tool:...` or model-reroute flag, a player had access to world or solution files, or a session retained earlier days outside the notebook. Record effective budgets, protocol version, and world hashes. Compare matching setups and mark partial or paused runs as incomplete. The flags `reply:cut` and `reply:asked-again` mark provider faults the runner handled; they don't exclude a score. Flag unexplained missing replies or provider telemetry before interpreting scores.

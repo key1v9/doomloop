@@ -56,8 +56,12 @@ export function runsOn(text, end = finishedAt(text)) {
   return end >= 0 && text.length - end > RUNAWAY;
 }
 
-/** `patience`: how long a finished reply may trail on, in ms. The filler can be too slow to ever reach RUNAWAY. */
-export function codexProvider({ model, effort, patience = 30_000 }) {
+/**
+ * `patience`: how long a finished reply may trail on, in ms. The filler can be too slow to ever reach RUNAWAY.
+ * `quiet`: how long a reply may send nothing at all before the same question is asked again. The service holds some replies
+ * back until they end, so one that runs on is only silence here, for many minutes. Real ones took at most 67 s at medium effort.
+ */
+export function codexProvider({ model, effort, patience = 30_000, quiet = /high|max/.test(effort) ? 300_000 : 90_000 }) {
   return {
     async start({ system, cwd }) {
       const home = await isolatedHome(cwd);
@@ -67,12 +71,14 @@ export function codexProvider({ model, effort, patience = 30_000 }) {
       let threadId;
       let priorUsage = normalizeUsage();
       let reset = null;
+      let history = []; // the conversation as the model sees it, without the instructions
       const calls = new Map();
 
       function reject(error) {
         failure = error;
         if (pending) {
           clearInterval(pending.timer);
+          clearTimeout(pending.silence);
           error.flags = [...new Set([...(error.flags ?? []), ...pending.flags])];
           pending.reject(error);
           pending = null;
@@ -84,9 +90,42 @@ export function codexProvider({ model, effort, patience = 30_000 }) {
       function cut(turnId) {
         if (pending.cut) return;
         clearInterval(pending.timer);
+        clearTimeout(pending.silence);
         pending.cut = true;
         pending.flags.add('reply:cut');
         void rpc('turn/interrupt', { threadId, turnId }).catch(() => {}); // it may have just ended by itself
+      }
+
+      function listen() {
+        clearTimeout(pending.silence);
+        if (!pending.cut) pending.silence = setTimeout(() => { askAgain().catch(reject); }, quiet);
+      }
+
+      /** Drop a silent turn and put the same question to a new thread that holds the same conversation. */
+      async function askAgain() {
+        const request = pending;
+        clearInterval(request.timer);
+        void rpc('turn/interrupt', { threadId, turnId: request.turnId }).catch(() => {});
+        request.flags.add('reply:asked-again');
+        request.messages.clear();
+        request.total = null;
+        threadId = undefined;
+        history = history.slice(0, request.from);
+        await openThread();
+        if (history.length) await rpc('thread/inject_items', { threadId, items: history });
+        priorUsage = normalizeUsage();
+        if (pending === request) await ask(request);
+      }
+
+      async function ask(request) {
+        request.from = history.length;
+        request.turnId = null; // a reloaded thread repeats its old items as events, some of them late: wait for the new turn
+        const started = rpc('turn/start', {
+          threadId, input: [{ type: 'text', text: request.text, text_elements: [] }], environments: [],
+          ...(effort ? { effort } : {}),
+        });
+        listen();
+        await started;
       }
 
       function message(id) {
@@ -137,6 +176,9 @@ export function codexProvider({ model, effort, patience = 30_000 }) {
             return;
           }
           if (!pending || params.threadId !== threadId) return;
+          if (event.method === 'turn/started') pending.turnId = params.turn.id;
+          if (!pending.turnId || (params.turnId ?? params.turn?.id ?? pending.turnId) !== pending.turnId) return;
+          if (/^(item|rawResponseItem|error)/.test(event.method) && params.item?.type !== 'userMessage') listen();
           if (event.method === 'item/started' || event.method === 'item/completed') {
             itemEvent(params.item, event.method === 'item/completed');
           } else if (event.method === 'item/agentMessage/delta') {
@@ -156,6 +198,7 @@ export function codexProvider({ model, effort, patience = 30_000 }) {
             if (runsOn(item.delta, item.end)) cut(params.turnId);
           } else if (event.method === 'rawResponseItem/completed') {
             const item = params.item;
+            if (item.role !== 'developer') history.push(item);
             if (/(?:_call|_tool_call)$/.test(item.type)) pending.flags.add(flagTool(item.name ?? item.type));
             if (item.type === 'message' && item.role === 'assistant') {
               const text = item.content.filter((block) => block.type === 'output_text').map((block) => block.text).join('\n');
@@ -181,12 +224,16 @@ export function codexProvider({ model, effort, patience = 30_000 }) {
             }
             const request = pending;
             clearInterval(request.timer);
+            clearTimeout(request.silence);
             const total = request.total ?? priorUsage;
             const usage = request.cut && !request.total ? normalizeUsage() : normalizeUsage(Object.fromEntries(Object.entries(total).map(([key, value]) => [key, value == null ? null : value - (priorUsage[key] ?? 0)])));
             // Luna can put its whole reply in commentary and finish with an empty final item.
             const text = [...request.messages.values()].map((item) => item.text ?? item.raw ?? item.delta)
               .filter((part) => part.trim()).join('\n');
             requireDeliveredText('Codex', text, usage);
+            if (!history.slice(request.from).some((item) => item.role === 'assistant')) { // a cut turn may not report its own text
+              history.push({ type: 'message', role: 'assistant', content: [{ type: 'output_text', text }] });
+            }
             pending = null;
             priorUsage = total;
             request.resolve({
@@ -217,6 +264,10 @@ export function codexProvider({ model, effort, patience = 30_000 }) {
           capabilities: { experimentalApi: true, requestAttestation: false },
         });
         process.write({ jsonrpc: '2.0', method: 'initialized' });
+        await openThread();
+      }
+
+      async function openThread() {
         const start = await rpc('thread/start', {
           cwd, model, allowProviderModelFallback: false, sandbox: 'read-only', approvalPolicy: 'never',
           baseInstructions: system, developerInstructions: '', ephemeral: true,
@@ -235,12 +286,9 @@ export function codexProvider({ model, effort, patience = 30_000 }) {
           if (!threadId) await initialize();
           if (failure) throw failure;
           const result = new Promise((resolve, rejectTurn) => {
-            pending = { resolve, reject: rejectTurn, started: Date.now(), flags: new Set(), messages: new Map() };
+            pending = { text, resolve, reject: rejectTurn, started: Date.now(), flags: new Set(), messages: new Map() };
           });
-          void rpc('turn/start', {
-            threadId, input: [{ type: 'text', text, text_elements: [] }], environments: [],
-            ...(effort ? { effort } : {}),
-          }).catch(reject);
+          ask(pending).catch(reject);
           return result;
         },
         async close() {

@@ -204,7 +204,7 @@ const readline = require('node:readline');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const send = data => console.log(JSON.stringify(data));
-let turn = 0;
+let turn = 0, threads = 0;
 for (const flag of ['--disable', 'shell_tool', 'web_search="disabled"']) assert(process.argv.includes(flag));
 readline.createInterface({ input: process.stdin }).on('line', line => {
   const { id, method, params } = JSON.parse(line);
@@ -215,17 +215,30 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
     assert.deepEqual(params.environments, []);
     assert.deepEqual(fs.readdirSync(params.cwd), []);
     assert.equal(params.baseInstructions, 'Game rules');
-    send({ id, result: { isolatedDynamicTools: true, instructionSources: [], model: params.model, thread: { id: 'demo' } } });
+    send({ id, result: { isolatedDynamicTools: true, instructionSources: [], model: params.model, thread: { id: 'demo' + (threads++ || '') } } });
+  }
+  if (method === 'thread/inject_items') {
+    assert.equal(params.threadId, 'demo1');
+    assert.deepEqual(params.items.filter(item => item.role).map(item => item.role + ':' + (item.content[0].text)), ['user:first', 'assistant:look']);
+    for (const item of params.items) send({ method: 'rawResponseItem/completed', params: { threadId: 'demo1', item } });
+    send({ id, result: {} });
   }
   if (method === 'turn/interrupt') {
     send({ id, result: {} });
-    send({ method: 'turn/completed', params: { threadId: 'demo', turn: { id: params.turnId, status: 'failed', error: { message: 'stream disconnected' }, items: [] } } });
+    send({ method: 'turn/completed', params: { threadId: params.threadId, turn: { id: params.turnId, status: 'failed', error: { message: 'stream disconnected' }, items: [] } } });
   }
   if (method === 'turn/start') {
+    const asked = params.input[0].text;
+    if (asked === 'silent' && params.threadId === 'demo') return (send({ id, result: { turn: { id: 'mute' } } }), send({ method: 'turn/started', params: { threadId: 'demo', turn: { id: 'mute' } } }));
+    if (asked === 'silent') turn = 0;
     turn++;
     const turnId = String(turn);
     send({ id, result: { turn: { id: turnId } } });
-    const event = (method, params) => send({ method, params: { threadId: 'demo', turnId, ...params } });
+    const event = (method, params) => send({ method, params: { threadId: threads > 1 ? 'demo1' : 'demo', turnId, ...params } });
+    if (threads > 1) event('rawResponseItem/completed', { turnId: 'old', item: { id: 'echo', type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'late echo' }] } });
+    send({ method: 'turn/started', params: { threadId: threads > 1 ? 'demo1' : 'demo', turn: { id: turnId } } });
+    if (threads > 1) event('rawResponseItem/completed', { turnId: 'old', item: { id: 'echo', type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'late echo' }] } });
+    if (turn === 1) event('rawResponseItem/completed', { item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: asked }] } });
     if (turn === 1) event('rawResponseItem/completed', { item: { id: 'raw', type: 'message', role: 'assistant', content: [{ type: 'output_text', text: 'look' }] } });
     if (turn === 2) {
       event('item/agentMessage/delta', { itemId: 'dropped', delta: 'end d' });
@@ -259,13 +272,17 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
   });
   process.env.PATH = `${bin}:${path}`;
   process.env.CODEX_HOME = join(bin, 'empty-auth-source');
-  const adapter = codexProvider({ ...parseModelSpec('codex:test@low'), patience: 100 });
+  const adapter = codexProvider({ ...parseModelSpec('codex:test@low'), patience: 100, quiet: 600 });
   const session = await adapter.start({ system: 'Game rules', cwd: directory.cwd });
   try {
     const first = await session.send('first');
     assert.equal(first.text, 'look');
     assert.equal(first.usage.in, 100);
     assert.deepEqual(first.flags, ['tool:fake_tool']);
+    const again = await session.send('silent'); // held back forever: same conversation, new thread, same question
+    assert.equal(again.text, 'look');
+    assert.equal(again.usage.in, 100);
+    assert(again.flags.includes('reply:asked-again'));
     const second = await session.send('second');
     assert.equal(second.text, 'end day');
     assert.equal(second.usage.in, 100);
