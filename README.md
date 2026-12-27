@@ -135,9 +135,9 @@ Full definitions, with what each number does not show, are in [docs/METRICS.md](
 - Models run through their own CLIs, with tools off. The CLIs may add their own system text, which is the same for every
   town but not across vendors.
 - The GPT models sometimes keep writing after a finished answer, in Astra's case for minutes. The runner stops a reply 1,000
-  characters after its last finished block and flags it `reply:cut`. No real answer in 5,310 recorded replies had a gap longer
+  characters or 30 seconds after its last finished block and flags it `reply:cut`. No real answer in 5,310 recorded replies had a gap longer
   than 398. Most games here were played with a 4,000 cut; only Astra's sprint city, days 2 and 3 of its
-  sprint town, and two of its swaps used 1,000.
+  sprint town, and two of its swaps used the shorter limits.
 - Everything is in English and in one setting. This is a test of learning through notes, not of general ability.
 - Scores from different protocol versions can't be compared. Each version has a git tag, `protocol-N`.
 

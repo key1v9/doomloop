@@ -42,16 +42,22 @@ async function isolatedHome(cwd) {
 
 const RUNAWAY = 1_000; // in 5,310 recorded replies, real answers never paused between blocks for more than 398
 
-/** True once a finished reply (closed commands or notebook) is trailed by far more text than any real answer has. */
-export function runsOn(text) {
-  if (text.length < RUNAWAY) return false;
+const STARTED = /^[ \t]*(?:`{3,}|~{3,})|<notebook>/m;
+
+/** Where the last finished part of a reply (closed commands or notebook) ends, or -1. */
+function finishedAt(text) {
   const block = [...text.matchAll(/^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*/gm)].at(-1);
   const book = text.lastIndexOf('</notebook>');
-  const end = Math.max(block ? block.index + block[0].length : -1, book);
+  return Math.max(block ? block.index + block[0].length : -1, book);
+}
+
+/** True once a finished reply is trailed by far more text than any real answer has. */
+export function runsOn(text, end = finishedAt(text)) {
   return end >= 0 && text.length - end > RUNAWAY;
 }
 
-export function codexProvider({ model, effort }) {
+/** `patience`: how long a finished reply may trail on, in ms. The filler can be too slow to ever reach RUNAWAY. */
+export function codexProvider({ model, effort, patience = 30_000 }) {
   return {
     async start({ system, cwd }) {
       const home = await isolatedHome(cwd);
@@ -66,12 +72,21 @@ export function codexProvider({ model, effort }) {
       function reject(error) {
         failure = error;
         if (pending) {
+          clearInterval(pending.timer);
           error.flags = [...new Set([...(error.flags ?? []), ...pending.flags])];
           pending.reject(error);
           pending = null;
         }
         for (const call of calls.values()) call.reject(error);
         calls.clear();
+      }
+
+      function cut(turnId) {
+        if (pending.cut) return;
+        clearInterval(pending.timer);
+        pending.cut = true;
+        pending.flags.add('reply:cut');
+        void rpc('turn/interrupt', { threadId, turnId }).catch(() => {}); // it may have just ended by itself
       }
 
       function message(id) {
@@ -128,14 +143,17 @@ export function codexProvider({ model, effort }) {
             const item = message(params.itemId);
             item.delta += params.delta;
             // Some models miss their stop signal and trail filler for minutes after a complete answer.
-            if (!pending.cut && item.delta.length >= (item.check ?? RUNAWAY)) {
-              item.check = item.delta.length + 250;
-              if (runsOn(item.delta)) {
-                pending.cut = true;
-                pending.flags.add('reply:cut');
-                void rpc('turn/interrupt', { threadId, turnId: params.turnId }).catch(() => {}); // it may have just ended by itself
-              }
+            if (pending.cut) return;
+            item.end ??= -1;
+            const end = /[`~>]/.test(params.delta) || item.delta.length < 200 ? finishedAt(item.delta) : item.end;
+            if (end > item.end) {
+              item.end = end;
+              clearInterval(pending.timer);
+              pending.timer = setInterval(() => {
+                if (!STARTED.test(item.delta.slice(item.end))) cut(params.turnId); // else a further part is on its way
+              }, patience);
             }
+            if (runsOn(item.delta, item.end)) cut(params.turnId);
           } else if (event.method === 'rawResponseItem/completed') {
             const item = params.item;
             if (/(?:_call|_tool_call)$/.test(item.type)) pending.flags.add(flagTool(item.name ?? item.type));
@@ -144,6 +162,7 @@ export function codexProvider({ model, effort }) {
               if (text.trim()) message(item.id).raw = text;
             }
           } else if (event.method === 'error' && params.willRetry && !pending.cut) {
+            clearInterval(pending.timer);
             pending.messages.clear(); // the dropped attempt's half-written text is not part of the reply
           } else if (event.method === 'model/rerouted') {
             reject(new ProviderError('Codex rerouted the requested model', { flags: ['model:rerouted'] }));
@@ -161,6 +180,7 @@ export function codexProvider({ model, effort }) {
               return;
             }
             const request = pending;
+            clearInterval(request.timer);
             const total = request.total ?? priorUsage;
             const usage = request.cut && !request.total ? normalizeUsage() : normalizeUsage(Object.fromEntries(Object.entries(total).map(([key, value]) => [key, value == null ? null : value - (priorUsage[key] ?? 0)])));
             // Luna can put its whole reply in commentary and finish with an empty final item.

@@ -237,6 +237,11 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
       for (let i = 0; i < 6; i++) event('item/agentMessage/delta', { itemId: 'long', delta: ' \\n'.repeat(500) });
       return;
     }
+    if (turn === 5) {
+      event('item/agentMessage/delta', { itemId: 'slow', delta: '~~~do\\nlook\\n~~~\\nThen:\\n~~~do\\nwait' });
+      setTimeout(() => event('item/agentMessage/delta', { itemId: 'slow', delta: ' 5\\n~~~\\n end' }), 250);
+      return;
+    }
     if (turn === 3) event('item/completed', { item: { id: 'comment', type: 'agentMessage', phase: 'commentary', text: 'look' } });
     event('rawResponseItem/completed', { item: { type: 'function_call', name: 'fake_tool' } });
     event('thread/tokenUsage/updated', { tokenUsage: { total: { inputTokens: turn * 100, outputTokens: turn * 20 } } });
@@ -254,7 +259,7 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
   });
   process.env.PATH = `${bin}:${path}`;
   process.env.CODEX_HOME = join(bin, 'empty-auth-source');
-  const adapter = codexProvider(parseModelSpec('codex:test@low'));
+  const adapter = codexProvider({ ...parseModelSpec('codex:test@low'), patience: 100 });
   const session = await adapter.start({ system: 'Game rules', cwd: directory.cwd });
   try {
     const first = await session.send('first');
@@ -270,6 +275,9 @@ readline.createInterface({ input: process.stdin }).on('line', line => {
     assert(cut.flags.includes('reply:cut'));
     assert.equal(cut.usage.out, null);
     assert(!runsOn(`${'x'.repeat(9_000)}\n~~~do\nlook\n~~~\nDone.`) && !runsOn(`~~~do\n${'look\n'.repeat(2_000)}`));
+    const slow = await session.send('trails off');
+    assert.deepEqual(parseReply(slow.text).commands, ['look', 'wait 5']); // waits for the second block, not for the filler
+    assert(slow.flags.includes('reply:cut'));
     const block = '~~~do\nlook\n~~~\n';
     assert(runsOn(block + ' .\n'.repeat(400)) && !runsOn(block + 'why '.repeat(200) + block));
     await assert.rejects(session.send('missing'), { transient: true, message: /output tokens without delivering reply text/ });
