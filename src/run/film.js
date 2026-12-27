@@ -15,11 +15,20 @@ const FPS = 24;
 const PACE = { day: 4, night: 2.6, lastDay: 15, lastNight: 3.5 };
 
 async function findBrowser() {
-  const cache = join(homedir(), 'Library/Caches/ms-playwright');
-  const shells = (await readdir(cache).catch(() => [])).filter((name) => name.startsWith('chromium_headless_shell')).sort().reverse()
-    .map((name) => join(cache, name, 'chrome-headless-shell-mac-arm64/chrome-headless-shell'));
+  const caches = [
+    [join(homedir(), 'Library/Caches/ms-playwright'), ['chrome-headless-shell-mac-arm64/chrome-headless-shell', 'chrome-headless-shell-mac-x64/chrome-headless-shell']],
+    [join(homedir(), '.cache/ms-playwright'), ['chrome-headless-shell-linux64/chrome-headless-shell', 'chrome-linux/headless_shell']],
+  ];
+  const shells = (await Promise.all(caches.map(async ([dir, rels]) =>
+    (await readdir(dir).catch(() => [])).filter((name) => name.startsWith('chromium_headless_shell')).sort().reverse()
+      .flatMap((name) => rels.map((rel) => join(dir, name, rel)))))).flat();
   const apps = ['Google Chrome', 'Chromium', 'Brave Browser', 'Microsoft Edge'].map((name) => `/Applications/${name}.app/Contents/MacOS/${name}`);
-  const found = [process.env.CHROME_PATH, ...shells, ...apps, '/usr/bin/google-chrome', '/usr/bin/chromium'].find((path) => path && existsSync(path));
+  const linux = ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser'];
+  const win = [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA].filter(Boolean).flatMap((base) => [
+    join(base, 'Google/Chrome/Application/chrome.exe'),
+    join(base, 'Microsoft/Edge/Application/msedge.exe'),
+  ]);
+  const found = [process.env.CHROME_PATH, ...shells, ...apps, ...linux, ...win].find((path) => path && existsSync(path));
   if (!found) throw new Error('No Chromium browser found. Set CHROME_PATH.');
   return found;
 }

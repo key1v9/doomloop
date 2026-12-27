@@ -14,12 +14,13 @@ const root = new URL('../', import.meta.url);
 const get = async (path, as = 'text') => { const r = await fetch(new URL(String(path).replace(/^\/+/, ''), root), { cache: 'no-store' }); if (!r.ok) throw new Error(`${path} answered ${r.status}`); return r[as](); };
 async function worldOf(id, path = '') { const camp = /^\/?(runs\/[^/]+)\//.exec(path)?.[1]; if (camp) { const own = await get(`${camp}/worlds/${encodeURIComponent(id)}.json`, 'json').catch(() => null); if (own) return own; } try { return await get(`worlds/${encodeURIComponent(id)}.json`, 'json'); } catch (e) { if (id === 'demo-0') return (await import('../test/demo-world.js')).demo; throw new Error(`The town "${id}" is missing from worlds/. ${e.message}`); } }
 async function load(path) { const text = await get(path), log = parseLog(text); if (!log.header) throw new Error(`${path} has no header line, so it is not a run log.`); const world = await worldOf(log.header.worldId, path); return { ...relive(world, log), path, size: text.length }; }
-async function mock(who) { const { mockLog } = await import('./dev/mock.js'), world = await worldOf('demo-0'); return relive(world, parseLog(mockLog(world, who))); }
+async function index() { return get('api/index', 'json').catch(() => get('runs/index.json', 'json')).catch(() => null); }
+async function mock(who) { const { mockLog } = await import('./lib/mock.js'), world = await worldOf('demo-0'); return relive(world, parseLog(mockLog(world, who))); }
 async function choose() {
   if (Q.has('mock')) return Q.get('mock') === '2' ? [await mock('a'), await mock('b')] : [await mock(Q.get('mock') === 'b' ? 'b' : 'a')];
   if (Q.has('a') && Q.has('b')) return Promise.all([load(Q.get('a')), load(Q.get('b'))]);
   if (Q.has('run')) return [await load(Q.get('run'))];
-  const idx = await get('api/index', 'json').catch(() => null), games = idx?.campaigns.flatMap((c) => c.games) ?? [];
+  const idx = await index(), games = idx?.campaigns.flatMap((c) => c.games) ?? [];
   const best = games.filter((g) => g.status === 'done' && !g.swap && !g.spec.startsWith('bot:')).sort((a, b) => (b.score ?? -1) - (a.score ?? -1) || (b.tier === 'village') - (a.tier === 'village'))[0] ?? games[0];
   if (!best) { S.demo = true; return [await mock('a')]; }
   const g = await load(best.path); queueMicrotask(() => !capture && !Q.has('play') && playbill(idx)); return [g];
@@ -98,7 +99,7 @@ addEventListener('keydown', (e) => {
     '[': () => (S.speed = SPEEDS[Math.max(0, SPEEDS.indexOf(S.speed) - 1)], buttons(), true), ']': () => (S.speed = SPEEDS[Math.min(3, SPEEDS.indexOf(S.speed) + 1)], buttons(), true) }[e.key]; if (act && /^(Arrow|Home|n$)/.test(e.key) && S.live) follow(false); if (act?.()) e.preventDefault();
 });
 async function playbill(idx) {
-  idx ??= await get('api/index', 'json').catch(() => null); const d = $('bill'), camps = idx?.campaigns.filter((c) => c.games.length) ?? [];
+  idx ??= await index(); const d = $('bill'), camps = idx?.campaigns.filter((c) => c.games.length) ?? [];
   d.replaceChildren(el('div', { class: 'top' }, el('h2', { class: 'cut', id: 'bill-h', text: 'Now showing' }), el('button', { class: 'key', type: 'button', text: 'Close', onclick: () => d.close() })), ...(camps.length ? camps.flatMap((c) => [el('h3', { text: c.id }), el('table', {}, c.games.map((g) => el('tr', {}, el('td', {}, el('a', { href: `?run=${g.path.replace(/^\//, '')}&${['done', 'failed'].includes(g.status) ? 'play' : 'live'}=1`, text: g.label })), el('td', { text: g.worldId }), el('td', { text: g.status === 'done' ? `${Math.round(g.score)}% saved` : g.status === 'failed' ? 'failed' : `playing, day ${g.loop ?? 1}` }))))]) : [el('p', { text: 'No games on file yet. Run one with ./doomloop, or watch the rehearsal.' })]), el('p', { style: 'margin-top:18px' }, el('a', { href: '?mock=1&play=1', text: 'Watch the rehearsal' }), ' (invented models, demo town)'));
   if (!d.open) d.showModal();
 }

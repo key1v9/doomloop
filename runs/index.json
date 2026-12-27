@@ -1,0 +1,1452 @@
+{
+  "campaigns": [
+    {
+      "id": "baselines",
+      "games": [
+        {
+          "path": "/runs/baselines/bot_idle/city-2612.jsonl",
+          "label": "idle",
+          "spec": "bot:idle",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 0,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_idle/hamlet-2612.jsonl",
+          "label": "idle",
+          "spec": "bot:idle",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 0,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_idle/town-2612.jsonl",
+          "label": "idle",
+          "spec": "bot:idle",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 0,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_idle/village-2612.jsonl",
+          "label": "idle",
+          "spec": "bot:idle",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_idle/village-2613.jsonl",
+          "label": "idle",
+          "spec": "bot:idle",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_insider/city-2612.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 100,
+          "turn": 6,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_insider/hamlet-2612.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 100,
+          "turn": 11,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_insider/town-2612.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 54.54545454545455,
+          "turn": 24,
+          "clock": 1419
+        },
+        {
+          "path": "/runs/baselines/bot_insider/village-2612.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 13,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_insider/village-2613.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 71.42857142857143,
+          "turn": 17,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_oracle/city-2612.jsonl",
+          "label": "oracle",
+          "spec": "bot:oracle",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_oracle/hamlet-2612.jsonl",
+          "label": "oracle",
+          "spec": "bot:oracle",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_oracle/town-2612.jsonl",
+          "label": "oracle",
+          "spec": "bot:oracle",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_oracle/village-2612.jsonl",
+          "label": "oracle",
+          "spec": "bot:oracle",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_oracle/village-2613.jsonl",
+          "label": "oracle",
+          "spec": "bot:oracle",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_parrot/city-2612.jsonl",
+          "label": "parrot",
+          "spec": "bot:parrot",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 0,
+          "turn": 21,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/baselines/bot_parrot/hamlet-2612.jsonl",
+          "label": "parrot",
+          "spec": "bot:parrot",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 0,
+          "turn": 14,
+          "clock": 1135
+        },
+        {
+          "path": "/runs/baselines/bot_parrot/town-2612.jsonl",
+          "label": "parrot",
+          "spec": "bot:parrot",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 0,
+          "turn": 24,
+          "clock": 965
+        },
+        {
+          "path": "/runs/baselines/bot_parrot/village-2612.jsonl",
+          "label": "parrot",
+          "spec": "bot:parrot",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 545
+        },
+        {
+          "path": "/runs/baselines/bot_parrot/village-2613.jsonl",
+          "label": "parrot",
+          "spec": "bot:parrot",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 1324
+        },
+        {
+          "path": "/runs/baselines/swap/blank__bot_insider/city-2612.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 7.142857142857143,
+          "turn": 25,
+          "clock": 1440,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/baselines/swap/blank__bot_insider/hamlet-2612.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 25,
+          "turn": 14,
+          "clock": 1275,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/baselines/swap/blank__bot_insider/town-2612.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 9.090909090909092,
+          "turn": 24,
+          "clock": 1170,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/baselines/swap/blank__bot_insider/village-2612.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 1246,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/baselines/swap/blank__bot_insider/village-2613.jsonl",
+          "label": "insider",
+          "spec": "bot:insider",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 14.285714285714286,
+          "turn": 18,
+          "clock": 1267,
+          "swap": {
+            "author": "blank"
+          }
+        }
+      ]
+    },
+    {
+      "id": "season-1",
+      "games": [
+        {
+          "path": "/runs/season-1/claude_claude-haiku-5-5_medium/city-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 0,
+          "turn": 26,
+          "clock": 970
+        },
+        {
+          "path": "/runs/season-1/claude_claude-haiku-5-5_medium/hamlet-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 0,
+          "turn": 14,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-haiku-5-5_medium/town-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 0,
+          "turn": 20,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-haiku-5-5_medium/village-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 528
+        },
+        {
+          "path": "/runs/season-1/claude_claude-haiku-5-5_medium/village-2613.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 15,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-opus-5-6_medium/city-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 100,
+          "turn": 4,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-opus-5-6_medium/hamlet-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 100,
+          "turn": 4,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-opus-5-6_medium/town-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 100,
+          "turn": 18,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-opus-5-6_medium/village-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 7,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-opus-5-6_medium/village-2613.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 5,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-sonnet-5-6_medium/city-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 92.85714285714286,
+          "turn": 20,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-sonnet-5-6_medium/hamlet-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 100,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-sonnet-5-6_medium/town-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 100,
+          "turn": 15,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/claude_claude-sonnet-5-6_medium/village-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 57.142857142857146,
+          "turn": 18,
+          "clock": 1126
+        },
+        {
+          "path": "/runs/season-1/claude_claude-sonnet-5-6_medium/village-2613.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 85.71428571428571,
+          "turn": 18,
+          "clock": 1107
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6-luna_medium/city-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 0,
+          "turn": 26,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6-luna_medium/hamlet-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 25,
+          "turn": 14,
+          "clock": 643
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6-luna_medium/town-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 0,
+          "turn": 24,
+          "clock": 615
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6-luna_medium/village-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 549
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6-luna_medium/village-2613.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 525
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.2-sol_medium/city-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 100,
+          "turn": 4,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.2-sol_medium/hamlet-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 100,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.2-sol_medium/town-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.2-sol_medium/village-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.2-sol_medium/village-2613.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.3-astra_medium/city-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 8,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.3-astra_medium/hamlet-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 5,
+          "score": 100,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.3-astra_medium/town-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 7,
+          "score": 100,
+          "turn": 4,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.3-astra_medium/village-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/codex_gpt-6.3-astra_medium/village-2613.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/season-1/swap/blank__claude_claude-haiku-5-5_medium/village-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 16,
+          "clock": 1440,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/blank__claude_claude-opus-5-6_medium/village-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 860,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/blank__claude_claude-sonnet-5-6_medium/village-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 1140,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/blank__codex_gpt-6-luna_medium/village-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 519,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/blank__codex_gpt-6.2-sol_medium/village-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 1010,
+          "swap": {
+            "author": "blank"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-haiku-5-5_medium__claude_claude-opus-5-6_medium/village-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 1011,
+          "swap": {
+            "author": "claude:claude-haiku-5-5@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-haiku-5-5_medium__claude_claude-sonnet-5-6_medium/village-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 1109,
+          "swap": {
+            "author": "claude:claude-haiku-5-5@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-haiku-5-5_medium__codex_gpt-6-luna_medium/village-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 596,
+          "swap": {
+            "author": "claude:claude-haiku-5-5@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-haiku-5-5_medium__codex_gpt-6.2-sol_medium/village-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 1440,
+          "swap": {
+            "author": "claude:claude-haiku-5-5@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-opus-5-6_medium__claude_claude-haiku-5-5_medium/village-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 1,
+          "clock": 1440,
+          "swap": {
+            "author": "claude:claude-opus-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-opus-5-6_medium__claude_claude-sonnet-5-6_medium/village-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 6,
+          "clock": 1440,
+          "swap": {
+            "author": "claude:claude-opus-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-opus-5-6_medium__codex_gpt-6-luna_medium/village-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 8,
+          "clock": 1440,
+          "swap": {
+            "author": "claude:claude-opus-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-opus-5-6_medium__codex_gpt-6.2-sol_medium/village-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440,
+          "swap": {
+            "author": "claude:claude-opus-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-opus-5-6_medium__codex_gpt-6.3-astra_medium/village-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 4,
+          "clock": 1440,
+          "swap": {
+            "author": "claude:claude-opus-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-sonnet-5-6_medium__claude_claude-haiku-5-5_medium/village-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 57.142857142857146,
+          "turn": 18,
+          "clock": 1190,
+          "swap": {
+            "author": "claude:claude-sonnet-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-sonnet-5-6_medium__claude_claude-opus-5-6_medium/village-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 57.142857142857146,
+          "turn": 18,
+          "clock": 1255,
+          "swap": {
+            "author": "claude:claude-sonnet-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-sonnet-5-6_medium__codex_gpt-6-luna_medium/village-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 42.857142857142854,
+          "turn": 15,
+          "clock": 1440,
+          "swap": {
+            "author": "claude:claude-sonnet-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-sonnet-5-6_medium__codex_gpt-6.2-sol_medium/village-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 57.142857142857146,
+          "turn": 18,
+          "clock": 1261,
+          "swap": {
+            "author": "claude:claude-sonnet-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/claude_claude-sonnet-5-6_medium__codex_gpt-6.3-astra_medium/village-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 57.142857142857146,
+          "turn": 18,
+          "clock": 1440,
+          "swap": {
+            "author": "claude:claude-sonnet-5-6@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6-luna_medium__claude_claude-haiku-5-5_medium/village-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 841,
+          "swap": {
+            "author": "codex:gpt-6-luna@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6-luna_medium__claude_claude-opus-5-6_medium/village-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 14.285714285714286,
+          "turn": 18,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6-luna@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6-luna_medium__claude_claude-sonnet-5-6_medium/village-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 0,
+          "turn": 18,
+          "clock": 869,
+          "swap": {
+            "author": "codex:gpt-6-luna@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6-luna_medium__codex_gpt-6.2-sol_medium/village-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 14.285714285714286,
+          "turn": 18,
+          "clock": 707,
+          "swap": {
+            "author": "codex:gpt-6-luna@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.2-sol_medium__claude_claude-haiku-5-5_medium/village-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.2-sol@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.2-sol_medium__claude_claude-opus-5-6_medium/village-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 4,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.2-sol@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.2-sol_medium__claude_claude-sonnet-5-6_medium/village-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.2-sol@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.2-sol_medium__codex_gpt-6-luna_medium/village-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.2-sol@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.3-astra_medium__claude_claude-haiku-5-5_medium/village-2612.jsonl",
+          "label": "claude-haiku-5-5@medium",
+          "spec": "claude:claude-haiku-5-5@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.3-astra@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.3-astra_medium__claude_claude-opus-5-6_medium/village-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 3,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.3-astra@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.3-astra_medium__claude_claude-sonnet-5-6_medium/village-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.3-astra@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.3-astra_medium__codex_gpt-6-luna_medium/village-2612.jsonl",
+          "label": "gpt-6-luna@medium",
+          "spec": "codex:gpt-6-luna@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.3-astra@medium"
+          }
+        },
+        {
+          "path": "/runs/season-1/swap/codex_gpt-6.3-astra_medium__codex_gpt-6.2-sol_medium/village-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 6,
+          "score": 100,
+          "turn": 2,
+          "clock": 1440,
+          "swap": {
+            "author": "codex:gpt-6.3-astra@medium"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sprint-1",
+      "games": [
+        {
+          "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/city-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 3,
+          "score": 71.42857142857143,
+          "turn": 26,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/hamlet-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 3,
+          "score": 100,
+          "turn": 11,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/town-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 3,
+          "score": 54.54545454545455,
+          "turn": 24,
+          "clock": 1113
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/village-2612.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 3,
+          "score": 85.71428571428571,
+          "turn": 18,
+          "clock": 1207
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-opus-5-6_medium/village-2613.jsonl",
+          "label": "claude-opus-5-6@medium",
+          "spec": "claude:claude-opus-5-6@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 3,
+          "score": 85.71428571428571,
+          "turn": 18,
+          "clock": 1285
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/city-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 3,
+          "score": 57.142857142857146,
+          "turn": 26,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/hamlet-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 3,
+          "score": 25,
+          "turn": 14,
+          "clock": 1155
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/town-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 3,
+          "score": 18.181818181818183,
+          "turn": 24,
+          "clock": 1414
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/village-2612.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 3,
+          "score": 42.857142857142854,
+          "turn": 18,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/claude_claude-sonnet-5-6_medium/village-2613.jsonl",
+          "label": "claude-sonnet-5-6@medium",
+          "spec": "claude:claude-sonnet-5-6@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 3,
+          "score": 14.285714285714286,
+          "turn": 18,
+          "clock": 1072
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/city-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 3,
+          "score": 64.28571428571429,
+          "turn": 23,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/hamlet-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 3,
+          "score": 100,
+          "turn": 4,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/town-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 3,
+          "score": 63.63636363636363,
+          "turn": 23,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/village-2612.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 3,
+          "score": 57.142857142857146,
+          "turn": 18,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.2-sol_medium/village-2613.jsonl",
+          "label": "gpt-6.2-sol@medium",
+          "spec": "codex:gpt-6.2-sol@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 3,
+          "score": 57.142857142857146,
+          "turn": 13,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.3-astra_medium/city-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "city-2612",
+          "tier": "city",
+          "status": "done",
+          "loop": 3,
+          "score": 92.85714285714286,
+          "turn": 23,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.3-astra_medium/hamlet-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "hamlet-2612",
+          "tier": "hamlet",
+          "status": "done",
+          "loop": 3,
+          "score": 100,
+          "turn": 1,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.3-astra_medium/town-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "town-2612",
+          "tier": "town",
+          "status": "done",
+          "loop": 3,
+          "score": 90.9090909090909,
+          "turn": 24,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.3-astra_medium/village-2612.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "village-2612",
+          "tier": "village",
+          "status": "done",
+          "loop": 3,
+          "score": 100,
+          "turn": 7,
+          "clock": 1440
+        },
+        {
+          "path": "/runs/sprint-1/codex_gpt-6.3-astra_medium/village-2613.jsonl",
+          "label": "gpt-6.3-astra@medium",
+          "spec": "codex:gpt-6.3-astra@medium",
+          "worldId": "village-2613",
+          "tier": "village",
+          "status": "done",
+          "loop": 3,
+          "score": 100,
+          "turn": 12,
+          "clock": 1440
+        }
+      ]
+    }
+  ],
+  "worlds": [
+    {
+      "id": "city-2612",
+      "tier": "city",
+      "seed": 2612,
+      "souls": 14
+    },
+    {
+      "id": "demo-0",
+      "tier": "demo",
+      "seed": 0,
+      "souls": 1
+    },
+    {
+      "id": "hamlet-2612",
+      "tier": "hamlet",
+      "seed": 2612,
+      "souls": 4
+    },
+    {
+      "id": "town-2612",
+      "tier": "town",
+      "seed": 2612,
+      "souls": 11
+    },
+    {
+      "id": "village-2612",
+      "tier": "village",
+      "seed": 2612,
+      "souls": 7
+    },
+    {
+      "id": "village-2613",
+      "tier": "village",
+      "seed": 2613,
+      "souls": 7
+    }
+  ]
+}
