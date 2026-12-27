@@ -25,33 +25,34 @@ last day, averaged over the five towns.
 
 | Model | Season 1 (5 to 8 days) | Sprint (3 days) |
 |---|---|---|
-| Claude Opus 5.6 | **100** | **79** (67 to 92) |
+| GPT-6.3 Astra | **100** | **97** (93 to 100) |
+| Claude Opus 5.6 | **100** | 79 (67 to 92) |
 | GPT-6.2 Sol | **100** | 68 (58 to 85) |
-| GPT-6.3 Astra | 100 on 4 towns, city unfinished | not run |
 | Claude Sonnet 5.6 | 87 | 31 (17 to 47) |
 | GPT-6 Luna | 5 | not run |
 | Claude Haiku 5.5 | 0 | not run |
 
-- **Season 1 is already full at the top.** Opus and Sol saved everyone in all five towns, so use the sprint to compare strong
-  models. There Opus leads Sol by 11 points, but the likely range (−3 to 25) includes zero.
-- **Astra learned fastest.** It had a perfect day by day 3 in all four towns it finished. It hit an account usage limit before the
-  city and was not entered in the sprint.
-- **Weak models fail at finding things out.** Luna and Haiku never discovered over 90% of the secrets in the four towns
-  everyone finished.
+- **Season 1 is already full at the top.** Astra, Opus and Sol saved everyone in all five towns, so use the sprint to compare
+  strong models.
+- **Astra wins the sprint.** It lost two people in five towns. It leads Opus by 17 points (likely range 7 to 28) and Sol by 28
+  (14 to 40). Opus leads Sol by 11, but that range (−3 to 25) includes zero.
+- **Astra learned fastest.** In Season 1 it had a perfect day by day 3 in every town except the city, where it took until day 6.
+- **Weak models fail at finding things out.** Luna and Haiku never discovered over 90% of the secrets in the five
+  towns.
 
 ### Whose notes would you want?
 
 Each model lived only the last day of `village-2612`, holding a notebook written by someone else. The numbers are percentages saved.
 
-| Notebook by ↓ / read by → | Opus | Sol | Sonnet | Luna | Haiku |
-|---|---|---|---|---|---|
-| Opus | 100 | 100 | 100 | 100 | 100 |
-| Sol | 100 | 100 | 100 | 100 | 100 |
-| Astra | 100 | – | 100 | – | 100 |
-| Sonnet | 57 | 57 | 57 | 43 | 57 |
-| Luna | 14 | 14 | 0 | 0 | 0 |
-| Haiku | 0 | 0 | 0 | 0 | 0 |
-| Blank | 0 | 0 | 0 | 0 | 0 |
+| Notebook by ↓ / read by → | Astra | Opus | Sol | Sonnet | Luna | Haiku |
+|---|---|---|---|---|---|---|
+| Astra | 100 | 100 | 100 | 100 | 100 | 100 |
+| Opus | 100 | 100 | 100 | 100 | 100 | 100 |
+| Sol | – | 100 | 100 | 100 | 100 | 100 |
+| Sonnet | 57 | 57 | 57 | 57 | 43 | 57 |
+| Luna | – | 14 | 14 | 0 | 0 | 0 |
+| Haiku | – | 0 | 0 | 0 | 0 | 0 |
+| Blank | – | 0 | 0 | 0 | 0 | 0 |
 
 In this village the author decided almost everything and the reader almost nothing. Haiku saved nobody with its own notes and
 all seven people with Opus's. It is one village, so treat it as a strong hint and not a law.
@@ -140,7 +141,8 @@ Full definitions, with what each number does not show, are in [docs/METRICS.md](
   sprint town, and two of its swaps used the shorter limits.
 - Sometimes OpenAI holds a GPT reply back and sends nothing for many minutes. After 90 seconds the runner asks the same
   question again in the same conversation and flags the turn `reply:asked-again`. The model gets no extra information. Before
-  this existed, such a day was restarted from the last notebook.
+  this existed, such a day was restarted from the last notebook, which happened 15 times to Astra, 7 to Sol and 2
+  to each other model. Only the finished attempt at a day counts.
 - Everything is in English and in one setting. This is a test of learning through notes, not of general ability.
 - Scores from different protocol versions can't be compared. Each version has a git tag, `protocol-N`.
 

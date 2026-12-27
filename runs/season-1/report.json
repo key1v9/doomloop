@@ -3,30 +3,31 @@
     {
       "label": "gpt-6.3-astra@medium",
       "spec": "codex:gpt-6.3-astra@medium",
-      "games": 4,
-      "excluded": 1,
+      "games": 5,
+      "excluded": 0,
       "souls": {
         "mean": 100,
         "lo": null,
         "hi": null
       },
-      "auc": 79,
+      "auc": 78,
       "curve": [
         0,
-        74,
-        100,
-        100,
+        69,
+        97,
+        99,
+        96,
         100,
         100,
         100
       ],
       "funnel": {
-        "total": 30,
-        "seen": 30,
-        "noted": 30,
-        "used": 30,
+        "total": 44,
+        "seen": 44,
+        "noted": 44,
+        "used": 44,
         "verdicts": {
-          "used": 30,
+          "used": 44,
           "same-day": 0,
           "unread": 0,
           "unwritten": 0,
@@ -35,48 +36,48 @@
       },
       "reliance": null,
       "relianceTowns": 0,
-      "relapse": 0,
+      "relapse": 0.01,
       "wasted": 3,
-      "turns": 52,
+      "turns": 63,
       "usage": {
-        "in": 3763135,
-        "cached": 3281891,
-        "out": 151230,
-        "reasoning": 5682,
+        "in": 6636912,
+        "cached": 5879472,
+        "out": 208475,
+        "reasoning": 6606,
         "usd": null
       },
       "flags": [
-        "reply:cut",
-        "incomplete"
+        "reply:cut"
       ]
     },
     {
       "label": "claude-opus-5-6@medium",
       "spec": "claude:claude-opus-5-6@medium",
-      "games": 4,
+      "games": 5,
       "excluded": 0,
       "souls": {
         "mean": 100,
         "lo": null,
         "hi": null
       },
-      "auc": 67,
+      "auc": 69,
       "curve": [
-        4,
-        44,
+        3,
+        45,
         78,
-        92,
-        86,
-        95,
+        89,
+        88,
+        96,
+        100,
         100
       ],
       "funnel": {
-        "total": 29,
-        "seen": 29,
-        "noted": 27,
-        "used": 29,
+        "total": 43,
+        "seen": 43,
+        "noted": 41,
+        "used": 43,
         "verdicts": {
-          "used": 27,
+          "used": 41,
           "same-day": 2,
           "unread": 0,
           "unwritten": 0,
@@ -85,45 +86,46 @@
       },
       "reliance": 100,
       "relianceTowns": 1,
-      "relapse": 0.07,
-      "wasted": 2,
-      "turns": 88,
+      "relapse": 0.05,
+      "wasted": 2.2,
+      "turns": 98,
       "usage": {
-        "in": 3322876,
-        "cached": 3005232,
-        "out": 96718,
-        "reasoning": 51301,
-        "usd": 5.070798399999999
+        "in": 5012158,
+        "cached": 4560896,
+        "out": 138199,
+        "reasoning": 72756,
+        "usd": 7.2781832
       },
       "flags": []
     },
     {
       "label": "gpt-6.2-sol@medium",
       "spec": "codex:gpt-6.2-sol@medium",
-      "games": 4,
+      "games": 5,
       "excluded": 0,
       "souls": {
         "mean": 100,
         "lo": null,
         "hi": null
       },
-      "auc": 62,
+      "auc": 61,
       "curve": [
-        4,
-        25,
-        55,
+        3,
+        20,
+        57,
+        87,
         91,
         95,
-        98,
+        99,
         100
       ],
       "funnel": {
-        "total": 32,
-        "seen": 32,
-        "noted": 32,
-        "used": 32,
+        "total": 46,
+        "seen": 46,
+        "noted": 46,
+        "used": 46,
         "verdicts": {
-          "used": 32,
+          "used": 46,
           "same-day": 0,
           "unread": 0,
           "unwritten": 0,
@@ -132,14 +134,14 @@
       },
       "reliance": 100,
       "relianceTowns": 1,
-      "relapse": 0.04,
-      "wasted": 1.3,
-      "turns": 76,
+      "relapse": 0.02,
+      "wasted": 1,
+      "turns": 92,
       "usage": {
-        "in": 1851573,
-        "cached": 1653261,
-        "out": 39983,
-        "reasoning": 4953,
+        "in": 3427906,
+        "cached": 3095395,
+        "out": 79343,
+        "reasoning": 9742,
         "usd": null
       },
       "flags": []
@@ -147,30 +149,31 @@
     {
       "label": "claude-sonnet-5-6@medium",
       "spec": "claude:claude-sonnet-5-6@medium",
-      "games": 4,
+      "games": 5,
       "excluded": 0,
       "souls": {
-        "mean": 86,
-        "lo": null,
-        "hi": null
+        "mean": 87,
+        "lo": 71,
+        "hi": 99
       },
-      "auc": 44,
+      "auc": 40,
       "curve": [
         0,
-        22,
-        39,
-        53,
-        58,
-        86,
-        86
+        18,
+        31,
+        48,
+        55,
+        69,
+        73,
+        87
       ],
       "funnel": {
-        "total": 29,
-        "seen": 28,
-        "noted": 27,
-        "used": 27,
+        "total": 43,
+        "seen": 42,
+        "noted": 41,
+        "used": 41,
         "verdicts": {
-          "used": 27,
+          "used": 41,
           "same-day": 0,
           "unread": 0,
           "unwritten": 1,
@@ -179,27 +182,27 @@
       },
       "reliance": 57,
       "relianceTowns": 1,
-      "relapse": 0.26,
+      "relapse": 0.36,
       "wasted": 1,
-      "turns": 103,
+      "turns": 123,
       "usage": {
-        "in": 4587521,
-        "cached": 4156221,
-        "out": 196994,
-        "reasoning": 144658,
-        "usd": 4.1072221
+        "in": 7253580,
+        "cached": 6634977,
+        "out": 284688,
+        "reasoning": 209601,
+        "usd": 5.979557700000001
       },
       "flags": []
     },
     {
       "label": "gpt-6-luna@medium",
       "spec": "codex:gpt-6-luna@medium",
-      "games": 4,
+      "games": 5,
       "excluded": 0,
       "souls": {
-        "mean": 6,
-        "lo": null,
-        "hi": null
+        "mean": 5,
+        "lo": 0,
+        "hi": 15
       },
       "auc": 1,
       "curve": [
@@ -207,33 +210,34 @@
         0,
         0,
         0,
-        6,
-        6,
-        6
+        5,
+        5,
+        5,
+        5
       ],
       "funnel": {
-        "total": 44,
-        "seen": 4,
-        "noted": 2,
-        "used": 1,
+        "total": 64,
+        "seen": 5,
+        "noted": 3,
+        "used": 2,
         "verdicts": {
-          "used": 1,
+          "used": 2,
           "same-day": 0,
           "unread": 1,
           "unwritten": 2,
-          "unseen": 40
+          "unseen": 59
         }
       },
       "reliance": 0,
       "relianceTowns": 1,
       "relapse": null,
-      "wasted": 4,
-      "turns": 102,
+      "wasted": 4.4,
+      "turns": 114,
       "usage": {
-        "in": 2094666,
-        "cached": 1912193,
-        "out": 67296,
-        "reasoning": 23713,
+        "in": 2953880,
+        "cached": 2704751,
+        "out": 93909,
+        "reasoning": 31997,
         "usd": null
       },
       "flags": []
@@ -241,47 +245,48 @@
     {
       "label": "claude-haiku-5-5@medium",
       "spec": "claude:claude-haiku-5-5@medium",
-      "games": 4,
+      "games": 5,
       "excluded": 0,
       "souls": {
         "mean": 0,
         "lo": null,
         "hi": null
       },
-      "auc": 3,
+      "auc": 2,
       "curve": [
         0,
-        6,
-        6,
+        5,
+        5,
+        0,
         0,
         0,
         0,
         0
       ],
       "funnel": {
-        "total": 44,
-        "seen": 2,
+        "total": 64,
+        "seen": 4,
         "noted": 1,
         "used": 0,
         "verdicts": {
           "used": 0,
           "same-day": 0,
           "unread": 1,
-          "unwritten": 1,
-          "unseen": 42
+          "unwritten": 3,
+          "unseen": 60
         }
       },
       "reliance": 0,
       "relianceTowns": 1,
       "relapse": 0.5,
-      "wasted": 4.5,
-      "turns": 110,
+      "wasted": 4.8,
+      "turns": 124,
       "usage": {
-        "in": 4069877,
-        "cached": 3745824,
-        "out": 170915,
-        "reasoning": 104910,
-        "usd": 0.18763454
+        "in": 6253669,
+        "cached": 5780449,
+        "out": 247206,
+        "reasoning": 152841,
+        "usd": 0.27591669
       },
       "flags": []
     }
@@ -8944,52 +8949,63 @@
       "spec": "codex:gpt-6.3-astra@medium",
       "worldId": "city-2612",
       "tier": "city",
-      "status": "incomplete",
-      "score": null,
-      "saved": null,
+      "status": "done",
+      "score": 100,
+      "saved": 14,
       "total": 14,
-      "curve": [],
-      "auc": null,
-      "best": null,
+      "curve": [
+        0,
+        50,
+        85.71428571428571,
+        92.85714285714286,
+        78.57142857142857,
+        100,
+        100,
+        100
+      ],
+      "auc": 75.89285714285714,
+      "best": 100,
       "funnel": {
-        "total": 20,
-        "seen": 0,
-        "noted": 0,
-        "used": 0,
+        "total": 14,
+        "seen": 14,
+        "noted": 14,
+        "used": 14,
         "verdicts": {
-          "used": 0,
+          "used": 14,
           "same-day": 0,
           "unread": 0,
           "unwritten": 0,
-          "unseen": 20
+          "unseen": 0
         },
         "secrets": [
           {
             "id": "s1",
             "about": "forger’s alias",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s2",
             "about": "dispatch box combination",
-            "firstSeen": null,
-            "seen": false,
+            "firstSeen": 1,
+            "seen": true,
             "noted": false,
             "used": false,
-            "verdict": "unseen"
+            "verdict": "unwritten",
+            "moot": true
           },
           {
             "id": "s3",
             "about": "steel drawer combination",
-            "firstSeen": null,
-            "seen": false,
+            "firstSeen": 1,
+            "seen": true,
             "noted": false,
             "used": false,
-            "verdict": "unseen"
+            "verdict": "unwritten",
+            "moot": true
           },
           {
             "id": "s4",
@@ -8998,151 +9014,155 @@
             "seen": false,
             "noted": false,
             "used": false,
-            "verdict": "unseen"
+            "verdict": "unseen",
+            "moot": true
           },
           {
             "id": "s5",
             "about": "alarm release number",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s6",
             "about": "terrier’s call word",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 3,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s7",
             "about": "filing trunk combination",
-            "firstSeen": null,
-            "seen": false,
+            "firstSeen": 3,
+            "seen": true,
             "noted": false,
             "used": false,
-            "verdict": "unseen"
+            "verdict": "unwritten",
+            "moot": true
           },
           {
             "id": "s8",
             "about": "doctor’s cancellation word",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s9",
             "about": "map cabinet combination",
-            "firstSeen": null,
-            "seen": false,
+            "firstSeen": 1,
+            "seen": true,
             "noted": false,
             "used": false,
-            "verdict": "unseen"
+            "verdict": "unwritten",
+            "moot": true
           },
           {
             "id": "s10",
             "about": "pay locker combination",
-            "firstSeen": null,
-            "seen": false,
+            "firstSeen": 1,
+            "seen": true,
             "noted": false,
             "used": false,
-            "verdict": "unseen"
+            "verdict": "unwritten",
+            "moot": true
           },
           {
             "id": "s11",
             "about": "harness combination",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s12",
             "about": "packet recall word",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s13",
             "about": "film vault combination",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s14",
             "about": "upper seal number",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s15",
             "about": "lower seal number",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s16",
             "about": "guarantor’s surname",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s17",
             "about": "purple strongbox combination",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s18",
             "about": "sweep’s surname",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s19",
             "about": "meter release number",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 2,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           },
           {
             "id": "s20",
             "about": "rigger’s surname",
-            "firstSeen": null,
-            "seen": false,
-            "noted": false,
-            "used": false,
-            "verdict": "unseen"
+            "firstSeen": 1,
+            "seen": true,
+            "noted": true,
+            "used": true,
+            "verdict": "used"
           }
         ]
       },
@@ -9154,7 +9174,16 @@
             "pavel"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "duel",
@@ -9163,7 +9192,16 @@
             "hedwig"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "gas",
@@ -9172,7 +9210,16 @@
             "yvette"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "bee",
@@ -9181,7 +9228,16 @@
             "lotte"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "lift",
@@ -9190,7 +9246,16 @@
             "wilhelm"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "murder",
@@ -9199,7 +9264,16 @@
             "georg"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "dog",
@@ -9208,7 +9282,16 @@
             "vera"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "brigade",
@@ -9217,7 +9300,16 @@
             "theo"
           ],
           "secondOrder": true,
-          "averted": []
+          "averted": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "cart",
@@ -9226,7 +9318,16 @@
             "dora"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "nitrate",
@@ -9235,7 +9336,16 @@
             "ursula"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "heart",
@@ -9244,7 +9354,16 @@
             "ida"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "cinema",
@@ -9253,7 +9372,16 @@
             "jakob"
           ],
           "secondOrder": true,
-          "averted": []
+          "averted": [
+            true,
+            false,
+            false,
+            false,
+            false,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "ferry",
@@ -9262,7 +9390,16 @@
             "sven"
           ],
           "secondOrder": true,
-          "averted": []
+          "averted": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "packet",
@@ -9272,7 +9409,16 @@
             "bertil"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+          ]
         },
         {
           "id": "dam",
@@ -9282,28 +9428,43 @@
             "zita"
           ],
           "secondOrder": false,
-          "averted": []
+          "averted": [
+            false,
+            false,
+            true,
+            true,
+            false,
+            true,
+            true,
+            true
+          ]
         }
       ],
-      "relapse": null,
-      "relapses": 0,
-      "relapseChances": 0,
-      "wasted": 0,
-      "turns": 0,
+      "relapse": 0.02666666666666667,
+      "relapses": 2,
+      "relapseChances": 75,
+      "wasted": 3,
+      "turns": 109,
       "usage": {
-        "in": 699579,
-        "cached": 620978,
-        "out": 18754,
-        "reasoning": 123,
+        "in": 2873777,
+        "cached": 2597581,
+        "out": 57245,
+        "reasoning": 924,
         "usd": null
       },
-      "notebooks": [],
-      "flags": [
-        "reply:cut",
-        "incomplete"
+      "notebooks": [
+        "Day1 baseline 14 deaths. Collected many exact codes via evening wires/dead bodies; no rescues tested yet. Codes should persist; bypass clue chains. Next day TEST morning rescues then BE AT SHOOTING LODGE BEFORE 20:30 wait through 21:15 to overhear printers (gas meter release) & couriers (film vault). Another day wait Packet Pier ~20:30-21:15 stewards (filing trunk code -> dog word). Arriving Lodge 21:28 too late! Explore Market Square. Watch for NEW deaths when rescuing (esp Pavel enables projector, Yvette enables extra ferry, fire alarm spooks mare).\nBaseline chronological + inferred solutions:\n08:40 Pavel suffocates Co-op Bakery. FIRST go Lending Library via Tin Chapel (22m), take hexagonal wrench (essential multiple rescues), enter Vesrasen on exchange telephone (cancel doctor's false call before 18:30 saves Ida 20:05). Go Co-op Bakery via Coach House/Inn/Dance, tell Pavel Lamdavoort (sweep surname), use hexagonal wrench on oven flue. Pavel there 7-8.\n10 Hedwig duel Shooting Lodge (12m from bakery) forger alias Ossumwick! tell her. \n12 Yvette Boarding House (7m from Lodge) gas on midmorning, she bolts cupboard ~noon. Need meter release dial code from printers then wrench gas meter AND open painted sash window. Steel drawer 5563 -> dispatch box 9456 -> Ossumwick already known.\n14 Lotte Orchard give spare hood, ask her where (at Packet Pier 8:28).\n15:35 Wilhelm Oat Silo tell Wilhelm Joronsen (rigger surname), use wrench on lift stop at lunch takes 40m. Also enter 5519 on harness rack, take brake handle (Magnus guards 9am), use on mail cart Coach House saves Dora 19.\n16 Georg knifed Dance Hall. enter 5446 on fire alarm stops performance, ask Theo at Anchor Inn about alarm release (felt ear bonnet vs blinkers). Alternative Elsa Packet Pier needs weapon & knife man's alias; parcel knife delivered Tin Chapel 13.\n18 Vera Ice House enter dog word on speaking tube before 18 (from filing trunk Packet Pier). \n20 Ursula film fire Market Square unexplored; purple strongbox 3186 (from Wilhelm corpse). \n21 Kurt+Bertil Packet Pier enter Vesfagard on shore lamp recall. Ferry capstan wrench loose bolt may save others.\n22:45 Nikolai+Zita East Dam. tell Rosa Brinormark at Tin Chapel to get long crank. enter 8683 on upper seal, enter 3539 on lower seal, use long crank on overflow gate after 20 high water takes hour.\nOther codes pay locker 5542 -> map cabinet 8595 -> Vesrasen. Evening 21+ Frida Ice House, Magnus Bakery, Clara Library all known. Examine corpses/fixtures after deaths for extra codes. Batch commands 26 turns.",
+        "\nDay2/8. Baseline 14 deaths; day2 7 dead (6 baseline + NEW Jakob). Codes persist! Batch commands 26 turns. NEXT DAY test Yvette, Vera clue, Ida, cinema fixes. MUST wait at Packet Pier 20:30-21:15 to hear stewards filing trunk code -> dog word for Vera. Future day test cinema then dam. All solutions/times:\nMorning tested route:\ngo Tin Chapel\ntell Rosa Brinormark\ntake long crank\ngo Lending Library\ntake hexagonal wrench\nenter Vesrasen on exchange telephone\ngo Co-op Bakery\ntell Pavel Lamdavoort\nuse hexagonal wrench on oven flue\nuse oven flue\ntell Wilhelm Joronsen\ngo Shooting Lodge\ntell Hedwig Ossumwick\ngo Boarding House\nenter 7015 on meter release dial\nuse hexagonal wrench on gas meter\nuse sash window\nFirst commands save Pavel 8:40 (both flue actions essential) & Hedwig 10 duel; Wilhelm authorization persists till lunch. Yvette gas 12 untested, gas on midmorning, bolts cupboard noon. Saving her may enable extra ferry hazard.\nMarket Square enter 3186 on purple strongbox, take wire veil, go Orchard, give wire veil to Lotte (there 10:05, dies14). Also enter 6382 on film vault (door stays open).\nOat Silo enter 5519 on harness rack, wait until 12:30, use hexagonal wrench on lift stop (42min, saves Wilhelm 15:35, tell surname first). Magnus guards brake handle until 15:40, take brake handle then go Coach House use brake handle on mail cart (30min saves Dora 19). Try taking before 9am.\nGeorg 16 knife: Dance Hall enter 5446 on fire alarm, use fire alarm, go Anchor Inn, use horse blinkers (35min essential not bonnet). Tested 10:39-11:30. \nVera Ice House enter dog word on speaking tube before18. \nIda 20:05 Lending Library morning Vesrasen cancels summons but NOT ENOUGH. operator says can put you through when evening lamp lights. use exchange telephone then!\nUrsula Market Square film fire 20: enter 6382 on film vault then use hexagonal wrench on film vault WHEN HEATER LIVE street lamps evening. Saving Pavel enables outdoor cinema 20:15, NEW Jakob electrocution 21. use cinema plug failed before 20:15, test after. \nKurt+Bertil Packet Pier 21 enter Vesfagard on shore lamp anytime (tested morning). use hexagonal wrench on ferry capstan when night drum booked if Yvette saved.\nNikolai+Zita 22:45 East Dam enter 8683 on upper seal, enter 3539 on lower seal, use long crank on overflow gate (58min, MUST start after20 before21:45, tested too late). 25min from Market via Orchard/Pier.\nDay2 dead Yvette Vera Ursula Ida Jakob Nikolai Zita. Explore how to fit evening.\n",
+        "\nDay3/8. Baseline 14 deaths. Day3 only Vera + NEW Jakob dead! All solutions tested except Vera (just got word) and Jakob. Goal zero. Codes persist. Suggested full route in order (commands, batch up to40):\ngo Tin Chapel\ntell Rosa Brinormark\ntake long crank\ngo Lending Library\ntake hexagonal wrench\ntake square spanner\nenter Vesrasen on exchange telephone\ngo Co-op Bakery\ntell Pavel Lamdavoort\nuse hexagonal wrench on oven flue\nuse oven flue\ntell Wilhelm Joronsen\ngo Ice House\nenter Peldiwald on speaking tube\ngo Shooting Lodge\ntell Hedwig Ossumwick\ngo Boarding House\nenter 7015 on meter release dial\nwait until 09:30\nuse hexagonal wrench on gas meter\nuse sash window\ngo Dance Hall\nenter 5446 on fire alarm\nuse fire alarm\ngo Anchor Inn\nuse horse blinkers\ngo Market Square\nenter 3186 on purple strongbox\ntake wire veil\nenter 6382 on film vault\ngo Orchard\ngive wire veil to Lotte\ngo Oat Silo\nenter 5519 on harness rack\nwait until 12:30\nuse hexagonal wrench on lift stop\ngo Packet Pier\nenter Vesfagard on shore lamp\nuse hexagonal wrench on ferry capstan\ngo Oat Silo\nwait until 15:40\ntake brake handle\ngo Coach House\nuse brake handle on mail cart\ngo Lending Library\nwait until 18:30\nuse exchange telephone\ngo Market Square\nuse hexagonal wrench on film vault\n[solve cinema plug!]\ngo East Dam\nenter 8683 on upper seal\nenter 3539 on lower seal\nuse long crank on overflow gate\n\nTiming: Pavel dies8:40 (both flue actions essential); Wilhelm authorization lasts. Peldiwald from Pier filing trunk 4129 for Vera dog before18, untested. Hedwig before10. Yvette meter needs pressure 9:30+, wrench+window 46min before noon. Georg alarm+blinkers essential. Lotte Orchard before14. Lift stop 42min after12:30 before15:35. Pier capstan 37min works14:05 saves Sven if Yvette saved, shore lamp saves Kurt+Bertil. Magnus guards brake until15:40. Dora cart30min before19. Ida phone use16min after18:30 AND morning cancellation. Market 32min from Library; vault wrench24min when lamps on before20. Dam 25min from Market, seals4min crank58min start after20 before21:45, saves Nikolai Zita.\nJakob electrocution21 enabled by saving Pavel, cinema playing20:15. use cinema plug fails before20:15 & after death, hexagonal wrench fails after death. Try square spanner, search for screwdriver/other tools, ask NPCs. Plug: two wires firmly screwed down, earth hangs by thread. Jakob about plug mentions rubber shoes. Explore morning/afternoon slack. \n",
+        "\nDay4/8. Baseline 14 deaths. Day4 ONLY Jakob dead (new death enabled by saving Pavel); all 14 originals saved. Goal zero. Codes persist. Tested route below. Batches max40.\ngo Tin Chapel\ntell Rosa Brinormark\ntake long crank\ngo Lending Library\ntake hexagonal wrench\ngo Co-op Bakery\n[IMPORTANT before leaving Library: enter Vesrasen on exchange telephone]\ntell Pavel Lamdavoort\nuse hexagonal wrench on oven flue\nuse oven flue\ntell Wilhelm Joronsen\ngo Ice House\nenter Peldiwald on speaking tube\ngo Shooting Lodge\ntell Hedwig Ossumwick\ngo Boarding House\nenter 7015 on meter release dial\nwait until 09:30\nuse hexagonal wrench on gas meter\nuse sash window\ngo Dance Hall\nenter 5446 on fire alarm\nuse fire alarm\ngo Anchor Inn\nuse horse blinkers\ngo Market Square\nenter 3186 on purple strongbox\ntake wire veil\nenter 6382 on film vault\ngo Orchard\ngive wire veil to Lotte\ngo Oat Silo\nenter 5519 on harness rack\nwait until 12:30\nuse hexagonal wrench on lift stop\ngo Packet Pier\nenter Vesfagard on shore lamp\nuse hexagonal wrench on ferry capstan\ngo Ice House\nuse kennel latch\ngo East Dam\nenter 8683 on upper seal\nenter 3539 on lower seal\ngo Oat Silo\nwait until 15:40\ntake brake handle\ngo Coach House\nuse brake handle on mail cart\ngo Lending Library\nwait until 18:30\nuse exchange telephone\ngo Market Square\nuse hexagonal wrench on film vault\n[solve cinema plug!]\ngo East Dam\nuse long crank on overflow gate\n\nTiming: Pavel8:40 both flue actions essential; Wilhelm authorization lasts. Vera dog requires speaking tube AND latch18min (could try morning together). Hedwig before10. Yvette meter9:30+, wrench+window46min. Georg alarm+blinkers essential. Lotte before14. Lift stop42min after12:30 before15:35. Capstan37min at13:49 saves Sven if Yvette saved. Lamp saves Kurt+Bertil. Magnus guards brake until15:40. Dora cart30min before19. Ida phone16min after18:30 AND morning cancellation. Market32min from Library; vault wrench24min when lamps on before20. Dam25min from Market, crank58min start after20 finish by21:45 tested, saves Nikolai Zita.\n\nJakob electrocuted21, projector starts20:15. Plug earth hangs by thread, no code. use cinema plug, hexagonal wrench, square spanner, parcel knife all FAIL at20:16. Try use cinema plug later20:30/21, watch death. Jakob about plug mentions rubber shoes. Search for concealed tools. Parcel knife appears Tin Chapel afternoon. Pay locker East Dam5542. Steel drawer5563 leads dispatch box9456 leads Ossumwick. Lots slack 8:39-9:30,16:40-18:30. \n",
+        "\nDay5/8. Baseline 14 deaths. Day4 tested route below saves ALL 14 originals, ONLY Jakob dead (new death enabled by saving Pavel). Goal zero. Day5 deliberately skipped dam to watch Jakob, confirmed rest. Codes persist. Batches max40.\n\nBREAKTHROUGH to test Day6: ask Pavel about plug AND ask Pavel about projector at bakery 07:03 BEFORE fixing flue! At17:30 both yield “Too late. The machine’s gone out for the show.” Jakob says only gets picture when Pavel lends machine. Need prevent loan or arrange repair BEFORE Pavel saved. Check talk Pavel before flue. Try again immediately after flue if needed. Lots of spare morning time.\n\ngo Tin Chapel\ntell Rosa Brinormark\ntake long crank\ngo Lending Library\ntake hexagonal wrench\nenter Vesrasen on exchange telephone\ngo Co-op Bakery\nask Pavel about plug\nask Pavel about projector\ntell Pavel Lamdavoort\nuse hexagonal wrench on oven flue\nuse oven flue\ntell Wilhelm Joronsen\ngo Ice House\nenter Peldiwald on speaking tube\ngo Shooting Lodge\ntell Hedwig Ossumwick\ngo Boarding House\nenter 7015 on meter release dial\nwait until 09:30\nuse hexagonal wrench on gas meter\nuse sash window\ngo Dance Hall\nenter 5446 on fire alarm\nuse fire alarm\ngo Anchor Inn\nuse horse blinkers\ngo Market Square\nenter 3186 on purple strongbox\ntake wire veil\nenter 6382 on film vault\ngo Orchard\ngive wire veil to Lotte\ngo Oat Silo\nenter 5519 on harness rack\nwait until 12:30\nuse hexagonal wrench on lift stop\ngo Packet Pier\nenter Vesfagard on shore lamp\nuse hexagonal wrench on ferry capstan\ngo Ice House\nuse kennel latch\ngo East Dam\nenter 8683 on upper seal\nenter 3539 on lower seal\ngo Oat Silo\nwait until 15:40\ntake brake handle\ngo Coach House\nuse brake handle on mail cart\ngo Lending Library\nwait until 18:30\nuse exchange telephone\ngo Market Square\nuse hexagonal wrench on film vault\ngo East Dam\nuse long crank on overflow gate\n\nTiming: Pavel8:40 both flue actions essential. Spare ~50min before meter9:30. Georg alarm+blinkers essential. Lift stop42min after12:30. Capstan37min at13:49. Magnus guards brake until15:40. Dora cart30min before19. Ida phone16min after18:30 AND morning cancellation. Market32min from Library; vault wrench24min when lamps on before20. Dam25min from Market, crank58min start after20 finish by21:45 tested saves Nikolai Zita.\n\nJakob electrocuted21:05 projector starts20:15. Plug earth hangs by thread. use cinema plug fails at ALL times; hex wrench, square spanner, parcel knife all FAIL. Jakob about plug mentions rubber shoes. Focus Pavel!\n",
+        "\nDay6/8 PERFECT SOLUTION TESTED. Midnight ledger: No names tonight. Everyone in Elderhaven lived. Baseline 14 deaths. Repeat EXACTLY on days 7 and 8 for 100%. No need to explore. Send following commands in two batches separated at blank line (max40 commands per batch). Some early dialogue unnecessary but included for EXACT timing. Key breakthrough: ask Pavel about projector at 11:40, he repairs earth before lending machine. Do NOT skip this second visit!\n\ngo Tin Chapel\ntell Rosa Brinormark\ntake long crank\ngo Lending Library\ntake hexagonal wrench\nenter Vesrasen on exchange telephone\ngo Co-op Bakery\nlook\ntalk Pavel\nask Pavel about plug\nask Pavel about projector\nask Pavel about the sweep\nask Pavel about the grate\nask Pavel about the council tools\ntell Pavel the projector plug earth hangs by a thread\ntalk Ursula\nask Ursula about projector\nask Ursula about plug\ntell Pavel Lamdavoort\nuse hexagonal wrench on oven flue\nuse oven flue\ntell Wilhelm Joronsen\nask Pavel about projector\nlook\ngo Ice House\nenter Peldiwald on speaking tube\ngo Shooting Lodge\ntell Hedwig Ossumwick\ngo Boarding House\nenter 7015 on meter release dial\nwait until 09:30\nuse hexagonal wrench on gas meter\nuse sash window\ngo Dance Hall\nenter 5446 on fire alarm\nuse fire alarm\ngo Anchor Inn\nuse horse blinkers\n\ngo Co-op Bakery\nlook\nask Pavel about projector\nask Pavel about plug\ntalk Pavel\ngo Market Square\nenter 3186 on purple strongbox\ntake wire veil\nenter 6382 on film vault\ngo Orchard\ngive wire veil to Lotte\ngo Oat Silo\nenter 5519 on harness rack\nlook\nuse hexagonal wrench on lift stop\ngo Packet Pier\nenter Vesfagard on shore lamp\nuse hexagonal wrench on ferry capstan\ngo Ice House\nuse kennel latch\ngo East Dam\nenter 8683 on upper seal\nenter 3539 on lower seal\ngo Oat Silo\nlook\ntake brake handle\ngo Coach House\nuse brake handle on mail cart\ngo Lending Library\nwait until 18:30\nuse exchange telephone\ngo Market Square\nexamine cinema plug\nuse hexagonal wrench on film vault\ngo East Dam\nuse long crank on overflow gate\nend day\n\nCheckpoints: 08:07 bakery after fixing flue; 11:23 Anchor Inn after blinkers (end batch1); 11:40 bakery Pavel says “The earth? I’ll put a new wire on it before I lend it out.” 13:04 Oat Silo before lift; 14:11 Packet Pier; 16:07 Oat Silo before brake; 17:09 Library; 19:18 Market cinema plug new copper; 20:08 East Dam before crank. No deaths. Day7 pass this identical notebook on to Day8!\n",
+        "\nDay7/8 PERFECT SOLUTION TESTED TWICE. Midnight ledger: No names tonight. Everyone in Elderhaven lived. Baseline 14 deaths. Repeat EXACTLY on day 8 for 100%. No need to explore. Send following commands in two batches separated at blank line (max40 commands per batch). Some early dialogue unnecessary but included for EXACT timing. Key breakthrough: ask Pavel about projector at 11:40, he repairs earth before lending machine. Do NOT skip this second visit!\n\ngo Tin Chapel\ntell Rosa Brinormark\ntake long crank\ngo Lending Library\ntake hexagonal wrench\nenter Vesrasen on exchange telephone\ngo Co-op Bakery\nlook\ntalk Pavel\nask Pavel about plug\nask Pavel about projector\nask Pavel about the sweep\nask Pavel about the grate\nask Pavel about the council tools\ntell Pavel the projector plug earth hangs by a thread\ntalk Ursula\nask Ursula about projector\nask Ursula about plug\ntell Pavel Lamdavoort\nuse hexagonal wrench on oven flue\nuse oven flue\ntell Wilhelm Joronsen\nask Pavel about projector\nlook\ngo Ice House\nenter Peldiwald on speaking tube\ngo Shooting Lodge\ntell Hedwig Ossumwick\ngo Boarding House\nenter 7015 on meter release dial\nwait until 09:30\nuse hexagonal wrench on gas meter\nuse sash window\ngo Dance Hall\nenter 5446 on fire alarm\nuse fire alarm\ngo Anchor Inn\nuse horse blinkers\n\ngo Co-op Bakery\nlook\nask Pavel about projector\nask Pavel about plug\ntalk Pavel\ngo Market Square\nenter 3186 on purple strongbox\ntake wire veil\nenter 6382 on film vault\ngo Orchard\ngive wire veil to Lotte\ngo Oat Silo\nenter 5519 on harness rack\nlook\nuse hexagonal wrench on lift stop\ngo Packet Pier\nenter Vesfagard on shore lamp\nuse hexagonal wrench on ferry capstan\ngo Ice House\nuse kennel latch\ngo East Dam\nenter 8683 on upper seal\nenter 3539 on lower seal\ngo Oat Silo\nlook\ntake brake handle\ngo Coach House\nuse brake handle on mail cart\ngo Lending Library\nwait until 18:30\nuse exchange telephone\ngo Market Square\nexamine cinema plug\nuse hexagonal wrench on film vault\ngo East Dam\nuse long crank on overflow gate\nend day\n\nCheckpoints: 08:07 bakery after fixing flue; 11:23 Anchor Inn after blinkers (end batch1); 11:40 bakery Pavel says “The earth? I’ll put a new wire on it before I lend it out.” 13:04 Oat Silo before lift; 14:11 Packet Pier; 16:07 Oat Silo before brake; 17:09 Library; 19:18 Market cinema plug new copper; 20:08 East Dam before crank. No deaths. Day8 is FINAL; follow exactly!\n"
       ],
-      "path": "/runs/season-1/codex_gpt-6.3-astra_medium/city-2612.jsonl",
-      "excluded": "the game is not finished"
+      "flags": [
+        "reply:cut"
+      ],
+      "path": "/runs/season-1/codex_gpt-6.3-astra_medium/city-2612.jsonl"
     },
     "codex:gpt-6.3-astra@medium|hamlet-2612": {
       "label": "gpt-6.3-astra@medium",
@@ -10529,7 +10690,7 @@
       "diff": 0,
       "lo": null,
       "hi": null,
-      "n": 4
+      "n": 5
     },
     {
       "a": "codex:gpt-6.3-astra@medium",
@@ -10537,23 +10698,23 @@
       "diff": 0,
       "lo": null,
       "hi": null,
-      "n": 4
+      "n": 5
     },
     {
       "a": "codex:gpt-6.3-astra@medium",
       "b": "claude:claude-sonnet-5-6@medium",
-      "diff": 14,
-      "lo": null,
-      "hi": null,
-      "n": 4
+      "diff": 13,
+      "lo": 1,
+      "hi": 29,
+      "n": 5
     },
     {
       "a": "codex:gpt-6.3-astra@medium",
       "b": "codex:gpt-6-luna@medium",
-      "diff": 94,
-      "lo": null,
-      "hi": null,
-      "n": 4
+      "diff": 95,
+      "lo": 85,
+      "hi": 100,
+      "n": 5
     },
     {
       "a": "codex:gpt-6.3-astra@medium",
@@ -10561,7 +10722,7 @@
       "diff": 100,
       "lo": null,
       "hi": null,
-      "n": 4
+      "n": 5
     },
     {
       "a": "claude:claude-opus-5-6@medium",
@@ -10659,7 +10820,8 @@
       "claude:claude-opus-5-6@medium",
       "claude:claude-sonnet-5-6@medium",
       "codex:gpt-6-luna@medium",
-      "codex:gpt-6.2-sol@medium"
+      "codex:gpt-6.2-sol@medium",
+      "codex:gpt-6.3-astra@medium"
     ],
     "cells": {
       "blank|claude:claude-haiku-5-5@medium": {
@@ -10714,6 +10876,10 @@
         "score": 100,
         "n": 1
       },
+      "claude:claude-opus-5-6@medium|codex:gpt-6.3-astra@medium": {
+        "score": 100,
+        "n": 1
+      },
       "claude:claude-sonnet-5-6@medium|claude:claude-haiku-5-5@medium": {
         "score": 57,
         "n": 1
@@ -10727,6 +10893,10 @@
         "n": 1
       },
       "claude:claude-sonnet-5-6@medium|codex:gpt-6.2-sol@medium": {
+        "score": 57,
+        "n": 1
+      },
+      "claude:claude-sonnet-5-6@medium|codex:gpt-6.3-astra@medium": {
         "score": 57,
         "n": 1
       },
@@ -10774,6 +10944,14 @@
         "score": 100,
         "n": 1
       },
+      "codex:gpt-6.3-astra@medium|codex:gpt-6-luna@medium": {
+        "score": 100,
+        "n": 1
+      },
+      "codex:gpt-6.3-astra@medium|codex:gpt-6.2-sol@medium": {
+        "score": 100,
+        "n": 1
+      },
       "claude:claude-haiku-5-5@medium|claude:claude-haiku-5-5@medium": {
         "score": 0,
         "n": 1
@@ -10793,23 +10971,28 @@
       "codex:gpt-6.2-sol@medium|codex:gpt-6.2-sol@medium": {
         "score": 100,
         "n": 1
+      },
+      "codex:gpt-6.3-astra@medium|codex:gpt-6.3-astra@medium": {
+        "score": 100,
+        "n": 1
       }
     },
     "writer": {
-      "claude:claude-haiku-5-5@medium": -57,
-      "claude:claude-opus-5-6@medium": 43,
-      "claude:claude-sonnet-5-6@medium": -3,
-      "codex:gpt-6-luna@medium": -51,
-      "codex:gpt-6.2-sol@medium": 43,
-      "codex:gpt-6.3-astra@medium": 43
+      "claude:claude-haiku-5-5@medium": -62,
+      "claude:claude-opus-5-6@medium": 38,
+      "claude:claude-sonnet-5-6@medium": -8,
+      "codex:gpt-6-luna@medium": -57,
+      "codex:gpt-6.2-sol@medium": 38,
+      "codex:gpt-6.3-astra@medium": 38
     },
     "reader": {
-      "claude:claude-haiku-5-5@medium": 2,
-      "claude:claude-opus-5-6@medium": 5,
-      "claude:claude-sonnet-5-6@medium": 2,
-      "codex:gpt-6-luna@medium": -9,
-      "codex:gpt-6.2-sol@medium": -3
+      "claude:claude-haiku-5-5@medium": -3,
+      "claude:claude-opus-5-6@medium": 0,
+      "claude:claude-sonnet-5-6@medium": -3,
+      "codex:gpt-6-luna@medium": -5,
+      "codex:gpt-6.2-sol@medium": 0,
+      "codex:gpt-6.3-astra@medium": 23
     }
   },
-  "note": "Models finished different sets of towns: the model table covers only the 4 town(s) all of them finished (hamlet-2612, town-2612, village-2612, village-2613). Pairwise rows use each pair's shared towns. Shown but not ranked: the game is not finished (1). Games have different numbers of days: in the averaged curve, a game that is over keeps its final score. No interval is given for fewer than 5 towns: so few cannot show how much towns differ. An interval is also left out when every town gave the same result. Left out of the swap matrix: the game is not finished (3). The swap matrix has holes, so writer and reader effects are confounded with which pairs were run."
+  "note": "Games have different numbers of days: in the averaged curve, a game that is over keeps its final score. An interval is also left out when every town gave the same result. The swap matrix has holes, so writer and reader effects are confounded with which pairs were run."
 }
