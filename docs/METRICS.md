@@ -80,6 +80,6 @@ on one town is noise, and `null` means no blank run exists, not zero.
 `idle` does nothing; `drunk` acts at random on names it has read; `tourist` covers the map, talks and asks;
 `parrot` also repeats every word and number it has read to everyone, up to 20 at a time, and types every
 code into everything, carrying them in its notebook; `oracle` replays the verified solution. Only `oracle` reads the world. (`insider`, if installed, is a
-separate module and is given the world.)
+separate module that knows the generator's templates and schedules, but sees only the same text observations as a model and never reads the world object.)
 `parrot` bounds one kind of brute force (talking), not blind `use`/`give`, which the halt-on-error rule
 makes expensive in turns. A low baseline does not show that a town is hard for a sensible player.

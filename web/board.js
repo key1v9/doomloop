@@ -60,9 +60,9 @@ async function card(R, spec) {
 }
 
 async function load() {
-  if (Q.has('mock')) { const { mockReport } = await import('./dev/mock.js'), n = Number(Q.get('mock')) || 6; return { report: mockReport(n === 1 && Q.get('mock') !== '1' ? 1 : Q.get('mock') === '1' ? 6 : n), idx: null }; }
+  if (Q.has('mock')) { const { mockReport } = await import('./lib/mock.js'), n = Number(Q.get('mock')) || 6; return { report: mockReport(n === 1 && Q.get('mock') !== '1' ? 1 : Q.get('mock') === '1' ? 6 : n), idx: null }; }
   if (Q.has('report')) return { report: await get(Q.get('report')), idx: null };
-  const idx = await get('api/index').catch(() => null); if (!idx) return { report: null, idx: null }; const camps = idx.campaigns.filter((c) => c.games.length), id = Q.get('campaign') ?? (camps.find((c) => c.id === 'season-1') ?? camps.at(-1))?.id; return { idx, id, report: id ? await get(`api/report?campaign=${encodeURIComponent(id)}`) : null };
+  const idx = await get('api/index').catch(() => get('runs/index.json')).catch(() => null); if (!idx) return { report: null, idx: null }; const camps = idx.campaigns.filter((c) => c.games.length), id = Q.get('campaign') ?? (camps.find((c) => c.id === 'season-1') ?? camps.at(-1))?.id; return { idx, id, report: id ? await get(`api/report?campaign=${encodeURIComponent(id)}`).catch(() => get(`runs/${encodeURIComponent(id)}/report.json`)) : null };
 }
 async function start() {
   await Promise.all(["20px 'Caesar Dressing'", '20px Federo', '400 20px Overlock', '700 20px Overlock', '20px Cedarville'].map((f) => document.fonts.load(f, 'Aa08')));

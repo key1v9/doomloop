@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 import { createInterface } from 'node:readline';
 import { promisify } from 'node:util';
-import { campaignReport, listCampaigns, listGames, summarizeGame } from './catalog.js';
+import { campaignReport, catalog, listCampaigns, listGames, summarizeGame } from './catalog.js';
 import { playerDirectory, runGame, withDeadline } from './game.js';
 import { campaignWorld, loadWorld, readRecords, RUN_DIR, safeId, writeAtomic } from './log.js';
 import { cliEnv, ProviderError } from './providers/common.js';
@@ -41,6 +41,7 @@ async function report({ campaign }) {
   const { id, report: result } = await campaignReport(campaign);
   const file = join(RUN_DIR, id, 'report.json');
   await writeAtomic(file, JSON.stringify(result, null, 2) + '\n');
+  await writeAtomic(join(RUN_DIR, 'index.json'), JSON.stringify(await catalog(), null, 2) + '\n');
   if (result.models.length) console.table(result.models.map((row) => ({
     model: row.spec, towns: row.games, 'souls %': display(row.souls.mean),
     '95% interval': row.souls.lo == null ? '—' : `${row.souls.lo}–${row.souls.hi}`,
@@ -184,8 +185,8 @@ async function doctor({ ping }, _, signal) {
       cliStatus('codex', ['login', 'status'], directory.cwd),
     ]);
     const providers = [
-      ['claude', claude, 'claude:claude-haiku-5-5@low'],
-      ['codex', codex, 'codex:gpt-6-luna@low'],
+      ['claude', claude, `claude:${process.env.DOOMLOOP_CLAUDE_MODEL ?? 'claude-haiku-5-5@low'}`],
+      ['codex', codex, `codex:${process.env.DOOMLOOP_CODEX_MODEL ?? 'gpt-6-luna@low'}`],
       ['openai', process.env.OPENAI_API_KEY ? 'API key present' : 'API key missing', `openai:${process.env.DOOMLOOP_OPENAI_MODEL ?? 'gpt-4o-mini'}`],
       ['anthropic', process.env.ANTHROPIC_API_KEY ? 'API key present' : 'API key missing', `anthropic:${process.env.DOOMLOOP_ANTHROPIC_MODEL ?? 'claude-haiku-4-5-20251001'}`],
     ];

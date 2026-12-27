@@ -80,9 +80,11 @@ hard-truncated at `notebook` characters. The model is told which day is the last
 
 ## Run log (`runs/<campaign>/<model-slug>/<world-id>.jsonl`)
 ```
-{type:"header",v:1,worldId,worldHash,tier,seed,model:{spec,provider,model,effort,label},config:{loops,turns,notebook},startedAt}
+{type:"header",v:1,protocolVersion,worldId,worldHash,tier,seed,model:{spec,provider,model,effort,label},config:{loops,turns,notebook},startedAt}
+{type:"state",state:"TURN"|"NIGHT",loop,obs,...}                                                       // runner checkpoint for resuming
 {type:"turn",loop,turn,obs,reply,think,commands:[..],t0,t1,usage:{in,cached,out,reasoning,usd},ms}     // obs = what the model saw BEFORE replying
 {type:"night",loop,ledger,obs,notebook,rawNotebookChars,usage,ms}
+{type:"pause",loop,reason,resumeAt?,endedAt}                                                           // interrupted or rate-limited
 {type:"end",status:"done"|"failed",final:ledger,curve:[score per loop],usage,flags:[..],endedAt}
 ```
 The header also carries `protocolVersion`; logs verify only under the version that wrote them (git tag `protocol-N`).
@@ -111,17 +113,18 @@ towns at their own budgets; `season-1-sprint` is the same towns with three days 
 `openai:<model>` (any OpenAI-compatible endpoint, `OPENAI_BASE_URL`), `anthropic:<model>`, `bot:<name>`, `human:<name>`.
 Slug = spec with every char outside `[a-zA-Z0-9._-]` replaced by `_`.
 **Server** (`./doomloop serve`, default port 4242, binds 127.0.0.1) serves repo files under `/web/`, `/src/`, `/worlds/`, `/runs/`; `/` redirects to `/web/`.
-- `GET /api/index` → `{campaigns:[{id, games:[{path, label, spec, worldId, tier, status, loop, score}]}], worlds:[{id,tier,seed,souls}]}`
-- `GET /api/report?campaign=ID` → the report below
+- `GET /api/index` → `{campaigns:[{id, games:[{path, label, spec, worldId, tier, status, loop, score}]}], worlds:[{id,tier,seed,souls}]}` (static hosting falls back to `runs/index.json`)
+- `GET /api/report?campaign=ID` → the report below (static hosting falls back to `runs/<id>/report.json`)
 - `POST /api/human` body = finished JSONL text → stores under `runs/humans/`
 Live games grow their JSONL as they play; the viewer may poll the file.
+**Film** (`./doomloop film RUN [RUN_B]`, `src/run/film.js`): renders deterministic capture frames in headless Chromium and pipes them to `ffmpeg` (requires Node 22+, `ffmpeg`, and Chromium).
 
 **Report** `src/analyze/index.js`: `parseLog(text) → game` · `analyzeGame(game, world) → cell` · `buildReport(games, worldsById, swaps?) → report`
 ```
-cell   = { label, spec, worldId, tier, status, score, saved, total, curve:[score/loop], auc, best,
-           funnel:{total, seen, noted, used, secrets:[{id,about,firstSeen:loop|null,noted:bool,used:bool,verdict:"used"|"unread"|"unwritten"|"unseen"}]},
+cell   = { label, spec, worldId, tier, status, score, saved, total, curve:[score/loop], auc, best, excluded?,
+           funnel:{total, seen, noted, used, verdicts:{used,"same-day",unread,unwritten,unseen}, secrets:[{id,about,firstSeen:loop|null,noted:bool,used:bool,verdict:"used"|"same-day"|"unread"|"unwritten"|"unseen",moot?}]},
            tragedies:[{id,title,victims,secondOrder,averted:[bool per loop]}], relapse, wasted, turns, usage, notebooks:[string], flags, path }
-report = { models:[{label,spec,games,souls:{mean,lo,hi},auc,curve:[..],funnel:{total,seen,noted,used},relapse,wasted,turns,usage,flags}],  // sorted best first
-           worlds:[{id,tier,seed,souls}], cells:{ "<spec>|<worldId>": cell }, pairs:[{a,b,diff,lo,hi,n}],
-           swap: null | { authors:[spec], readers:[spec], cells:{ "<author>|<reader>": {score,n} } } }
+report = { models:[{label,spec,games,excluded,souls:{mean,lo,hi},auc,curve:[..],funnel:{total,seen,noted,used,verdicts},relapse,reliance,relianceTowns,wasted,turns,usage,flags}],  // sorted best first
+           worlds:[{id,tier,seed,souls}], cells:{ "<spec>|<worldId>": cell }, pairs:[{a,b,diff,lo,hi,n}], note,
+           swap: null | { authors:[spec], readers:[spec], cells:{ "<author>|<reader>": {score,n} }, writer, reader } }
 ```

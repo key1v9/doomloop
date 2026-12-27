@@ -1,4 +1,35 @@
-{ "name": "doomloop", "version": "1.0.0", "private": true, "type": "module",
+{
+  "name": "doomloop",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
   "description": "A time-loop benchmark for language models.",
-  "bin": { "doomloop": "./doomloop" },
-  "scripts": { "test": "node --test test/*.test.js" }, "engines": { "node": ">=20" } }
+  "homepage": "https://github.com/key1v9/doomloop#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/key1v9/doomloop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/key1v9/doomloop/issues"
+  },
+  "keywords": [
+    "llm",
+    "benchmark",
+    "evaluation",
+    "agents",
+    "memory",
+    "time-loop",
+    "simulation"
+  ],
+  "bin": {
+    "doomloop": "./doomloop"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "verify": "find runs -name '*.jsonl' -exec sh -c 'for file do node ./doomloop replay \"$file\" || exit 1; done' sh {} +",
+    "serve": "node ./doomloop serve"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
